@@ -7,8 +7,8 @@
 #SBATCH --output=/home/energy/bepab/logs/rpa-diamond-conv-%j.out
 # RPA k-point convergence on 2-atom diamond: k = 4, 6, 8, 10, each with the
 # full ecut extrapolation. Results go to results/rpa_pilot/diamond_k<k>.json.
+source /etc/profile            # before set -u: debuginfod.sh references an unset variable
 set -euo pipefail
-source /etc/profile
 module load GPAW/26.7.0-foss-2025b-ASE-3.29.0
 cd /home/energy/bepab/OFDFT
 for k in 4 6 8 10; do

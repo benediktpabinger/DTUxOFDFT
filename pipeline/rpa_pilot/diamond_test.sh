@@ -7,8 +7,8 @@
 #SBATCH --output=/home/energy/bepab/logs/rpa-diamond-test-%j.out
 # Smoke test on the test partition: checks that the GPAW module exists on the
 # compute-node module tree and that EXX + RPA run end to end (k=4, two cutoffs).
+source /etc/profile            # before set -u: debuginfod.sh references an unset variable
 set -euo pipefail
-source /etc/profile
 module load GPAW/26.7.0-foss-2025b-ASE-3.29.0
 module list 2>&1 | grep -i gpaw
 cd /home/energy/bepab/OFDFT
