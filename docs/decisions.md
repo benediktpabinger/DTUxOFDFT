@@ -1,0 +1,3 @@
+# Decisions
+
+Every method decision with its reading fixed before the runs. Numbered D01, D02, ...
