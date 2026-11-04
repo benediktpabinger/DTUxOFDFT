@@ -11,7 +11,9 @@ source /etc/profile            # before set -u: debuginfod.sh references an unse
 set -euo pipefail
 module load GPAW/26.7.0-foss-2025b-ASE-3.29.0
 module list 2>&1 | grep -i gpaw
+export PYTHONNOUSERSITE=1      # keep ~/.local/.../ase from shadowing the module's ASE
 cd /home/energy/bepab/OFDFT
-mpiexec -n "$SLURM_NTASKS" gpaw python pipeline/rpa_pilot/diamond_conv.py -- \
-    --k 4 --ecut 100 150 200 --tag _test
+S=pipeline/rpa_pilot/diamond_conv.py
+mpiexec -n 1 gpaw python $S -- --stage gs --k 4 --tag _test
+mpiexec -n "$SLURM_NTASKS" gpaw python $S -- --stage rpa --k 4 --ecut 100 150 200 --tag _test
 echo "=== test done $(date)"
