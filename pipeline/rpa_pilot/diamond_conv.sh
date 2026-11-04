@@ -3,7 +3,7 @@
 #SBATCH --partition=xeon24el9
 #SBATCH --ntasks=24
 #SBATCH --nodes=1
-#SBATCH --time=12:00:00
+#SBATCH --time=01:00:00
 #SBATCH --output=/home/energy/bepab/logs/rpa-diamond-conv-%j.out
 # RPA k-point convergence on 2-atom diamond: k = 4, 6, 8, 10, each with the
 # full ecut extrapolation. Results go to results/rpa_pilot/diamond_k<k>.json.
