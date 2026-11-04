@@ -1,0 +1,17 @@
+#!/bin/bash
+#SBATCH --job-name=rpa-diamond-test
+#SBATCH --partition=xeon24el9_test
+#SBATCH --ntasks=24
+#SBATCH --nodes=1
+#SBATCH --time=00:10:00
+#SBATCH --output=/home/energy/bepab/logs/rpa-diamond-test-%j.out
+# Smoke test on the test partition: checks that the GPAW module exists on the
+# compute-node module tree and that EXX + RPA run end to end (k=4, two cutoffs).
+set -euo pipefail
+source /etc/profile
+module load GPAW/26.7.0-foss-2025b-ASE-3.29.0
+module list 2>&1 | grep -i gpaw
+cd /home/energy/bepab/OFDFT
+mpiexec -n "$SLURM_NTASKS" gpaw python pipeline/rpa_pilot/diamond_conv.py \
+    --k 4 --ecut 100 150 200 --tag _test
+echo "=== test done $(date)"

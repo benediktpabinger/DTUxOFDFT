@@ -1,6 +1,7 @@
 data/
 *.h5
 *.npz
+*.gpw
 __pycache__/
 *.pyc
 .venv/
