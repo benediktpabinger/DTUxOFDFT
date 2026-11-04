@@ -13,6 +13,6 @@ module load GPAW/26.7.0-foss-2025b-ASE-3.29.0
 cd /home/energy/bepab/OFDFT
 for k in 4 6 8 10; do
     echo "=== k=$k  $(date)"
-    mpiexec -n "$SLURM_NTASKS" gpaw python pipeline/rpa_pilot/diamond_conv.py --k "$k"
+    mpiexec -n "$SLURM_NTASKS" gpaw python pipeline/rpa_pilot/diamond_conv.py -- --k "$k"
 done
 echo "=== done $(date)"

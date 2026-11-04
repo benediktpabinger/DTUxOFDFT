@@ -12,6 +12,6 @@ set -euo pipefail
 module load GPAW/26.7.0-foss-2025b-ASE-3.29.0
 module list 2>&1 | grep -i gpaw
 cd /home/energy/bepab/OFDFT
-mpiexec -n "$SLURM_NTASKS" gpaw python pipeline/rpa_pilot/diamond_conv.py \
+mpiexec -n "$SLURM_NTASKS" gpaw python pipeline/rpa_pilot/diamond_conv.py -- \
     --k 4 --ecut 100 150 200 --tag _test
 echo "=== test done $(date)"
