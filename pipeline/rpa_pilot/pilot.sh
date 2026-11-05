@@ -29,8 +29,8 @@ for cell in "$@"; do
                 echo "--- gs"
                 OMP_NUM_THREADS=1 mpiexec -n "$SLURM_NTASKS" gpaw python $S -- --cell "$cell" --stage gs ;;
             diag)
-                echo "--- diag (serial, threaded BLAS)"
-                OMP_NUM_THREADS=$SLURM_NTASKS mpiexec -n 1 gpaw python $S -- --cell "$cell" --stage diag $ECUT ;;
+                echo "--- diag (band-parallel)"
+                OMP_NUM_THREADS=1 mpiexec -n "$SLURM_NTASKS" gpaw python $S -- --cell "$cell" --stage diag $ECUT ;;
             rpa)
                 echo "--- rpa"
                 OMP_NUM_THREADS=1 mpiexec -n "$SLURM_NTASKS" gpaw python $S -- --cell "$cell" --stage rpa $ECUT ;;

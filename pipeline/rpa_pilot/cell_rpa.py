@@ -6,11 +6,11 @@ split interstitial), graphite (AB, experimental geometry) and graphite_d<d>
 
   mpiexec -n 24 gpaw python cell_rpa.py -- --cell vacancy63 --stage relax   # PBE, positions only
   mpiexec -n 24 gpaw python cell_rpa.py -- --cell vacancy63 --stage gs      # PBE SCF -> <cell>_scf.gpw
-  mpiexec -n 1  gpaw python cell_rpa.py -- --cell vacancy63 --stage diag    # full diagonalisation -> <cell>.gpw
+  mpiexec -n 24 gpaw python cell_rpa.py -- --cell vacancy63 --stage diag    # full diagonalisation -> <cell>.gpw
   mpiexec -n 24 gpaw python cell_rpa.py -- --cell vacancy63 --stage rpa     # EXX + RPA
 
-Full diagonalisation cannot be domain-parallel in GPAW 26, hence the serial
-diag stage (run it with OMP_NUM_THREADS set to the core count). Output:
+Full diagonalisation cannot be domain-parallel in GPAW 26; the diag stage
+restarts from the SCF file with band parallelisation instead. Output:
 results/rpa_pilot/<cell>.json; relaxed geometries in results/rpa_pilot/<cell>_relaxed.xyz.
 """
 import argparse
@@ -113,7 +113,10 @@ if args.stage == 'diag':
     n_g = vol * (max(args.ecut) / 3.81) ** 1.5 / (6 * np.pi**2)
     nbands = int(1.15 * n_g)
     t0 = time.time()
-    calc = GPAW(str(gpw_scf), txt=str(out / f'{name}_diag.txt'))
+    # full diagonalisation forbids domain parallelisation but takes band
+    # parallelisation (ScaLAPACK), which also distributes the H-matrix build
+    calc = GPAW(str(gpw_scf), parallel={'domain': 1, 'band': world.size},
+                txt=str(out / f'{name}_diag.txt'))
     calc.diagonalize_full_hamiltonian(nbands=nbands)
     calc.write(str(gpw), mode='all')
     gs['timings_s']['full_diag'] = time.time() - t0
