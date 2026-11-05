@@ -5,11 +5,12 @@ split interstitial), graphite (AB, experimental geometry) and graphite_d<d>
 (AB graphite with interlayer distance d in Angstrom, for the exfoliation energy).
 
   mpiexec -n 24 gpaw python cell_rpa.py -- --cell vacancy63 --stage relax   # PBE, positions only
-  mpiexec -n 1  gpaw python cell_rpa.py -- --cell vacancy63 --stage gs      # PBE + full diagonalisation
+  mpiexec -n 24 gpaw python cell_rpa.py -- --cell vacancy63 --stage gs      # PBE SCF -> <cell>_scf.gpw
+  mpiexec -n 1  gpaw python cell_rpa.py -- --cell vacancy63 --stage diag    # full diagonalisation -> <cell>.gpw
   mpiexec -n 24 gpaw python cell_rpa.py -- --cell vacancy63 --stage rpa     # EXX + RPA
 
-Full diagonalisation cannot be domain-parallel in GPAW 26, hence the serial gs
-stage (run it with OMP_NUM_THREADS set to the core count). Output:
+Full diagonalisation cannot be domain-parallel in GPAW 26, hence the serial
+diag stage (run it with OMP_NUM_THREADS set to the core count). Output:
 results/rpa_pilot/<cell>.json; relaxed geometries in results/rpa_pilot/<cell>_relaxed.xyz.
 """
 import argparse
@@ -35,8 +36,8 @@ def build(cell):
         atoms = Atoms('C4', cell=[A_GRAPHITE, A_GRAPHITE, 2 * d, 90, 90, 120], pbc=True,
                       scaled_positions=[(0, 0, 0), (1 / 3, 2 / 3, 0),
                                         (0, 0, 0.5), (2 / 3, 1 / 3, 0.5)])
-        nk = max(1, round(24 * A_GRAPHITE / (2 * d)))     # ~0.12 1/A spacing along c
-        return atoms, (12, 12, nk), False
+        nk = max(1, round(16 * A_GRAPHITE / (2 * d)))     # same spacing along c as in-plane
+        return atoms, (8, 8, nk), False
     atoms = bulk('C', 'diamond', a=A_DIAMOND, cubic=True) * (2, 2, 2)
     if cell == 'diamond64':
         return atoms, (2, 2, 2), False
@@ -54,7 +55,7 @@ def build(cell):
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--cell', required=True)
-parser.add_argument('--stage', choices=['relax', 'gs', 'rpa'], required=True)
+parser.add_argument('--stage', choices=['relax', 'gs', 'diag', 'rpa'], required=True)
 parser.add_argument('--pw', type=float, default=600.0)
 parser.add_argument('--ecut', type=float, nargs='+', default=[200, 250, 300, 350])
 parser.add_argument('--fmax', type=float, default=0.02)
@@ -66,8 +67,8 @@ if world.rank == 0:
     out.mkdir(parents=True, exist_ok=True)
 world.barrier()
 name = args.cell
-gpw, relaxed, stage_json = (out / f'{name}.gpw', out / f'{name}_relaxed.xyz',
-                            out / f'{name}_gs.json')
+gpw, gpw_scf, relaxed, stage_json = (out / f'{name}.gpw', out / f'{name}_scf.gpw',
+                                     out / f'{name}_relaxed.xyz', out / f'{name}_gs.json')
 atoms, kpts, needs_relax = build(name)
 if needs_relax and relaxed.exists():
     atoms = read(relaxed)
@@ -97,19 +98,29 @@ if args.stage == 'gs':
     calc = pbe_calc(f'{name}_pbe.txt', convergence={'density': 1e-6})
     atoms.calc = calc
     e_pbe = atoms.get_potential_energy()
+    calc.write(str(gpw_scf), mode='all')
     timings['pbe_scf'] = time.time() - t0
+    if world.rank == 0:
+        stage_json.write_text(json.dumps(
+            {'E_pbe': e_pbe, 'natoms': len(atoms),
+             'timings_s': timings, 'ntasks_gs': world.size}) + '\n')
+    raise SystemExit
+
+if args.stage == 'diag':
+    gs = json.loads(stage_json.read_text())
     # bands up to ~15 % above the largest response cutoff are enough for RPA
     vol = atoms.get_volume()
     n_g = vol * (max(args.ecut) / 3.81) ** 1.5 / (6 * np.pi**2)
     nbands = int(1.15 * n_g)
     t0 = time.time()
+    calc = GPAW(str(gpw_scf), txt=str(out / f'{name}_diag.txt'))
     calc.diagonalize_full_hamiltonian(nbands=nbands)
     calc.write(str(gpw), mode='all')
-    timings['full_diag'] = time.time() - t0
+    gs['timings_s']['full_diag'] = time.time() - t0
+    gs['nbands'] = nbands
     if world.rank == 0:
-        stage_json.write_text(json.dumps(
-            {'E_pbe': e_pbe, 'natoms': len(atoms), 'nbands': nbands,
-             'timings_s': timings, 'ntasks_gs': world.size}) + '\n')
+        stage_json.write_text(json.dumps(gs) + '\n')
+        gpw_scf.unlink()
     raise SystemExit
 
 gs = json.loads(stage_json.read_text())
