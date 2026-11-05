@@ -4,6 +4,7 @@
 #SBATCH --ntasks=24
 #SBATCH --nodes=1
 #SBATCH --time=08:00:00
+#SBATCH --mem=245G
 #SBATCH --output=/home/energy/bepab/logs/rpa-pilot-%j.out
 # One pilot cell, all stages:  sbatch pipeline/rpa_pilot/pilot.sh <cell> [cell ...]
 # cells: diamond64 vacancy63 split65 graphite graphite_d10

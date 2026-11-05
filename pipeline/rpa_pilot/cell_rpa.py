@@ -59,6 +59,9 @@ parser.add_argument('--stage', choices=['relax', 'gs', 'diag', 'rpa'], required=
 parser.add_argument('--pw', type=float, default=600.0)
 parser.add_argument('--ecut', type=float, nargs='+', default=[200, 250, 300, 350])
 parser.add_argument('--fmax', type=float, default=0.02)
+parser.add_argument('--nblocks', type=int, default=1,
+                    help='G-vector blocks in the RPA. Wave functions are replicated over '
+                         'the blocks, so >1 multiplies memory; 1 for 64-atom cells')
 parser.add_argument('--out', default='results/rpa_pilot')
 args = parser.parse_args()
 
@@ -129,14 +132,21 @@ if args.stage == 'diag':
 gs = json.loads(stage_json.read_text())
 timings.update(gs['timings_s'])
 
-t0 = time.time()
-from gpaw.hybrids.energy import non_self_consistent_energy
-e_hf = non_self_consistent_energy(str(gpw), 'EXX').sum()
-timings['exx'] = time.time() - t0
+if 'E_hf' in gs:                                     # cached from an earlier attempt
+    e_hf = gs['E_hf']
+else:
+    t0 = time.time()
+    from gpaw.hybrids.energy import non_self_consistent_energy
+    e_hf = float(non_self_consistent_energy(str(gpw), 'EXX').sum())
+    timings['exx'] = time.time() - t0
+    gs['E_hf'] = e_hf
+    gs['timings_s'] = timings
+    if world.rank == 0:
+        stage_json.write_text(json.dumps(gs) + '\n')
 
 t0 = time.time()
 from gpaw.xc.rpa import RPACorrelation
-rpa = RPACorrelation(str(gpw), ecut=args.ecut, nblocks=min(8, world.size),
+rpa = RPACorrelation(str(gpw), ecut=args.ecut, nblocks=min(args.nblocks, world.size),
                      txt=str(out / f'{name}_rpa.txt'))
 e_c = np.asarray(rpa.calculate())
 timings['rpa'] = time.time() - t0
