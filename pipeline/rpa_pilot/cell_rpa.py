@@ -18,40 +18,16 @@ import json
 import time
 from pathlib import Path
 
+import sys
+
 import numpy as np
-from ase import Atoms
-from ase.build import bulk
 from ase.io import read, write
 from ase.optimize import BFGS
 from gpaw import GPAW, PW, FermiDirac
 from gpaw.mpi import world
 
-A_DIAMOND = 3.567
-A_GRAPHITE, D_GRAPHITE = 2.464, 3.355
-
-
-def build(cell):
-    if cell.startswith('graphite'):
-        d = float(cell.split('_d')[1]) if '_d' in cell else D_GRAPHITE
-        atoms = Atoms('C4', cell=[A_GRAPHITE, A_GRAPHITE, 2 * d, 90, 90, 120], pbc=True,
-                      scaled_positions=[(0, 0, 0), (1 / 3, 2 / 3, 0),
-                                        (0, 0, 0.5), (2 / 3, 1 / 3, 0.5)])
-        nk = max(1, round(16 * A_GRAPHITE / (2 * d)))     # same spacing along c as in-plane
-        return atoms, (8, 8, nk), False
-    atoms = bulk('C', 'diamond', a=A_DIAMOND, cubic=True) * (2, 2, 2)
-    if cell == 'diamond64':
-        return atoms, (2, 2, 2), False
-    if cell == 'vacancy63':
-        del atoms[0]
-        return atoms, (2, 2, 2), True
-    if cell == 'split65':
-        p = atoms.positions[0].copy()
-        del atoms[0]
-        delta = np.array([0.78, 0, 0])                      # <100> dumbbell, ~1.56 A apart
-        atoms += Atoms('C2', positions=[p - delta, p + delta])
-        return atoms, (2, 2, 2), True
-    raise ValueError(cell)
-
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from cells import build                                   # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--cell', required=True)
@@ -72,9 +48,7 @@ world.barrier()
 name = args.cell
 gpw, gpw_scf, relaxed, stage_json = (out / f'{name}.gpw', out / f'{name}_scf.gpw',
                                      out / f'{name}_relaxed.xyz', out / f'{name}_gs.json')
-atoms, kpts, needs_relax = build(name)
-if needs_relax and relaxed.exists():
-    atoms = read(relaxed)
+atoms, kpts, needs_relax = build(name, relaxed_dir=out)
 timings = {}
 
 

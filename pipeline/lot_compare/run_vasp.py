@@ -1,0 +1,71 @@
+"""One VASP single point (or PBE relaxation) of a pilot cell at a candidate level of theory.
+
+  python run_vasp.py --cell vacancy63 --xc r2scan_rvv10
+  python run_vasp.py --cell vacancy215 --xc pbe --relax      # 216-atom finite-size cells
+
+Runs in data/vasp/<cell>/<xc>/ (VASP_COMMAND from the module, i.e. srun vasp_std) and
+writes results/lot_compare/<cell>_<xc>.json. All functionals share ENCUT=600 eV,
+PREC=Accurate, EDIFF=1e-6, Gaussian smearing 0.05 eV, spin-paired, and the k-mesh of
+pipeline/cells.py, so differences between functionals are not numerical.
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'pipeline'))
+from cells import build                                   # noqa: E402
+from ase.calculators.vasp import Vasp                     # noqa: E402
+from ase.io import write                                  # noqa: E402
+
+XC = {                                                   # VASP 6.6 INCAR settings
+    'pbe':          dict(xc='PBE'),
+    'optb88_vdw':   dict(gga='BO', param1=0.1833333333, param2=0.22, luse_vdw=True, aggac=0.0),
+    'pbe_mbd':      dict(xc='PBE', ivdw=202),             # MBD@rsSCS
+    'pbe_mbdnl':    dict(xc='PBE', ivdw=263),             # MBD-NL
+    'scan_rvv10':   dict(metagga='SCAN', luse_vdw=True, bparam=15.7, cparam=0.0093, lasph=True),
+    'r2scan_rvv10': dict(metagga='R2SCAN', luse_vdw=True, bparam=11.95, cparam=0.0093, lasph=True),
+    'hse06_mbd':    dict(xc='PBE', lhfcalc=True, hfscreen=0.2, ivdw=202, algo='All',
+                         precfock='Fast'),
+}
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--cell', required=True)
+parser.add_argument('--xc', required=True, choices=sorted(XC))
+parser.add_argument('--relax', action='store_true', help='PBE relaxation of positions (IBRION=2)')
+parser.add_argument('--dry-run', action='store_true', help='write the input files only')
+args = parser.parse_args()
+
+atoms, kpts, _ = build(args.cell)
+workdir = ROOT / 'data' / 'vasp' / args.cell / args.xc
+out = ROOT / 'results' / 'lot_compare'
+out.mkdir(parents=True, exist_ok=True)
+
+workdir.mkdir(parents=True, exist_ok=True)
+settings = dict(pp='PBE', encut=600, prec='Accurate', ediff=1e-6, ismear=0, sigma=0.05, ispin=1,
+                lreal=False, ncore=4, lwave=False, lcharg=False, nelm=120,
+                kpts=kpts, gamma=True, directory=str(workdir))
+settings.update(XC[args.xc])
+if args.relax:
+    settings.update(ibrion=2, isif=2, nsw=150, ediffg=-0.02)
+calc = Vasp(**settings)
+atoms.calc = calc
+
+if args.dry_run:
+    calc.write_input(atoms)
+    print(f'inputs written to {workdir}')
+    raise SystemExit
+
+t0 = time.time()
+energy = atoms.get_potential_energy()
+res = {'cell': args.cell, 'xc': args.xc, 'natoms': len(atoms), 'kpts': list(kpts),
+       'relaxed': args.relax, 'energy': float(energy), 'energy_per_atom': float(energy) / len(atoms),
+       'incar': {k: v for k, v in settings.items() if k not in ('directory', 'kpts')},
+       'wall_s': time.time() - t0, 'ntasks': calc.int_params.get('ncore')}
+if args.relax:
+    res['fmax'] = float(abs(atoms.get_forces()).max())
+    write(out / f'{args.cell}_{args.xc}_relaxed.xyz', atoms)
+(out / f'{args.cell}_{args.xc}.json').write_text(json.dumps(res, indent=2) + '\n')
+print(json.dumps(res, indent=2))
