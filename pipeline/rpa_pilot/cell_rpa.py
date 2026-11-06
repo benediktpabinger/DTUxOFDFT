@@ -104,9 +104,14 @@ if args.stage == 'gs':
     calc.write(str(gpw_scf), mode='all')
     timings['pbe_scf'] = time.time() - t0
     if world.rank == 0:
-        stage_json.write_text(json.dumps(
-            {'E_pbe': e_pbe, 'natoms': len(atoms),
-             'timings_s': timings, 'ntasks_gs': world.size}) + '\n')
+        gs = {'E_pbe': e_pbe, 'natoms': len(atoms),
+              'timings_s': timings, 'ntasks_gs': world.size}
+        if stage_json.exists():               # keep a cached EXX energy (independent of nbands)
+            old = json.loads(stage_json.read_text())
+            if 'E_hf' in old:
+                gs['E_hf'] = old['E_hf']
+                gs['timings_s']['exx'] = old['timings_s'].get('exx')
+        stage_json.write_text(json.dumps(gs) + '\n')
     raise SystemExit
 
 if args.stage == 'diag':
