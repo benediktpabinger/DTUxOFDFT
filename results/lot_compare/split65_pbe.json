@@ -1,0 +1,31 @@
+{
+  "cell": "split65",
+  "xc": "pbe",
+  "natoms": 65,
+  "kpts": [
+    2,
+    2,
+    2
+  ],
+  "relaxed": false,
+  "energy": -579.11275963,
+  "energy_per_atom": -8.90942707123077,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE"
+  },
+  "wall_s": 60.56300687789917,
+  "ntasks": 4
+}

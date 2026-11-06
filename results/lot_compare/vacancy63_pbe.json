@@ -1,0 +1,31 @@
+{
+  "cell": "vacancy63",
+  "xc": "pbe",
+  "natoms": 63,
+  "kpts": [
+    2,
+    2,
+    2
+  ],
+  "relaxed": false,
+  "energy": -566.32172715,
+  "energy_per_atom": -8.989233764285714,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE"
+  },
+  "wall_s": 75.21671056747437,
+  "ntasks": 4
+}
