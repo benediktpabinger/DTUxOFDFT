@@ -9,9 +9,9 @@
     2
   ],
   "spin": true,
-  "relaxed": false,
-  "energy": -579.47550116,
-  "energy_per_atom": -8.915007710153846,
+  "relaxed": true,
+  "energy": -579.48009839,
+  "energy_per_atom": -8.91507843676923,
   "incar": {
     "pp": "PBE",
     "encut": 600,
@@ -93,9 +93,15 @@
       1.0,
       1.0,
       1.0
-    ]
+    ],
+    "ibrion": 2,
+    "isif": 2,
+    "nsw": 150,
+    "ediffg": -0.02,
+    "isym": 0
   },
-  "wall_s": 150.3873360157013,
+  "wall_s": 1660.74187541008,
   "ntasks": 4,
-  "magmom": 1.9999493
+  "magmom": 1.9999999,
+  "fmax": 0.01451589
 }

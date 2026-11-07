@@ -1,15 +1,17 @@
 {
   "cell": "split65",
   "xc": "pbe",
+  "tag": "pbe",
   "natoms": 65,
   "kpts": [
     2,
     2,
     2
   ],
-  "relaxed": false,
-  "energy": -579.11275963,
-  "energy_per_atom": -8.90942707123077,
+  "spin": false,
+  "relaxed": true,
+  "energy": -579.11274048,
+  "energy_per_atom": -8.909426776615383,
   "incar": {
     "pp": "PBE",
     "encut": 600,
@@ -24,8 +26,14 @@
     "lcharg": false,
     "nelm": 120,
     "gamma": true,
-    "xc": "PBE"
+    "xc": "PBE",
+    "ibrion": 2,
+    "isif": 2,
+    "nsw": 150,
+    "ediffg": -0.02,
+    "isym": 0
   },
-  "wall_s": 60.56300687789917,
-  "ntasks": 4
+  "wall_s": 677.5940001010895,
+  "ntasks": 4,
+  "fmax": 0.01580327
 }
