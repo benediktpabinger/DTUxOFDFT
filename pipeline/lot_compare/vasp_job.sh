@@ -5,7 +5,8 @@
 #SBATCH --nodes=1
 #SBATCH --time=06:00:00
 #SBATCH --output=/home/energy/bepab/logs/lot-vasp-%j.out
-# Usage: sbatch vasp_job.sh "<cell>:<xc>[:relax]" ...   e.g. "vacancy63:r2scan_rvv10" "vacancy215:pbe:relax"
+# Usage: sbatch vasp_job.sh "<cell>:<xc>[:flags]" ...  e.g. "vacancy63:r2scan_rvv10" "vacancy215:pbe:--relax"
+# flags are passed to run_vasp.py verbatim (--relax, --kmult 2, --spin; separate several with spaces)
 source /etc/profile            # before set -u: debuginfod.sh references an unset variable
 set -euo pipefail
 module use /home/modules/energy/modules/all
@@ -15,9 +16,10 @@ export PYTHONNOUSERSITE=1
 export VASP_COMMAND="srun --ntasks=$SLURM_NTASKS vasp_std"
 cd /home/energy/bepab/OFDFT
 for task in "$@"; do
-    IFS=: read -r cell xc mode <<< "$task"
-    echo "=== $cell $xc ${mode:-sp}  $(date)"
-    python3 pipeline/lot_compare/run_vasp.py --cell "$cell" --xc "$xc" ${mode:+--relax}
-    rm -f data/vasp/$cell/$xc/{WAVECAR,CHG,CHGCAR,vasprun.xml}   # keep the file count down
+    IFS=: read -r cell xc flags <<< "$task"
+    flags=${flags/relax/--relax}                      # old form "cell:xc:relax" still works
+    echo "=== $cell $xc ${flags:-sp}  $(date)"
+    python3 pipeline/lot_compare/run_vasp.py --cell "$cell" --xc "$xc" $flags
+    rm -f data/vasp/$cell/*/{WAVECAR,CHG,CHGCAR,vasprun.xml}   # keep the file count down
     echo "=== $cell $xc done  $(date)"
 done
