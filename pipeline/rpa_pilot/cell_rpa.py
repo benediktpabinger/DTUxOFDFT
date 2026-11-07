@@ -52,9 +52,12 @@ atoms, kpts, needs_relax = build(name, relaxed_dir=out)
 timings = {}
 
 
+spinpol = bool(atoms.get_initial_magnetic_moments().any())
+
+
 def pbe_calc(txt, **kw):
     return GPAW(mode=PW(args.pw), xc='PBE', kpts={'size': kpts, 'gamma': True},
-                occupations=FermiDirac(0.01), txt=str(out / txt), **kw)
+                occupations=FermiDirac(0.01), spinpol=spinpol, txt=str(out / txt), **kw)
 
 
 if args.stage == 'relax':
@@ -78,7 +81,8 @@ if args.stage == 'gs':
     calc.write(str(gpw_scf), mode='all')
     timings['pbe_scf'] = time.time() - t0
     if world.rank == 0:
-        gs = {'E_pbe': e_pbe, 'natoms': len(atoms),
+        gs = {'E_pbe': e_pbe, 'natoms': len(atoms), 'spinpol': spinpol,
+              'magmom': float(atoms.get_magnetic_moment()) if spinpol else 0.0,
               'timings_s': timings, 'ntasks_gs': world.size}
         if stage_json.exists():               # keep a cached EXX energy (independent of nbands)
             old = json.loads(stage_json.read_text())
@@ -135,7 +139,7 @@ a, e_inf = np.polyfit(x, e_c[-3:], 1)
 
 n = gs['natoms']
 res = {'cell': name, 'natoms': n, 'kpts': list(kpts), 'pw': args.pw, 'ecut': args.ecut,
-       'nbands': gs['nbands'],
+       'nbands': gs['nbands'], 'spinpol': gs.get('spinpol', False), 'magmom': gs.get('magmom', 0.0),
        'E_pbe': gs['E_pbe'], 'E_hf': float(e_hf), 'E_c_rpa': e_c.tolist(),
        'E_c_rpa_extrap': float(e_inf), 'E_rpa_total': float(e_hf + e_inf),
        'E_pbe_per_atom': gs['E_pbe'] / n, 'E_rpa_total_per_atom': float(e_hf + e_inf) / n,

@@ -43,6 +43,7 @@ args = parser.parse_args()
 atoms, kpts, _ = build(args.cell)
 kpts = tuple(k * args.kmult for k in kpts)
 tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '')
+# a cell name ending in 's' (vacancy63s) is already the spin-polarised defect; no extra tag
 workdir = ROOT / 'data' / 'vasp' / args.cell / tag
 out = ROOT / 'results' / 'lot_compare'
 out.mkdir(parents=True, exist_ok=True)
@@ -52,8 +53,9 @@ settings = dict(pp='PBE', encut=600, prec='Accurate', ediff=1e-6, ismear=0, sigm
                 lreal=False, ncore=4, lwave=False, lcharg=False, nelm=120,
                 kpts=kpts, gamma=True, directory=str(workdir))
 settings.update(XC[args.xc])
-if args.spin:
+if args.spin or atoms.get_initial_magnetic_moments().any():
     settings.update(ispin=2, magmom=[1.0] * len(atoms))
+    args.spin = True
 if args.relax:
     # symmetry off and a small random kick, otherwise a defect started from the ideal
     # lattice stays on the symmetric saddle point (Jahn-Teller distortion never happens)
