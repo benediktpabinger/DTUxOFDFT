@@ -1,0 +1,37 @@
+{
+  "cell": "diamond2",
+  "xc": "optb88_vdw",
+  "tag": "optb88_vdw_k2",
+  "natoms": 2,
+  "kpts": [
+    20,
+    20,
+    20
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -15.86700198,
+  "energy_per_atom": -7.93350099,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "gga": "BO",
+    "param1": 0.1833333333,
+    "param2": 0.22,
+    "luse_vdw": true,
+    "aggac": 0.0
+  },
+  "wall_s": 10.20151686668396,
+  "ntasks": 4
+}
