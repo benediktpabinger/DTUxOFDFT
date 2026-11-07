@@ -17,7 +17,7 @@ export VASP_COMMAND="srun --ntasks=$SLURM_NTASKS vasp_std"
 cd /home/energy/bepab/OFDFT
 for task in "$@"; do
     IFS=: read -r cell xc flags <<< "$task"
-    flags=${flags/relax/--relax}                      # old form "cell:xc:relax" still works
+    [ "${flags:-}" = relax ] && flags=--relax         # old form "cell:xc:relax" still works
     echo "=== $cell $xc ${flags:-sp}  $(date)"
     python3 pipeline/lot_compare/run_vasp.py --cell "$cell" --xc "$xc" $flags
     rm -f data/vasp/$cell/*/{WAVECAR,CHG,CHGCAR,vasprun.xml}   # keep the file count down
