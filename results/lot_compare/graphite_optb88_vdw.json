@@ -1,0 +1,35 @@
+{
+  "cell": "graphite",
+  "xc": "optb88_vdw",
+  "natoms": 4,
+  "kpts": [
+    8,
+    8,
+    6
+  ],
+  "relaxed": false,
+  "energy": -32.1330989,
+  "energy_per_atom": -8.033274725,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "gga": "BO",
+    "param1": 0.1833333333,
+    "param2": 0.22,
+    "luse_vdw": true,
+    "aggac": 0.0
+  },
+  "wall_s": 5.974445104598999,
+  "ntasks": 4
+}

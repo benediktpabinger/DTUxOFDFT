@@ -1,0 +1,31 @@
+{
+  "cell": "graphite",
+  "xc": "pbe",
+  "natoms": 4,
+  "kpts": [
+    8,
+    8,
+    6
+  ],
+  "relaxed": false,
+  "energy": -36.85110487,
+  "energy_per_atom": -9.2127762175,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE"
+  },
+  "wall_s": 4.206684589385986,
+  "ntasks": 4
+}

@@ -1,0 +1,35 @@
+{
+  "cell": "graphite_d10",
+  "xc": "r2scan_rvv10",
+  "natoms": 4,
+  "kpts": [
+    8,
+    8,
+    2
+  ],
+  "relaxed": false,
+  "energy": -39.2058753,
+  "energy_per_atom": -9.801468825,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "metagga": "R2SCAN",
+    "luse_vdw": true,
+    "bparam": 11.95,
+    "cparam": 0.0093,
+    "lasph": true
+  },
+  "wall_s": 22.24190378189087,
+  "ntasks": 4
+}

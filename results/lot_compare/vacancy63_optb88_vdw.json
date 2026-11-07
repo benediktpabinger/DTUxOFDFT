@@ -1,0 +1,35 @@
+{
+  "cell": "vacancy63",
+  "xc": "optb88_vdw",
+  "natoms": 63,
+  "kpts": [
+    2,
+    2,
+    2
+  ],
+  "relaxed": false,
+  "energy": -493.15032425,
+  "energy_per_atom": -7.8277829246031745,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "gga": "BO",
+    "param1": 0.1833333333,
+    "param2": 0.22,
+    "luse_vdw": true,
+    "aggac": 0.0
+  },
+  "wall_s": 97.09379506111145,
+  "ntasks": 4
+}

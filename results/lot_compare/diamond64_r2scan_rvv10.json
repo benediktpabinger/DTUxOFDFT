@@ -1,0 +1,35 @@
+{
+  "cell": "diamond64",
+  "xc": "r2scan_rvv10",
+  "natoms": 64,
+  "kpts": [
+    2,
+    2,
+    2
+  ],
+  "relaxed": false,
+  "energy": -626.7357807,
+  "energy_per_atom": -9.7927465734375,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "metagga": "R2SCAN",
+    "luse_vdw": true,
+    "bparam": 11.95,
+    "cparam": 0.0093,
+    "lasph": true
+  },
+  "wall_s": 113.47052049636841,
+  "ntasks": 4
+}

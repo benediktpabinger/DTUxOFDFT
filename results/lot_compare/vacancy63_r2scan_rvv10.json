@@ -1,0 +1,35 @@
+{
+  "cell": "vacancy63",
+  "xc": "r2scan_rvv10",
+  "natoms": 63,
+  "kpts": [
+    2,
+    2,
+    2
+  ],
+  "relaxed": false,
+  "energy": -609.90308492,
+  "energy_per_atom": -9.681001347936508,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "metagga": "R2SCAN",
+    "luse_vdw": true,
+    "bparam": 11.95,
+    "cparam": 0.0093,
+    "lasph": true
+  },
+  "wall_s": 196.22673916816711,
+  "ntasks": 4
+}
