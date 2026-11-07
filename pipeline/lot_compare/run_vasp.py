@@ -55,7 +55,10 @@ settings.update(XC[args.xc])
 if args.spin:
     settings.update(ispin=2, magmom=[1.0] * len(atoms))
 if args.relax:
-    settings.update(ibrion=2, isif=2, nsw=150, ediffg=-0.02)
+    # symmetry off and a small random kick, otherwise a defect started from the ideal
+    # lattice stays on the symmetric saddle point (Jahn-Teller distortion never happens)
+    settings.update(ibrion=2, isif=2, nsw=150, ediffg=-0.02, isym=0)
+    atoms.rattle(stdev=0.02, seed=0)
 calc = Vasp(**settings)
 atoms.calc = calc
 

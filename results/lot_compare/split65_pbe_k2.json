@@ -1,0 +1,33 @@
+{
+  "cell": "split65",
+  "xc": "pbe",
+  "tag": "pbe_k2",
+  "natoms": 65,
+  "kpts": [
+    4,
+    4,
+    4
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -578.92387128,
+  "energy_per_atom": -8.906521096615384,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE"
+  },
+  "wall_s": 215.56150484085083,
+  "ntasks": 4
+}
