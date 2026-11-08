@@ -48,26 +48,31 @@ def observables(E):
 
 
 rows = []
-# --- RPA (gold standard)
-r = {c: load(RPA / f'{c}.json') for c in ['diamond64', 'vacancy63', 'split65', 'graphite', 'graphite_d10']}
+# --- RPA (gold standard); defect cells spin-paired ('') and triplet ('s')
+r = {c: load(RPA / f'{c}.json') for c in ['diamond64', 'vacancy63', 'split65', 'vacancy63s', 'split65s',
+                                           'graphite', 'graphite_d10']}
 r['diamond2'] = load(RPA / 'diamond_k10.json')
 if r['diamond2'] is not None:                              # 2-atom record stores per-atom E_hf
     r['diamond2'] = dict(r['diamond2'], E_hf=2 * r['diamond2']['E_hf_per_atom'],
                          E_c_rpa=[2 * e for e in r['diamond2']['E_c_rpa_per_atom']])
-E = {c: rpa_energy(r[c], [150, 200]) for c in ['diamond64', 'vacancy63', 'split65']}
-E.update({c: rpa_energy(r[c], [200, 250, 300, 350]) for c in ['graphite', 'graphite_d10', 'diamond2']})
-rows.append(dict(lot='rpa@pbe', **observables(E)))
+for suffix, label in [('', 'spin-paired defects'), ('s', 'triplet defects')]:
+    E = {'diamond64': rpa_energy(r['diamond64'], [150, 200])}
+    E.update({c: rpa_energy(r[c + suffix], [150, 200]) for c in ['vacancy63', 'split65']})
+    E.update({c: rpa_energy(r[c], [200, 250, 300, 350]) for c in ['graphite', 'graphite_d10', 'diamond2']})
+    rows.append(dict(lot=f'rpa@pbe ({label})', **observables(E)))
 E = {c: (r[c]['E_pbe'] if r[c] else None) for c in ['diamond64', 'vacancy63', 'split65', 'graphite', 'graphite_d10']}
 E['diamond2'] = 2 * r['diamond2']['E_pbe_per_atom'] if r['diamond2'] else None
-rows.append(dict(lot='pbe (gpaw)', **observables(E)))
+rows.append(dict(lot='pbe (gpaw, spin-paired)', **observables(E)))
 
-# --- VASP candidate functionals
+# --- VASP candidate functionals, spin-paired and triplet defect cells
 for xc in XCS:
-    E = {}
-    for c in ['diamond64', 'vacancy63', 'split65', 'graphite', 'graphite_d10', 'diamond2']:
-        rec = load(LOT / f'{c}_{xc}.json')
-        E[c] = rec['energy'] if rec else None
-    rows.append(dict(lot=xc, **observables(E)))
+    for suffix, label in [('', 'spin-paired'), ('s', 'triplet')]:
+        E = {}
+        for c in ['diamond64', 'vacancy63', 'split65', 'graphite', 'graphite_d10', 'diamond2']:
+            cell = c + suffix if c in ('vacancy63', 'split65') else c
+            rec = load(LOT / f'{cell}_{xc}.json')
+            E[c] = rec['energy'] if rec else None
+        rows.append(dict(lot=f'{xc} ({label})', **observables(E)))
 
 # --- finite-size correction at PBE: E_f(216-cell) - E_f(64-cell)
 fs = {c: load(LOT / f'{c}_pbe.json') for c in ['diamond216', 'vacancy215', 'split217', 'diamond64', 'vacancy63', 'split65']}
