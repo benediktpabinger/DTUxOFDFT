@@ -60,7 +60,13 @@ if args.relax:
     # symmetry off and a small random kick, otherwise a defect started from the ideal
     # lattice stays on the symmetric saddle point (Jahn-Teller distortion never happens)
     settings.update(ibrion=2, isif=2, nsw=150, ediffg=-0.02, isym=0)
-    atoms.rattle(stdev=0.02, seed=0)
+    contcar = workdir / 'CONTCAR'
+    if contcar.exists() and contcar.stat().st_size > 0:   # continue an unfinished relaxation
+        from ase.io import read
+        atoms.set_positions(read(contcar).get_positions())
+        print(f'continuing from {contcar}')
+    else:
+        atoms.rattle(stdev=0.02, seed=0)
 calc = Vasp(**settings)
 atoms.calc = calc
 

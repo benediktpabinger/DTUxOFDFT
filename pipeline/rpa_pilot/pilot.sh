@@ -18,7 +18,8 @@ cd /home/energy/bepab/OFDFT
 S=pipeline/rpa_pilot/cell_rpa.py
 STAGES=${STAGES:-"relax gs diag rpa"}
 ECUT=${ECUT:+--ecut $ECUT}
-NRANKS=${NRANKS:-$SLURM_NTASKS}   # RPA ranks; fewer than cores lowers the chi0 memory (one copy per rank)
+NRANKS=${NRANKS:-$SLURM_NTASKS}   # RPA ranks; memory per node scales with ranks per node (each rank
+MPIEXEC_FLAGS=${MPIEXEC_FLAGS:-}  # holds all bands of its k-points), e.g. MPIEXEC_FLAGS="--map-by ppr:16:node"
 for cell in "$@"; do
     echo "=== $cell  $(date)"
     for stage in $STAGES; do
@@ -35,7 +36,7 @@ for cell in "$@"; do
                 OMP_NUM_THREADS=1 mpiexec -n "$SLURM_NTASKS" gpaw python $S -- --cell "$cell" --stage diag $ECUT ;;
             rpa)
                 echo "--- rpa"
-                OMP_NUM_THREADS=1 mpiexec -n "$NRANKS" gpaw python $S -- --cell "$cell" --stage rpa $ECUT ;;
+                OMP_NUM_THREADS=1 mpiexec -n "$NRANKS" $MPIEXEC_FLAGS gpaw python $S -- --cell "$cell" --stage rpa $ECUT ;;
         esac
     done
     echo "=== $cell done  $(date)"
