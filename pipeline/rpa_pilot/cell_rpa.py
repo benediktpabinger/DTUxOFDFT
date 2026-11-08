@@ -78,11 +78,11 @@ if args.stage == 'gs':
     calc = pbe_calc(f'{name}_pbe.txt', convergence={'density': 1e-6})
     atoms.calc = calc
     e_pbe = atoms.get_potential_energy()
+    magmom = float(atoms.get_magnetic_moment()) if spinpol else 0.0   # collective: all ranks
     calc.write(str(gpw_scf), mode='all')
     timings['pbe_scf'] = time.time() - t0
     if world.rank == 0:
-        gs = {'E_pbe': e_pbe, 'natoms': len(atoms), 'spinpol': spinpol,
-              'magmom': float(atoms.get_magnetic_moment()) if spinpol else 0.0,
+        gs = {'E_pbe': e_pbe, 'natoms': len(atoms), 'spinpol': spinpol, 'magmom': magmom,
               'timings_s': timings, 'ntasks_gs': world.size}
         if stage_json.exists():               # keep a cached EXX energy (independent of nbands)
             old = json.loads(stage_json.read_text())
