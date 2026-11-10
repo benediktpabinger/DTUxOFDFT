@@ -1,6 +1,6 @@
 lot,E_f_vacancy,E_f_split,exfoliation_per_atom,diamond_minus_graphite_per_atom
 rpa@pbe (spin-paired defects),8.2184,12.8553,0.0637,-0.0238
-rpa@pbe (triplet defects),,,0.0637,-0.0238
+rpa@pbe (triplet defects),7.8887,12.2813,0.0637,-0.0238
 "pbe (gpaw, spin-paired)",6.6152,11.9973,-0.0130,0.1183
 pbe (spin-paired),6.6106,12.0083,-0.0135,0.1177
 pbe (triplet),6.4452,11.6409,-0.0135,0.1177
