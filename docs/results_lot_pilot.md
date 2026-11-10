@@ -1,4 +1,12 @@
-# Level-of-theory pilot on carbon: status 2026-11-08 (evening)
+# Level-of-theory pilot on carbon: status 2026-11-10 (morning)
+
+**Headline (2026-11-10):** the triplet RPA reference is in. RPA puts the vacancy at **7.89 eV** and the
+split interstitial at **12.28 eV** (64-atom cells, 150/200 eV extrapolation, 3 h each on a 4 TB
+xeon32el9 node with 32 ranks, 490 GB peak). Every semilocal candidate is 1.3–1.4 eV too low on the
+vacancy and 0.5–0.9 eV too low on the split interstitial; HSE06+MBD closes about half of the vacancy
+gap (7.21) and none of the split gap (11.39). Caveats before this is quoted as "the answer": 64-atom
+cell (triplet finite-size correction pending), two-point cutoff extrapolation, no independent RPA
+cross-check yet (the VASP low-scaling route ran for diamond2 but needs work for graphite/64-atom cells).
 
 Purpose: find a level of theory (LOT) that represents carbon well enough to relabel / extend
 C-GAP-20U, by comparing candidate functionals against a high-level reference on a few
@@ -26,7 +34,7 @@ spin-paired for every LOT (closed-shell); "spin-paired" vs "triplet" refers to t
 
 | LOT | E_f(vac) spin-paired | E_f(vac) triplet | E_f(split) spin-paired | E_f(split) triplet | exfoliation/atom | diamond − graphite/atom |
 |---|---|---|---|---|---|---|
-| RPA@PBE (GPAW) | 8.22* | running | 12.86* | running | 0.064 (8×8×6) / 0.077 (12×12×9) | −0.024 / −0.022 |
+| RPA@PBE (GPAW) | 8.22* | **7.89** | 12.86* | **12.28** | 0.064 (8×8×6) / 0.077 (12×12×9) | −0.024 / −0.022 |
 | PBE (VASP; GPAW agrees to 0.01) | 6.61 | 6.45 | 12.01 | 11.64 | −0.013 | 0.118 |
 | optB88-vdW (C-GAP-20U labels) | 6.61 | 6.45 | 12.15 | 11.79 | 0.070 | 0.100 |
 | PBE+MBD | 6.73 | 6.57 | 11.78 | 11.41 | 0.046 | 0.048 |
@@ -37,6 +45,8 @@ spin-paired for every LOT (closed-shell); "spin-paired" vs "triplet" refers to t
 | GAP-20 paper (optB88-vdW, 216 atoms, spin-paired) | 6.6 | – | 11.4 | – | – | – |
 
 \* spin-paired defect cells are metallic (see below); these RPA values are not converged quantities.
+Candidates on the triplet cells use the VASP ISPIN=2 relaxed geometries; the triplet RPA uses the same
+geometries (GPAW ground state, magnetic moment 2.00 μB in both codes).
 
 Finite-size at PBE, 216-atom minus 64-atom cell (both relaxed with ISYM=0): spin-paired
 E_f(vac) +0.24 eV, E_f(split) −0.36 eV. These shifts are dominated by k-sampling of the half-filled
@@ -49,10 +59,15 @@ diamond − graphite difference is stable (−24 → −22 meV/atom). Quote RPA 
 denser-mesh check outstanding.
 
 Cost on one xeon24 node: PBE 64-atom single point 40 s; meta-GGA+rVV10 ~3 min; MBD adds seconds;
-HSE06+MBD 64-atom 0.5–3 h. RPA (GPAW): 64-atom spin-paired cell 77 min EXX + ~35 min per irreducible
-q-point at 150/200 eV (4–8 q), peak memory 300–390 GB → xeon40 nodes only. Spin-polarised doubles the
-wave-function memory; it only fits with ≤16 ranks per node (memory scales with ranks per node), so the
-triplet RPA runs on 2 xeon40 nodes × 16 ranks. ≈ 15–30 node-hours per defect cell.
+HSE06+MBD 64-atom 0.5–11 h. RPA (GPAW): 64-atom spin-paired cell 77 min EXX + ~35 min per irreducible
+q-point at 150/200 eV (4–8 q), peak memory 300–390 GB → xeon40 nodes. Spin-polarised cells need
+~490 GB (memory scales with ranks per node × bands × spins, and q ≠ 0 doubles it); the only
+policy-compliant place for them is the 4 TB `xeon32el9` partition (32 ranks, `--mem` ≥ 700 GB
+required, 4 nodes), where each triplet cell took 3 h. Four attempts on xeon40 nodes failed (OOM at
+q ≠ 0, or killed for using 8 of 40 cores). VASP's low-scaling RPA (`ALGO=ACFDTR`) was set up as an
+alternative (`pipeline/lot_compare/run_vasp_rpa.py`): it reproduces the diamond2 RPA correlation energy
+to 0.1 eV/atom, but the exact-diagonalisation step (NBANDS = all plane waves) ran out of memory for
+the 64-atom cells on 256 GB nodes and the graphite (semimetal) RPA step gave nonsense; parked.
 
 ## What the table says
 
@@ -68,7 +83,16 @@ triplet RPA runs on 2 xeon40 nodes × 16 ranks. ≈ 15–30 node-hours per defec
   (vac 6.45–6.58) and 0.39 eV (split 11.40–11.79).
 - Hybrid vs semilocal on the triplet vacancy: HSE06+MBD 7.21 vs 6.45–6.58 — a 0.65 eV effect of
   reduced self-interaction on the dangling bonds. On the split interstitial HSE06+MBD (11.39) sits
-  inside the semilocal pack. The triplet RPA numbers decide which is right.
+  inside the semilocal pack.
+- Triplet RPA: vacancy 7.89, split 12.28. Ranking of the candidates by distance from RPA on the two
+  defects (vac / split, eV): HSE06+MBD −0.68 / −0.89; optB88-vdW −1.44 / −0.49; r²SCAN+rVV10 −1.32 /
+  −0.75; PBE+MBD-NL −1.31 / −0.88; PBE −1.44 / −0.64. No candidate is within 0.5 eV on both; the
+  vacancy (dangling bonds) is the harder case and only exact exchange helps there. If RPA is accepted
+  as the reference, the defect test rules out every semilocal candidate at the 1 eV level, and the
+  choice becomes a cost/accuracy trade-off between HSE06+MBD and "semilocal + accept a known bias".
+- The RPA ⟶ semilocal gap is similar for the spin-paired cells (8.22/12.86 vs 6.6–7.2/11.8–12.4), so
+  it is not an artefact of the spin treatment, though the spin-paired RPA values themselves are not
+  converged quantities.
 
 ## Problem found: spin-paired defect cells are metallic
 
