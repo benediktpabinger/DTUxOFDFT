@@ -19,6 +19,9 @@ for task in "$@"; do
     IFS=: read -r cell xc flags <<< "$task"
     [ "${flags:-}" = relax ] && flags=--relax         # old form "cell:xc:relax" still works
     echo "=== $cell $xc ${flags:-sp}  $(date)"
+    if [ -z "${flags:-}" ] && [ -f "results/lot_compare/${cell}_${xc}.json" ]; then
+        echo "=== $cell $xc already done, skipping"; continue
+    fi
     python3 pipeline/lot_compare/run_vasp.py --cell "$cell" --xc "$xc" $flags
     rm -f data/vasp/$cell/*/{WAVECAR,CHG,CHGCAR,vasprun.xml}   # keep the file count down
     echo "=== $cell $xc done  $(date)"
