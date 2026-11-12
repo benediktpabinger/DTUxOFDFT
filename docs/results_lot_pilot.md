@@ -84,12 +84,16 @@ the 64-atom cells on 256 GB nodes and the graphite (semimetal) RPA step gave non
 - Hybrid vs semilocal on the triplet vacancy: HSE06+MBD 7.21 vs 6.45–6.58 — a 0.65 eV effect of
   reduced self-interaction on the dangling bonds. On the split interstitial HSE06+MBD (11.39) sits
   inside the semilocal pack.
-- Triplet RPA: vacancy 7.89, split 12.28. Ranking of the candidates by distance from RPA on the two
-  defects (vac / split, eV): HSE06+MBD −0.68 / −0.89; optB88-vdW −1.44 / −0.49; r²SCAN+rVV10 −1.32 /
-  −0.75; PBE+MBD-NL −1.31 / −0.88; PBE −1.44 / −0.64. No candidate is within 0.5 eV on both; the
-  vacancy (dangling bonds) is the harder case and only exact exchange helps there. If RPA is accepted
-  as the reference, the defect test rules out every semilocal candidate at the 1 eV level, and the
-  choice becomes a cost/accuracy trade-off between HSE06+MBD and "semilocal + accept a known bias".
+- Triplet RPA: vacancy 7.89, split 12.28. The methods fall into three tiers by cost and role:
+  tier 1 reference (RPA, 3 h per 64-atom cell on a 4 TB node), tier 2 hybrid (HSE06+MBD, 0.5–11 h per
+  cell: usable on a subset, not on the whole set, and not independent enough of the candidates to be a
+  reference), tier 3 scalable candidates (seconds to minutes per cell). Distance from RPA on the two
+  defects (vac / split, eV), tier 3: optB88-vdW −1.44 / −0.49; r²SCAN+rVV10 −1.32 / −0.75; PBE+MBD-NL
+  −1.31 / −0.88; PBE −1.44 / −0.64 — no scalable candidate within 0.5 eV on both. Tier 2 HSE06+MBD:
+  −0.68 / −0.89, i.e. half of the vacancy gap recovered, none of the split gap. The vacancy (dangling
+  bonds) is the harder case and only exact exchange helps there. Finite-size corrections at PBE
+  (triplet): vacancy +0.08, split −0.34 eV, which brings the split-interstitial gaps to tier 3 down to
+  0.2–0.5 eV if applied to RPA.
 - The RPA ⟶ semilocal gap is similar for the spin-paired cells (8.22/12.86 vs 6.6–7.2/11.8–12.4), so
   it is not an artefact of the spin treatment, though the spin-paired RPA values themselves are not
   converged quantities.
