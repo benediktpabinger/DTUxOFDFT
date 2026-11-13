@@ -1,0 +1,34 @@
+{
+  "cell": "diamond216",
+  "xc": "pbe_mbd",
+  "tag": "pbe_mbd",
+  "natoms": 216,
+  "kpts": [
+    2,
+    2,
+    2
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -2011.14125898,
+  "energy_per_atom": -9.310839161944445,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE",
+    "ivdw": 202
+  },
+  "wall_s": 20663.688534975052,
+  "ntasks": 4
+}
