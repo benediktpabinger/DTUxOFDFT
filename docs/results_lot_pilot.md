@@ -50,7 +50,11 @@ geometries (GPAW ground state, magnetic moment 2.00 μB in both codes).
 
 Finite-size at PBE, 216-atom minus 64-atom cell (both relaxed with ISYM=0): spin-paired
 E_f(vac) +0.24 eV, E_f(split) −0.36 eV. These shifts are dominated by k-sampling of the half-filled
-defect band, not by image interaction. Triplet 216-atom relaxations are queued (they need >24 h).
+defect band, not by image interaction. Triplet (the cells that matter): vacancy +0.08 eV, split
+interstitial −0.34 eV at PBE; the same shift comes out of optB88-vdW, PBE+MBD, PBE+MBD-NL and
+r²SCAN+rVV10 single points on the PBE geometries to within 0.01 eV (vacancy) / 0.015 eV (split).
+Applied to RPA: vacancy 7.97 eV, split interstitial 11.94 eV. The r²SCAN+rVV10 and MBD-NL runs on the
+215-atom triplet vacancy did not finish in 24 h and were not repeated.
 
 k-convergence: at the GGA level 8×8×6 graphite / 10³ diamond is converged to ~1 meV/atom for both
 graphite observables (checked at 16×16×12 / 20³). At the RPA level the exfoliation energy still moves
