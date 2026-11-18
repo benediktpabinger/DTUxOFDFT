@@ -1,0 +1,37 @@
+{
+  "cell": "vacancy215",
+  "xc": "hse06",
+  "tag": "hse06_g",
+  "natoms": 215,
+  "kpts": [
+    1,
+    1,
+    1
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -2258.64058536,
+  "energy_per_atom": -10.505305048186047,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE",
+    "lhfcalc": true,
+    "hfscreen": 0.2,
+    "algo": "All",
+    "precfock": "Fast"
+  },
+  "wall_s": 2095.95361995697,
+  "ntasks": 4
+}
