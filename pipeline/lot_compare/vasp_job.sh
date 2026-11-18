@@ -23,6 +23,5 @@ for task in "$@"; do
         echo "=== $cell $xc already done, skipping"; continue
     fi
     python3 pipeline/lot_compare/run_vasp.py --cell "$cell" --xc "$xc" $flags
-    rm -f data/vasp/$cell/*/{WAVECAR,CHG,CHGCAR,vasprun.xml}   # keep the file count down
     echo "=== $cell $xc done  $(date)"
 done

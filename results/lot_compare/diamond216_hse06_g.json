@@ -1,0 +1,37 @@
+{
+  "cell": "diamond216",
+  "xc": "hse06",
+  "tag": "hse06_g",
+  "natoms": 216,
+  "kpts": [
+    1,
+    1,
+    1
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -2276.96496678,
+  "energy_per_atom": -10.541504475833333,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE",
+    "lhfcalc": true,
+    "hfscreen": 0.2,
+    "algo": "All",
+    "precfock": "Fast"
+  },
+  "wall_s": 1997.519773721695,
+  "ntasks": 4
+}

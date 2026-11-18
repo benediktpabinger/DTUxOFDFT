@@ -141,3 +141,7 @@ if args.relax:
     write(out / f'{args.cell}_{tag}_relaxed.xyz', atoms)
 (out / f'{args.cell}_{tag}.json').write_text(json.dumps(res, indent=2) + '\n')
 print(json.dumps(res, indent=2))
+# keep the file count down. Only this run's directory: deleting vasprun.xml under another tag of the
+# same cell kills rank 0 of a VASP run still writing there (the other ranks then spin until the time limit).
+for name in ('WAVECAR', 'CHG', 'CHGCAR', 'vasprun.xml'):
+    (workdir / name).unlink(missing_ok=True)
