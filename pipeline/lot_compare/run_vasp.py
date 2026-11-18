@@ -39,13 +39,15 @@ parser.add_argument('--relax', action='store_true', help='PBE relaxation of posi
 parser.add_argument('--dry-run', action='store_true', help='write the input files only')
 parser.add_argument('--kmult', type=int, default=1, help='multiply the default k-mesh (convergence checks)')
 parser.add_argument('--spin', action='store_true', help='spin-polarised (ISPIN=2, high-spin start)')
+parser.add_argument('--bs', action='store_true',
+                    help='broken-symmetry singlet: +1/-1 moments on the defect atoms, total moment 0')
 parser.add_argument('--fixocc', action='store_true',
                     help='integer occupations, identical at every k-point (ISMEAR=-2, FERWE/FERDO), triplet')
 args = parser.parse_args()
 
 atoms, kpts, _ = build(args.cell)
 kpts = tuple(k * args.kmult for k in kpts)
-tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '') + ('_fixocc' if args.fixocc else '')
+tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '') + ('_fixocc' if args.fixocc else '') + ('_bs' if args.bs else '')
 # a cell name ending in 's' (vacancy63s) is already the spin-polarised defect; no extra tag
 workdir = ROOT / 'data' / 'vasp' / args.cell / tag
 out = ROOT / 'results' / 'lot_compare'
@@ -58,6 +60,25 @@ settings = dict(pp='PBE', encut=600, prec='Accurate', ediff=1e-6, ismear=0, sigm
 settings.update(XC[args.xc])
 if args.spin or atoms.get_initial_magnetic_moments().any():
     settings.update(ispin=2, magmom=[1.0] * len(atoms))
+    args.spin = True
+bs_atoms = None
+if args.bs:
+    # Broken-symmetry (open-shell) singlet, the usual single-determinant stand-in for the
+    # multi-determinant singlet: opposite moments on the atoms carrying the unpaired electrons,
+    # total moment constrained to zero. Vacancy: the 4 neighbours of the empty site (2 up, 2 down);
+    # split interstitial: the two dumbbell atoms (last two atoms).
+    from ase.geometry import find_mic
+    _, dist = find_mic(atoms.positions, atoms.cell, pbc=True)       # defect site is the origin
+    if args.cell.startswith('vacancy'):
+        bs_atoms = [int(i) for i in np.argsort(dist)[:4]]
+        signs = [1, 1, -1, -1]
+    else:
+        bs_atoms = [len(atoms) - 2, len(atoms) - 1]
+        signs = [1, -1]
+    mag = [0.0] * len(atoms)
+    for i, sg in zip(bs_atoms, signs):
+        mag[i] = 1.0 * sg
+    settings.update(ispin=2, magmom=mag, nupdown=0, lorbit=11, isym=0)
     args.spin = True
 if args.fixocc:
     # same integer filling at every k-point: N/2+1 spin-up and N/2-1 spin-down bands (S = 1).
@@ -97,6 +118,11 @@ res = {'cell': args.cell, 'xc': args.xc, 'tag': tag, 'natoms': len(atoms), 'kpts
        'wall_s': time.time() - t0, 'ntasks': calc.int_params.get('ncore')}
 if args.spin:
     res['magmom'] = float(atoms.get_magnetic_moment())
+if bs_atoms is not None:
+    m = atoms.get_magnetic_moments()
+    res['bs_atoms'] = bs_atoms
+    res['bs_local_moments'] = [float(m[i]) for i in bs_atoms]
+    res['sum_abs_moments'] = float(abs(m).sum())
 if args.relax:
     res['fmax'] = float(abs(atoms.get_forces()).max())
     write(out / f'{args.cell}_{tag}_relaxed.xyz', atoms)
