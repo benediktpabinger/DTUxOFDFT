@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / 'pipeline'))
 from cells import build                                   # noqa: E402
 from ase.calculators.vasp import Vasp                     # noqa: E402
 from ase.io import write                                  # noqa: E402
+import numpy as np                                        # noqa: E402
 
 XC = {                                                   # VASP 6.6 INCAR settings
     'pbe':          dict(xc='PBE'),
@@ -38,11 +39,13 @@ parser.add_argument('--relax', action='store_true', help='PBE relaxation of posi
 parser.add_argument('--dry-run', action='store_true', help='write the input files only')
 parser.add_argument('--kmult', type=int, default=1, help='multiply the default k-mesh (convergence checks)')
 parser.add_argument('--spin', action='store_true', help='spin-polarised (ISPIN=2, high-spin start)')
+parser.add_argument('--fixocc', action='store_true',
+                    help='integer occupations, identical at every k-point (ISMEAR=-2, FERWE/FERDO), triplet')
 args = parser.parse_args()
 
 atoms, kpts, _ = build(args.cell)
 kpts = tuple(k * args.kmult for k in kpts)
-tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '')
+tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '') + ('_fixocc' if args.fixocc else '')
 # a cell name ending in 's' (vacancy63s) is already the spin-polarised defect; no extra tag
 workdir = ROOT / 'data' / 'vasp' / args.cell / tag
 out = ROOT / 'results' / 'lot_compare'
@@ -56,6 +59,15 @@ settings.update(XC[args.xc])
 if args.spin or atoms.get_initial_magnetic_moments().any():
     settings.update(ispin=2, magmom=[1.0] * len(atoms))
     args.spin = True
+if args.fixocc:
+    # same integer filling at every k-point: N/2+1 spin-up and N/2-1 spin-down bands (S = 1).
+    # ISYM=0: the 2x2x2 Gamma-centred mesh then has all 8 points (none are related by time reversal).
+    nel = 4 * len(atoms)
+    nup, ndn, nb, nk = nel // 2 + 1, nel // 2 - 1, nel // 2 + 64, int(np.prod(kpts))
+    settings.update(ismear=-2, isym=0, nbands=nb, nupdown=2,
+                    custom={'FERWE': ' '.join([f'{nup}*1.0 {nb - nup}*0.0'] * nk),
+                            'FERDO': ' '.join([f'{ndn}*1.0 {nb - ndn}*0.0'] * nk)})
+    settings.pop('sigma', None)
 if args.relax:
     # symmetry off and a small random kick, otherwise a defect started from the ideal
     # lattice stays on the symmetric saddle point (Jahn-Teller distortion never happens)
