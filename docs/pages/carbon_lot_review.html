@@ -1,0 +1,241 @@
+<title>Carbon LOT Review Packet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one reading column; each decision is a fixed four-row block (did / why / evidence / check) */
+:root {
+  --bg: #f7f7f4; --surface: #fdfdfb; --fg: #111110; --fg2: #504f4b; --muted: #85837c;
+  --line: #e2e1da; --ring: rgba(17,17,16,0.10); --accent: #1f5fa8; --flag: #a8501f; --flagbg: #fbf1ea;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e0e0d; --surface: #1a1a19; --fg: #efeeea; --fg2: #c2c1b7; --muted: #8b8982;
+  --line: #2c2c2a; --ring: rgba(255,255,255,0.10); --accent: #6fa6ea; --flag: #e5905a; --flagbg: #2a1e16; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e0e0d; --surface: #1a1a19; --fg: #efeeea; --fg2: #c2c1b7; --muted: #8b8982;
+  --line: #2c2c2a; --ring: rgba(255,255,255,0.10); --accent: #6fa6ea; --flag: #e5905a; --flagbg: #2a1e16; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 860px; margin: 0 auto; display: grid; gap: 36px; }
+h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 19px; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0; max-width: 72ch; }
+.lead { color: var(--fg2); }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+.meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
+code { font-family: var(--mono); font-size: 0.9em; }
+pre { font-family: var(--mono); font-size: 12.5px; line-height: 1.45; background: var(--surface); border: 1px solid var(--ring); border-radius: 6px; padding: 10px 12px; overflow-x: auto; margin: 0; }
+.toc { display: grid; gap: 4px; font-size: 14px; color: var(--fg2); }
+.toc a { color: var(--accent); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.dec { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; }
+.dec h3 { margin: 0; font-size: 15.5px; display: flex; gap: 10px; align-items: baseline; }
+.dec h3 .id { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.rows { display: grid; grid-template-columns: 82px 1fr; gap: 4px 12px; font-size: 14px; }
+.rows dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 3px; }
+.rows dd { margin: 0; min-width: 0; }
+.rows dd.check { color: var(--fg); }
+.rows dd.check::before { content: "☐ "; color: var(--accent); }
+.decs { display: grid; gap: 12px; }
+.flag { background: var(--flagbg); border-left: 3px solid var(--flag); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 14px; }
+.flags { display: grid; gap: 8px; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--fg2); font-size: 12.5px; white-space: nowrap; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.two > div { min-width: 0; }
+.two h4 { margin: 0 0 6px; font-size: 13px; color: var(--fg2); }
+.foot { font-size: 12.5px; color: var(--muted); max-width: 76ch; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 480px) { .rows { grid-template-columns: 1fr; } .rows dt { padding-top: 6px; } }
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Carbon level-of-theory pilot · for cross-checking</div>
+  <h1>Carbon LOT Review Packet</h1>
+  <p class="lead">Everything a reviewer needs to check the setup behind the numbers: each decision with its reasoning and evidence, the settings verbatim, what was validated, and what we are unsure about. Results and their reading are on a separate page.</p>
+  <div class="meta"><span>Benedikt Pabinger, DTU Energy · 2026-11-12</span><span>Repo: <code>OFDFT</code> (git) · note <code>docs/results_lot_pilot.md</code></span><span>Codes: GPAW 26.7.0, VASP 6.6.1</span></div>
+</header>
+
+<section>
+  <h2>Contents</h2>
+  <div class="toc">
+    <a href="#aim">1. What the calculations are for</a>
+    <a href="#decisions">2. Decisions, each with evidence and what to check</a>
+    <a href="#settings">3. Settings verbatim</a>
+    <a href="#validation">4. What was validated, and how</a>
+    <a href="#unsure">5. What we are not sure about</a>
+    <a href="#repro">6. Reproduction</a>
+  </div>
+</section>
+
+<section id="aim">
+  <h2>1. What the calculations are for</h2>
+  <p>We want a level of theory that describes carbon well enough to relabel or extend the C-GAP-20U dataset (6,088 periodic carbon structures, labels at optB88-vdW, spin-paired). The pilot compares candidate functionals against RPA on four energy differences that probe different physics: a diamond vacancy and a ⟨100⟩ split interstitial (bond breaking and over-coordination), graphite exfoliation (dispersion), and the diamond–graphite energy difference (sp³ vs sp²). All methods are evaluated on identical atomic coordinates with matched numerical settings, so a difference between two rows is a difference between functionals and nothing else.</p>
+  <p style="margin-top:8px">The methods fall into three tiers by cost and role: <b>tier 1</b>, the reference (RPA@PBE, ~3 h per 64-atom cell on a 4 TB node); <b>tier 2</b>, a hybrid (HSE06+MBD, 0.5–11 h per cell) that can cover a subset of structures; <b>tier 3</b>, the scalable candidates (PBE, optB88-vdW, PBE+MBD, PBE+MBD-NL, SCAN+rVV10, r²SCAN+rVV10; seconds to minutes per cell) that could relabel the whole set.</p>
+</section>
+
+<section id="decisions">
+  <h2>2. Decisions, each with evidence and what to check</h2>
+  <div class="decs">
+
+    <div class="dec"><h3><span class="id">D1</span>Reference (tier 1): EXX + RPA correlation on PBE orbitals (RPA@PBE)</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>GPAW 26.7, non-self-consistent: PBE ground state → full diagonalisation of all plane-wave bands → Hartree–Fock energy on the PBE orbitals → ACFDT-RPA correlation (16 Gauss–Legendre frequencies, bands = number of plane waves at the response cutoff).</dd>
+        <dt>Why</dt><dd>A reference from a different class of theory than all candidates (they are all semilocal or hybrid); standard for dispersion benchmarks and known to correct self-interaction on localised states.</dd>
+        <dt>Evidence</dt><dd>Reproduces the 2-atom diamond RPA correlation energy of VASP's independent implementation to 0.1 eV/atom. Graphite exfoliation 64–77 meV/atom vs 48–62 in the RPA literature.</dd>
+        <dt>Check</dt><dd class="check">Is RPA@PBE an acceptable reference for defect formation energies in carbon, given RPA's known tendency to overshoot formation energies by a few tenths of an eV? Would rSE/SOSEX corrections or literature DMC be expected to change the picture?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D2</span>Supercell: 64 atoms for RPA, 216 atoms at PBE for the finite-size correction</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>Defects in a 2×2×2 conventional diamond cell (7.13 Å, Γ-centred 2×2×2 k). Same defects relaxed in a 3×3×3 cell (10.7 Å, 2×2×2 k) at PBE. Correction: RPA(216) ≈ RPA(64) + [PBE(216) − PBE(64)].</dd>
+        <dt>Why</dt><dd>RPA at 216 atoms is unaffordable (~80× the cost, >1 TB). The cell-size error is elastic/electrostatic image interaction, which is largely functional-independent.</dd>
+        <dt>Evidence</dt><dd>Triplet shifts at PBE: vacancy +0.08 eV, split interstitial −0.34 eV. The same shift comes out of optB88-vdW, PBE+MBD, PBE+MBD-NL and r²SCAN+rVV10 to within 0.01 eV (vacancy, 3 functionals) and 0.015 eV (split, 4 functionals). Corrected RPA values: vacancy 7.97 eV, split interstitial 11.94 eV.</dd>
+        <dt>Check</dt><dd class="check">Is a 2×2×2 k-mesh on a 7 Å cell adequate for a gapped defect? Is the correction's transferability to RPA a safe assumption for the interstitial, whose shift is large?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D3</span>Spin treatment: both spin-paired and triplet defects; triplet used for the comparison</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>Every defect cell computed twice: spin-paired (matches the dataset's convention) and spin-polarised. Spin-polarised relaxations start from a uniform 1 μB guess; both defects converge to S = 1 (2.00 μB) in VASP and GPAW.</dd>
+        <dt>Why</dt><dd>Spin-paired, both defect cells are metallic: degenerate dangling-bond states partly occupied at the Fermi level (VASP occupations 0.67/0.66; GPAW reports no gap). Such states are k-point sensitive and not a valid target for EXX/RPA. The physical diamond vacancy is a triplet.</dd>
+        <dt>Evidence</dt><dd>PBE spin-paired split interstitial: 12.01 eV at 2×2×2 k, 12.26 at 4×4×4. Triplet: 11.64 at both. Triplet is lower than spin-paired by 0.16 (vacancy) and 0.36 eV (split) at PBE.</dd>
+        <dt>Check</dt><dd class="check">Is S = 1 the right ground state for both defects at this cell size? Should the singlet with broken symmetry (open-shell singlet) also be considered? Is a uniform starting moment adequate, or could it bias toward a high-spin solution?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D4</span>Geometries: experimental lattice constants, defects relaxed at PBE, shared by every method</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>Diamond a = 3.567 Å; graphite a = 2.464, d = 3.355 Å (AB). Defect positions relaxed at PBE with the cell fixed, ISYM = 0 and a 0.02 Å random displacement, to a maximum force of 0.02 eV/Å. 216-atom defect cells start from the relaxed 64-atom defect embedded in the larger lattice. Every functional and RPA then use the same coordinates.</dd>
+        <dt>Why</dt><dd>Removes relaxation effects from the comparison. Symmetry had to be switched off: with ISYM on, a vacancy started from the ideal lattice stayed on the symmetric saddle (E_f 0.43 eV too high).</dd>
+        <dt>Evidence</dt><dd>Relaxed geometries: vacancy space group Cmm2 (Jahn–Teller distorted), split interstitial P-42m, dumbbell C–C 1.30 Å (PBE, triplet). Forces < 0.02 eV/Å in all cells.</dd>
+        <dt>Check</dt><dd class="check">Is a PBE geometry acceptable for the RPA and hybrid energies (no relaxation at those levels)? Is the dumbbell bond length plausible? Is fixing the cell at the experimental lattice constant the right convention?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D5</span>RPA response-cutoff extrapolation: two points (150/200 eV) for 64-atom cells, four (200–350 eV) for small cells</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>E_c(E_cut) = E_∞ + A·E_cut^(−3/2), fitted on the listed points; bands = plane waves at each cutoff. Identical points for every cell that enters an observable.</dd>
+        <dt>Why</dt><dd>Memory: 250 eV did not fit for the spin-polarised cells. Errors cancel to first order in energy differences because all cells use the same points.</dd>
+        <dt>Evidence</dt><dd>On diamond64, two-point (150/200) vs three-point (150/200/250) extrapolation differs by 14 meV/atom in absolute E_c, i.e. ~0.9 eV per 64-atom cell before cancellation; the ratio E_c(200)/E_c(150) is 1.074–1.077 for all five 64-atom cells.</dd>
+        <dt>Check</dt><dd class="check">Is two-point extrapolation from 150/200 eV acceptable for formation-energy differences at the 0.1 eV level? Would a converged check on one cell (e.g. 300 eV on the 4 TB node) be expected?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D6</span>Graphite exfoliation defined as E(d = 10 Å) − E(d = 3.355 Å), 3D periodic</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>Same 4-atom AB cell with c doubled from 6.71 to 20 Å; in-plane lattice fixed; k 8×8×6 and 8×8×2 (GGA converged to 1 meV/atom at 16×16×12). Not graphene in vacuum.</dd>
+        <dt>Why</dt><dd>Avoids 2D Coulomb truncation in RPA; residual interlayer binding at 10 Å is at the meV level.</dd>
+        <dt>Evidence</dt><dd>RPA value moves from 64 (8×8×6) to 77 meV/atom (12×12×9); diamond − graphite stable (−24 → −22).</dd>
+        <dt>Check</dt><dd class="check">Is 10 Å a sufficient separation for RPA (dispersion decays as d⁻⁴ per area)? What k-mesh would you consider converged for RPA on a semimetal?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D7</span>Scalable candidates (tier 3) and their parametrisations</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>PBE; optB88-vdW (GGA=BO, PARAM1=0.1833, PARAM2=0.22, LUSE_VDW, AGGAC=0); PBE+MBD@rsSCS (IVDW=202); PBE+MBD-NL (IVDW=263); SCAN+rVV10 (METAGGA=SCAN, LUSE_VDW, BPARAM=15.7, CPARAM=0.0093, LASPH); r²SCAN+rVV10 (METAGGA=R2SCAN, BPARAM=11.95). All cost seconds to minutes per 64-atom cell, i.e. usable on the whole dataset with forces.</dd>
+        <dt>Why</dt><dd>The semilocal functionals named by the supervisor, plus PBE (literature baseline) and optB88-vdW (the dataset's labels).</dd>
+        <dt>Evidence</dt><dd>Graphite exfoliation 46–70 meV/atom for all vdW-corrected functionals, PBE −13: the dispersion treatments behave as expected.</dd>
+        <dt>Check</dt><dd class="check">Are the rVV10 b-parameters (15.7 for SCAN, 11.95 for r²SCAN) the ones you would use? Anything missing from the list that you would expect for carbon (e.g. PBE-D4, vdW-DF2-B86R)?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D9</span>Intermediate tier (tier 2): HSE06+MBD</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>HSE06 (LHFCALC, HFSCREEN=0.2, ALGO=All, PRECFOCK=Fast) with MBD@rsSCS (IVDW=202), on the triplet defect cells, the perfect cell and the graphite cells. 0.5–11 h per 64-atom cell.</dd>
+        <dt>Why</dt><dd>Placed in its own tier: too expensive to relabel the full dataset (~18,000 node-hours), and not independent enough to serve as the reference (25 % screened exact exchange on PBE correlation, dispersion from the same bolt-on some candidates use). Its roles: check whether a hybrid moves in the reference's direction, and option for relabelling only the structures the semilocal functionals get wrong.</dd>
+        <dt>Evidence</dt><dd>Triplet vacancy 7.21 eV (RPA 7.89, semilocal 6.45–6.58); triplet split interstitial 11.39 (RPA 12.28, semilocal 11.40–11.79).</dd>
+        <dt>Check</dt><dd class="check">Do you agree with this placement, or would you treat HSE06+MBD as a second reference? Is MBD@rsSCS a sensible pairing with HSE06, or should MBD-NL / D4 be used? PRECFOCK=Fast on 64-atom cells: acceptable?</dd>
+      </dl></div>
+
+    <div class="dec"><h3><span class="id">D8</span>Two codes: RPA in GPAW, functionals in VASP</h3>
+      <dl class="rows">
+        <dt>Did</dt><dd>GPAW (PAW setups from gpaw-data 1.0.1, Fermi–Dirac 0.01 eV) for RPA; VASP (PAW_PBE C 08Apr2002, Gaussian 0.05 eV) for all functionals. Same coordinates, k-meshes and 600 eV cutoff in both.</dd>
+        <dt>Why</dt><dd>Three candidates exist only in VASP; GPAW's RPA was available first and is established.</dd>
+        <dt>Evidence</dt><dd>PBE in both codes on the same cells: vacancy 6.615 vs 6.611 eV, split 11.997 vs 12.008 eV; exfoliation −13.0 vs −13.5 meV/atom; diamond − graphite 118.3 vs 117.7 meV/atom.</dd>
+        <dt>Check</dt><dd class="check">Is a PBE cross-check sufficient to combine RPA from one code with functionals from another, or should the RPA cells be reproduced in VASP?</dd>
+      </dl></div>
+
+  </div>
+</section>
+
+<section id="settings">
+  <h2>3. Settings verbatim</h2>
+  <div class="two">
+    <div><h4>VASP, every functional (INCAR common part)</h4>
+<pre>ENCUT = 600 ; PREC = Accurate ; EDIFF = 1E-6
+ISMEAR = 0 ; SIGMA = 0.05 ; ISPIN = 1 (2 for triplet cells, MAGMOM = N*1.0)
+LREAL = .FALSE. ; NCORE = 4 ; LWAVE = .FALSE. ; LCHARG = .FALSE.
+KPOINTS: Gamma-centred, 2 2 2 (64/216-atom cells), 8 8 6 / 8 8 2 (graphite), 10 10 10 (2-atom diamond)
+POTCAR: PAW_PBE C 08Apr2002 (ENMAX 400)
+Relaxations: IBRION = 2 ; ISIF = 2 ; NSW = 150 ; EDIFFG = -0.02 ; ISYM = 0 ; positions rattled 0.02 Å</pre></div>
+    <div><h4>GPAW, RPA chain (per cell)</h4>
+<pre>gs:   GPAW(mode=PW(600), xc='PBE', kpts={'size': k, 'gamma': True},
+           occupations=FermiDirac(0.01), spinpol=&lt;triplet&gt;, convergence={'density': 1e-6})
+diag: diagonalize_full_hamiltonian(nbands = 1.15 * N_PW(max ecut)); parallel={'domain': 1, 'band': N}
+exx:  gpaw.hybrids.energy.non_self_consistent_energy(gpw, 'EXX')
+rpa:  RPACorrelation(gpw, ecut=[150, 200] (64-atom) | [200, 250, 300, 350] (small), nblocks=1,
+                     nfrequencies=16 (default), frequency_max=800 eV)
+extrapolation: E_c(ecut) = E_inf + A * ecut**-1.5, polyfit over the listed points
+cells: pipeline/cells.py (a_diamond 3.567, a_graphite 2.464, d 3.355 Å, dumbbell ±0.78 Å along [100])</pre></div>
+  </div>
+  <div class="tablewrap" style="margin-top:12px"><table>
+    <thead><tr><th>Cell</th><th class="num">Atoms</th><th>k-mesh</th><th>Spin</th><th>Where computed</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>diamond2</td><td class="num">2</td><td>10×10×10 (RPA series k = 4, 6, 8, 10)</td><td>paired</td><td>GPAW RPA, VASP all</td><td>RPA converged ±3 meV/atom from k = 6</td></tr>
+      <tr><td>graphite, graphite_d10</td><td class="num">4</td><td>8×8×6, 8×8×2 (RPA also 12×12×9, 12×12×3)</td><td>paired</td><td>GPAW RPA, VASP all</td><td>GGA converged to 1 meV/atom at 16×16×12</td></tr>
+      <tr><td>diamond64</td><td class="num">64</td><td>2×2×2</td><td>paired (triplet collapses to 0 μB)</td><td>GPAW RPA, VASP all</td><td>reference cell for both defects</td></tr>
+      <tr><td>vacancy63 / vacancy63s</td><td class="num">63</td><td>2×2×2 (4×4×4 check at PBE)</td><td>paired / triplet</td><td>GPAW RPA, VASP all</td><td>relaxed Cmm2</td></tr>
+      <tr><td>split65 / split65s</td><td class="num">65</td><td>2×2×2 (4×4×4 check at PBE)</td><td>paired / triplet</td><td>GPAW RPA, VASP all</td><td>relaxed P-42m, dumbbell 1.30 Å</td></tr>
+      <tr><td>diamond216, vacancy215(s), split217(s)</td><td class="num">216 / 215 / 217</td><td>2×2×2</td><td>paired and triplet</td><td>VASP PBE relaxation, + single points with optB88-vdW, PBE+MBD, PBE+MBD-NL, r²SCAN+rVV10</td><td>finite-size correction only</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="validation">
+  <h2>4. What was validated, and how</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Quantity</th><th>Test</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>RPA k-convergence, diamond</td><td>2-atom cell, k = 4, 6, 8, 10 at 200–400 eV</td><td class="num">−10.524 / −10.563 / −10.561 / −10.565 eV/atom; converged ±3 meV from k = 6</td></tr>
+      <tr><td>GGA k-convergence, graphite &amp; diamond2</td><td>8×8×6 → 16×16×12, 10³ → 20³, PBE and optB88-vdW</td><td class="num">exfoliation and diamond − graphite change ≤ 1.4 meV/atom</td></tr>
+      <tr><td>RPA k-convergence, graphite</td><td>8×8×6 → 12×12×9</td><td class="num">exfoliation 64 → 77 meV/atom (not converged); diamond − graphite −24 → −22</td></tr>
+      <tr><td>Code consistency</td><td>PBE formation energies and graphite quantities, GPAW vs VASP, same cells</td><td class="num">≤ 0.011 eV (defects), ≤ 0.6 meV/atom (graphite)</td></tr>
+      <tr><td>RPA implementation</td><td>2-atom diamond correlation energy, GPAW vs VASP low-scaling ACFDTR</td><td class="num">−7.09 vs −6.97 eV/atom (different cutoff schemes)</td></tr>
+      <tr><td>Spin-paired k-sensitivity</td><td>PBE 64-atom defects, 2×2×2 → 4×4×4</td><td class="num">vacancy 6.61 → 6.67; split 12.01 → 12.26 eV</td></tr>
+      <tr><td>Triplet k-sensitivity</td><td>same</td><td class="num">vacancy 6.45 → 6.50; split 11.64 → 11.65 eV</td></tr>
+      <tr><td>Cutoff extrapolation</td><td>diamond64, 2-point (150/200) vs 3-point (150/200/250)</td><td class="num">14 meV/atom in absolute E_c</td></tr>
+      <tr><td>Finite size at PBE</td><td>64 vs 216 atoms, triplet, relaxed</td><td class="num">vacancy +0.08 eV; split −0.34 eV</td></tr>
+      <tr><td>Finite size, functional dependence</td><td>Same 64 → 216 shift with other functionals, triplet cells</td><td class="num">vacancy +0.081 / +0.085 / +0.088 (PBE / optB88-vdW / PBE+MBD); split −0.344 / −0.346 / −0.344 / −0.358 (PBE / optB88-vdW / MBD-NL / r²SCAN+rVV10)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="unsure">
+  <h2>5. What we are not sure about</h2>
+  <div class="flags">
+    <div class="flag"><b>RPA defect numbers rest on one code and a two-point extrapolation.</b> No independent reproduction of the 64-atom RPA energies; VASP's low-scaling RPA ran out of memory on those cells (exact-diagonalisation step, 256 GB nodes).</div>
+    <div class="flag"><b>The interstitial finite-size shift is large (−0.34 eV).</b> It is the same in four functionals to 0.015 eV, so it does not depend on exchange–correlation within that family; its transfer to RPA is still an assumption.</div>
+    <div class="flag"><b>Spin state.</b> We took S = 1 for both defects without comparing to a broken-symmetry singlet; the uniform MAGMOM start may bias toward high spin.</div>
+    <div class="flag"><b>RPA graphite exfoliation is not k-converged</b> (64 → 77 meV/atom from 8×8×6 to 12×12×9). The diamond − graphite column has no zero-point correction and RPA/HSE put diamond below graphite.</div>
+    <div class="flag"><b>Relaxation at PBE only.</b> Hybrid and RPA energies are on PBE geometries; no estimate of the relaxation effect at those levels.</div>
+    <div class="flag"><b>Hybrid settings not converged on purpose.</b> HSE06 with PRECFOCK=Fast, ALGO=All; not checked against PRECFOCK=Normal.</div>
+    <div class="flag"><b>Coverage.</b> Nothing from amorphous or liquid carbon, no forces, no surfaces; HSE06+MBD not computed on the spin-paired defect cells.</div>
+  </div>
+</section>
+
+<section id="repro">
+  <h2>6. Reproduction</h2>
+<pre># structures
+pipeline/cells.py                      build(name) for every cell above
+# RPA (GPAW): stages relax | gs | diag | rpa ; 64-atom triplet cells need a 4 TB node (xeon32el9, ~490 GB)
+STAGES="gs diag rpa" ECUT="150 200" sbatch --partition=xeon32el9 --ntasks=32 --mem=1500G \
+    pipeline/rpa_pilot/pilot.sh vacancy63s
+# candidate functionals (VASP)
+sbatch pipeline/lot_compare/vasp_job.sh "vacancy63s:r2scan_rvv10" "split65s:hse06_mbd"
+sbatch pipeline/lot_compare/vasp_job.sh "vacancy215:pbe:--spin --relax"       # 216-atom relaxation
+# table
+python pipeline/lot_compare/summarise.py   ->  results/lot_compare/summary.csv
+# raw results: results/rpa_pilot/*.json (RPA), results/lot_compare/*.json (VASP), *_relaxed.xyz (geometries)</pre>
+  <p class="foot" style="margin-top:10px">All commits on <code>main</code> of the OFDFT repository; each number in the results page comes from one of the JSON files above.</p>
+</section>
+</main>

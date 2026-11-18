@@ -1,0 +1,287 @@
+<title>Carbon LOT Pilot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: one reading column, 4 small-multiple dot plots, a full table, facts, open questions */
+:root {
+  --bg: #f9f9f7; --surface: #fcfcfb; --fg: #0b0b0b; --fg2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s-triplet: #2a78d6; --s-paired: #eb6834; --accent: #1c5cab;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d0d0d; --surface: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s-triplet: #3987e5; --s-paired: #d95926; --accent: #6da7ec; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d0d0d; --surface: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s-triplet: #3987e5; --s-paired: #d95926; --accent: #6da7ec; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.5;
+  padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 40px; }
+h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 15px; margin: 0 0 4px; }
+p { margin: 0; max-width: 68ch; }
+.lead { color: var(--fg2); }
+.eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+.meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px; display: grid; gap: 8px; min-width: 0; }
+.card svg { width: 100%; height: auto; max-width: 100%; display: block; }
+.card .def { font-size: 13px; color: var(--fg2); }
+.card dl { margin: 0; font-size: 12.5px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; color: var(--fg2); }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px 14px 10px; min-width: 0; }
+.panel h3 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.panel .unit { font-size: 12px; color: var(--muted); font-weight: 400; }
+.panel svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--fg2); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.sw.paired { background: transparent; border: 2px solid var(--s-paired); }
+.sw.triplet { background: var(--s-triplet); }
+.sw.rpa { width: 0; height: 0; border: 6px solid transparent; border-bottom: 10px solid var(--s-triplet); border-top: 0; border-radius: 0; transform: translateY(-2px); }
+.sw.paper { width: 2px; height: 12px; border-radius: 0; background: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin: 10px 0 14px; font-size: 13px; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.tip { position: fixed; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12.5px; padding: 6px 9px; border-radius: 6px; max-width: 260px; z-index: 20; }
+.tip[hidden] { display: none; }
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th { font-weight: 600; color: var(--fg2); font-size: 12.5px; }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+tbody tr:last-child td { border-bottom: 0; }
+td.na { color: var(--muted); }
+.facts { display: grid; gap: 10px; max-width: 76ch; }
+.fact { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.fact .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.fact b { font-weight: 600; }
+.q { display: grid; gap: 8px; max-width: 76ch; }
+.q div { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 10px 14px; }
+.q span { color: var(--muted); font-size: 12.5px; margin-right: 8px; }
+.foot { font-size: 12.5px; color: var(--muted); max-width: 76ch; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.92em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">OF-DFT on carbon · level-of-theory pilot</div>
+  <h1>Carbon LOT Pilot</h1>
+  <p class="lead">Four energy differences on diamond and graphite, computed with RPA and seven density functionals on identical atoms and numerical settings. Numbers only; the reading is for the meeting.</p>
+  <div class="meta"><span>Status 2026-11-11</span><span>Source: <code>results/rpa_pilot</code>, <code>results/lot_compare</code> (git, OFDFT repo)</span><span>Codes: GPAW 26.7 (RPA), VASP 6.6.1 (functionals)</span></div>
+</header>
+
+<section>
+  <h2>What was computed</h2>
+  <div class="cards">
+    <div class="card">
+      <svg viewBox="0 0 200 110" role="img" aria-label="Vacancy: one atom removed from a diamond lattice">
+        <g fill="var(--fg2)">
+          <circle cx="40" cy="30" r="6"/><circle cx="80" cy="30" r="6"/><circle cx="120" cy="30" r="6"/><circle cx="160" cy="30" r="6"/>
+          <circle cx="60" cy="55" r="6"/><circle cx="140" cy="55" r="6"/>
+          <circle cx="40" cy="80" r="6"/><circle cx="80" cy="80" r="6"/><circle cx="120" cy="80" r="6"/><circle cx="160" cy="80" r="6"/>
+        </g>
+        <circle cx="100" cy="55" r="8" fill="none" stroke="var(--s-paired)" stroke-width="2" stroke-dasharray="3 3"/>
+        <g stroke="var(--grid)" stroke-width="1.5"><line x1="80" y1="30" x2="60" y2="55"/><line x1="120" y1="30" x2="140" y2="55"/><line x1="60" y1="55" x2="80" y2="80"/><line x1="140" y1="55" x2="120" y2="80"/></g>
+        <text x="100" y="104" font-size="11" text-anchor="middle" fill="var(--muted)">one C removed, 4 dangling bonds</text>
+      </svg>
+      <h3>Vacancy formation energy</h3>
+      <div class="def">E(63 atoms) − 63/64 · E(64 atoms)</div>
+      <dl><dt>Cells</dt><dd>2×2×2 conventional diamond, 64 / 63 atoms (3×3×3 at PBE for finite size)</dd><dt>k-mesh</dt><dd>2×2×2 Γ</dd><dt>Geometry</dt><dd>PBE-relaxed, cell fixed; spin-paired and triplet versions</dd></dl>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" role="img" aria-label="Split interstitial: two atoms share one lattice site as a dumbbell">
+        <g fill="var(--fg2)">
+          <circle cx="40" cy="30" r="6"/><circle cx="80" cy="30" r="6"/><circle cx="120" cy="30" r="6"/><circle cx="160" cy="30" r="6"/>
+          <circle cx="60" cy="55" r="6"/><circle cx="140" cy="55" r="6"/>
+          <circle cx="40" cy="80" r="6"/><circle cx="80" cy="80" r="6"/><circle cx="120" cy="80" r="6"/><circle cx="160" cy="80" r="6"/>
+        </g>
+        <line x1="90" y1="55" x2="110" y2="55" stroke="var(--s-paired)" stroke-width="3"/>
+        <circle cx="90" cy="55" r="6" fill="var(--s-paired)"/><circle cx="110" cy="55" r="6" fill="var(--s-paired)"/>
+        <text x="100" y="104" font-size="11" text-anchor="middle" fill="var(--muted)">⟨100⟩ dumbbell, C–C 1.30 Å (PBE)</text>
+      </svg>
+      <h3>Split-interstitial formation energy</h3>
+      <div class="def">E(65 atoms) − 65/64 · E(64 atoms)</div>
+      <dl><dt>Cells</dt><dd>64 / 65 atoms (217 at PBE for finite size)</dd><dt>k-mesh</dt><dd>2×2×2 Γ</dd><dt>Geometry</dt><dd>PBE-relaxed, cell fixed; spin-paired and triplet versions</dd></dl>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" role="img" aria-label="Graphite layers at 3.355 and 10 angstrom spacing">
+        <g stroke="var(--fg2)" stroke-width="3" stroke-linecap="round"><line x1="20" y1="40" x2="90" y2="40"/><line x1="20" y1="60" x2="90" y2="60"/><line x1="110" y1="22" x2="180" y2="22"/><line x1="110" y1="88" x2="180" y2="88"/></g>
+        <g stroke="var(--s-triplet)" stroke-width="1.5"><line x1="55" y1="43" x2="55" y2="57"/><line x1="145" y1="25" x2="145" y2="85"/></g>
+        <text x="55" y="80" font-size="11" text-anchor="middle" fill="var(--muted)">d = 3.355 Å</text>
+        <text x="145" y="104" font-size="11" text-anchor="middle" fill="var(--muted)">d = 10 Å</text>
+      </svg>
+      <h3>Graphite exfoliation energy</h3>
+      <div class="def">[E(d = 10 Å) − E(d = 3.355 Å)] / 4 atoms</div>
+      <dl><dt>Cells</dt><dd>AB graphite, 4 atoms, a = 2.464 Å, experimental geometry</dd><dt>k-mesh</dt><dd>8×8×6 and 8×8×2 (RPA also 12×12×9 / 12×12×3)</dd><dt>Probes</dt><dd>interlayer dispersion</dd></dl>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 200 110" role="img" aria-label="Diamond versus graphite">
+        <g fill="var(--fg2)"><circle cx="40" cy="30" r="6"/><circle cx="70" cy="50" r="6"/><circle cx="40" cy="70" r="6"/><circle cx="70" cy="90" r="6"/><circle cx="100" cy="70" r="6"/><circle cx="100" cy="30" r="6"/></g>
+        <g stroke="var(--grid)" stroke-width="1.5"><line x1="40" y1="30" x2="70" y2="50"/><line x1="70" y1="50" x2="40" y2="70"/><line x1="70" y1="50" x2="100" y2="70"/><line x1="70" y1="50" x2="100" y2="30"/><line x1="40" y1="70" x2="70" y2="90"/><line x1="70" y1="90" x2="100" y2="70"/></g>
+        <g stroke="var(--fg2)" stroke-width="3" stroke-linecap="round"><line x1="125" y1="40" x2="185" y2="40"/><line x1="125" y1="60" x2="185" y2="60"/></g>
+        <text x="70" y="104" font-size="11" text-anchor="middle" fill="var(--muted)">sp³</text>
+        <text x="155" y="104" font-size="11" text-anchor="middle" fill="var(--muted)">sp²</text>
+      </svg>
+      <h3>Diamond − graphite energy</h3>
+      <div class="def">E(diamond)/2 − E(graphite)/4, per atom</div>
+      <dl><dt>Cells</dt><dd>2-atom diamond (a = 3.567 Å) vs the 4-atom graphite cell</dd><dt>k-mesh</dt><dd>10×10×10 / 8×8×6</dd><dt>Note</dt><dd>no zero-point energy included</dd></dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <div class="controls">
+    <div class="legend">
+      <span><i class="sw triplet"></i>triplet defect cell</span>
+      <span><i class="sw paired"></i>spin-paired defect cell</span>
+      <span><i class="sw rpa"></i>RPA row (same colours)</span>
+      <span><i class="sw paper"></i>GAP-20 paper, optB88-vdW, 216 atoms, spin-paired</span>
+    </div>
+    <label><input type="checkbox" id="showPaired" checked> show spin-paired values</label>
+  </div>
+  <div class="panels" id="panels"></div>
+  <p class="foot" style="margin-top:10px">Hover a mark for the value. Defect panels: eV per defect, 64-atom cells. Graphite panels: meV per atom. Literature ranges on the graphite panels are shown as grey bands. Rows are grouped by tier: reference (RPA), hybrid (HSE06+MBD, usable on a subset), scalable candidates (usable on the whole dataset). Compare marks of the same colour only: spin-paired and triplet are different states.</p>
+</section>
+
+<section>
+  <h2>All numbers</h2>
+  <div class="tablewrap"><table id="table"></table></div>
+  <p class="foot" style="margin-top:8px">Defect energies in eV; graphite columns in meV/atom. RPA defect values use a two-point cutoff extrapolation (150/200 eV); RPA graphite values a four-point one (200–350 eV). "–" = not computed.</p>
+</section>
+
+<section>
+  <h2>Things to know when reading the numbers</h2>
+  <div class="facts">
+    <div class="fact"><span class="n">1</span><p><b>Same atoms everywhere.</b> Every method is evaluated on the same PBE-relaxed coordinates; the only thing that changes between rows is the functional (and the code for RPA). GPAW and VASP agree on PBE formation energies to 0.01 eV and on the graphite quantities to 1 meV/atom.</p></div>
+    <div class="fact"><span class="n">2</span><p><b>Two spin treatments for the defects.</b> Spin-paired is the convention of the C-GAP-20U labels. In that state both defect cells have partially filled states at the Fermi level (GPAW: "no gap"; VASP occupations 0.67 on degenerate vacancy levels). Spin-polarised, both defects are triplets (2.0 μB) with a gap. At PBE the spin-paired split-interstitial energy moves 12.01 → 12.26 eV from a 2×2×2 to a 4×4×4 k-mesh; the triplet value stays at 11.64 at both.</p></div>
+    <div class="fact"><span class="n">3</span><p><b>Finite size.</b> 64-atom cells for RPA; 216-atom cells at PBE for the correction. Triplet vacancy: 6.45 (64) → 6.53 (216), +0.08 eV. Triplet split interstitial: 11.64 → 11.30, −0.34 eV. The shifts are the same with optB88-vdW, PBE+MBD, PBE+MBD-NL and r²SCAN+rVV10 to within 0.015 eV. Applied to RPA: vacancy 7.97 eV, split interstitial 11.94 eV. Spin-paired cells shift by +0.24 / −0.36 eV (vacancy / split), consistent with point 2.</p></div>
+    <div class="fact"><span class="n">4</span><p><b>k-points.</b> RPA on 2-atom diamond converges to ±3 meV/atom from k = 6 up (2×2×2 on the 64-atom cell ≈ k 6–7). GGA graphite quantities change by ≤ 1 meV/atom from 8×8×6 to 16×16×12. RPA graphite exfoliation changes from 64 to 77 meV/atom going from 8×8×6 to 12×12×9 (semimetal); diamond − graphite is stable (−24 → −22).</p></div>
+    <div class="fact"><span class="n">5</span><p><b>RPA settings.</b> EXX + ACFDT-RPA correlation on PBE orbitals, 16 frequencies, bands up to the response cutoff. The 64-atom cells use a two-point extrapolation (150/200 eV), which shifts absolute correlation energies by ~14 meV/atom relative to three points and cancels to first order in the differences. No independent RPA code has reproduced the 64-atom numbers yet (VASP's low-scaling RPA matched the 2-atom diamond correlation energy to 0.1 eV/atom; the 64-atom runs did not fit on 256 GB nodes).</p></div>
+    <div class="fact"><span class="n">6</span><p><b>Cost, per 64-atom cell on one node.</b> PBE 40 s; meta-GGA + rVV10 ~3 min; MBD adds seconds; HSE06+MBD 0.5–11 h (xeon24); RPA 3 h on a 4 TB xeon32 node at ~490 GB peak (spin-paired cells: ~390 GB; four attempts on 384 GB nodes failed).</p></div>
+    <div class="fact"><span class="n">7</span><p><b>Not covered.</b> Nothing from amorphous or liquid carbon (about half of C-GAP-20U by atoms). No forces. HSE06+MBD not run on the spin-paired defect cells.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Open questions</h2>
+  <div class="q">
+    <div><span>Q1</span>What do we treat as the reference: RPA@PBE, HSE06+MBD, literature DMC, or a combination?</div>
+    <div><span>Q2</span>Spin treatment for defect structures, for the reference and for any relabelling.</div>
+    <div><span>Q3</span>Is a 64-atom RPA cell plus a PBE finite-size correction an acceptable reference? (Correction assumed functional-independent; being checked with the other functionals on the 216-atom cells.)</div>
+    <div><span>Q4</span>Which observables represent carbon for our purpose — do amorphous snapshots need to be in the pilot?</div>
+    <div><span>Q5</span>What accuracy on defects is required for the dataset's use, and what cost per structure is acceptable?</div>
+  </div>
+</section>
+
+<p class="foot">Reproduction: <code>pipeline/cells.py</code> (structures), <code>pipeline/rpa_pilot/</code> (GPAW RPA), <code>pipeline/lot_compare/</code> (VASP functionals), <code>pipeline/lot_compare/summarise.py</code> → <code>results/lot_compare/summary.csv</code>. Full note: <code>docs/results_lot_pilot.md</code>.</p>
+</main>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+// Values in eV (defects) and meV/atom (graphite). null = not computed.
+const METHODS = ['RPA@PBE', 'HSE06+MBD', 'r²SCAN+rVV10', 'SCAN+rVV10', 'PBE+MBD-NL', 'PBE+MBD', 'optB88-vdW', 'PBE'];
+const TIER = ['tier 1 · reference', 'tier 2 · hybrid', 'tier 3 · scalable', '', '', '', '', ''];   // row group labels
+const D = {
+  vac:   { paired: [8.218, null, 7.040, 7.151, 6.746, 6.729, 6.610, 6.611], triplet: [7.889, 7.212, 6.574, 6.551, 6.583, 6.567, 6.451, 6.445], paper: 6.6, unit: 'eV', title: 'Vacancy formation energy', lit: null },
+  split: { paired: [12.855, null, 12.386, 12.357, 11.764, 11.775, 12.147, 12.008], triplet: [12.281, 11.394, 11.536, 11.395, 11.401, 11.412, 11.787, 11.641], paper: 11.4, unit: 'eV', title: 'Split-interstitial formation energy', lit: null },
+  exfol: { single: [64, 49, 60, 52, 49, 46, 70, -13], alt: { 0: 77 }, unit: 'meV/atom', title: 'Graphite exfoliation energy', lit: [{ label: 'RPA literature 48–62', lo: 48, hi: 62 }, { label: 'experiment 31–52', lo: 31, hi: 52 }] },
+  dg:    { single: [-24, -16, 68, 63, 44, 48, 100, 118], alt: { 0: -22 }, unit: 'meV/atom', title: 'Diamond − graphite', lit: [{ label: 'experiment ≈ +25 (with ZPE)', lo: 25, hi: 25 }] },
+};
+const tip = document.getElementById('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false; moveTip(e); }
+function moveTip(e) { const x = e.clientX, y = e.clientY; tip.style.left = Math.min(x + 12, window.innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (y + 14) + 'px'; }
+function hideTip() { tip.hidden = true; }
+const svgNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) { const n = document.createElementNS(svgNS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text != null) n.textContent = text; return n; }
+
+function panel(key, showPaired) {
+  const d = D[key], W = 460, labelW = 118, left = labelW + 6, right = W - 16, rowH = 26, top = 34;
+  const rows = METHODS.length, H = top + rows * rowH + 34;
+  const vals = [];
+  if (d.single) { d.single.forEach(v => vals.push(v)); if (d.alt) Object.values(d.alt).forEach(v => vals.push(v)); if (d.lit) d.lit.forEach(l => { vals.push(l.lo); vals.push(l.hi); }); }
+  else { d.triplet.forEach(v => v != null && vals.push(v)); if (showPaired) d.paired.forEach(v => v != null && vals.push(v)); vals.push(d.paper); }
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const step = d.unit === 'eV' ? 0.5 : 20;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = v => left + (v - lo) / (hi - lo) * (right - left);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': d.title });
+  for (let t = lo; t <= hi + 1e-9; t += step) {
+    svg.appendChild(el('line', { x1: x(t), x2: x(t), y1: top - 6, y2: top + rows * rowH, stroke: 'var(--grid)', 'stroke-width': 1 }));
+    svg.appendChild(el('text', { x: x(t), y: top + rows * rowH + 16, 'font-size': 11, 'text-anchor': 'middle', fill: 'var(--muted)', 'font-variant-numeric': 'tabular-nums' }, d.unit === 'eV' ? t.toFixed(1) : String(Math.round(t))));
+  }
+  svg.appendChild(el('text', { x: right, y: top + rows * rowH + 30, 'font-size': 11, 'text-anchor': 'end', fill: 'var(--muted)' }, d.unit));
+  if (d.lit) d.lit.forEach((l, i) => {
+    const y = top - 14 + i * 7;
+    if (l.lo === l.hi) svg.appendChild(el('line', { x1: x(l.lo), x2: x(l.lo), y1: top - 6, y2: top + rows * rowH, stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '2 3' }));
+    else svg.appendChild(el('rect', { x: x(l.lo), y: top - 6, width: x(l.hi) - x(l.lo), height: rows * rowH, fill: 'var(--muted)', opacity: 0.12 }));
+    const t = el('text', { x: l.lo === l.hi ? x(l.lo) + 4 : x(l.lo) + 3, y: y + 1, 'font-size': 10, fill: 'var(--muted)' }, l.label);
+    svg.appendChild(t);
+  });
+  if (d.paper != null) {
+    svg.appendChild(el('line', { x1: x(d.paper), x2: x(d.paper), y1: top - 6, y2: top + rows * rowH, stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '2 3' }));
+    svg.appendChild(el('text', { x: x(d.paper) + 4, y: top - 9, 'font-size': 10, fill: 'var(--muted)' }, `paper ${d.paper.toFixed(1)}`));
+  }
+  METHODS.forEach((m, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    if (i === 1 || i === 2) svg.appendChild(el('line', { x1: 8, x2: right, y1: cy - rowH / 2, y2: cy - rowH / 2, stroke: 'var(--axis)', 'stroke-width': 1 }));
+    if (TIER[i]) svg.appendChild(el('text', { x: 8, y: cy - rowH / 2 - 3, 'font-size': 9.5, fill: 'var(--muted)', 'letter-spacing': '0.04em' }, TIER[i].toUpperCase()));
+    svg.appendChild(el('text', { x: labelW, y: cy + 4, 'font-size': 12.5, 'text-anchor': 'end', fill: i === 0 ? 'var(--fg)' : 'var(--fg2)', 'font-weight': i === 0 ? 600 : 400 }, m));
+    svg.appendChild(el('line', { x1: left, x2: right, y1: cy, y2: cy, stroke: 'var(--grid)', 'stroke-width': 1 }));
+    const marks = [];
+    if (d.single) { marks.push({ v: d.single[i], kind: 'single', note: '' }); if (d.alt && d.alt[i] != null) marks.push({ v: d.alt[i], kind: 'alt', note: ' (denser k-mesh)' }); }
+    else { if (showPaired && d.paired[i] != null) marks.push({ v: d.paired[i], kind: 'paired', note: ', spin-paired' }); if (d.triplet[i] != null) marks.push({ v: d.triplet[i], kind: 'triplet', note: ', triplet' }); }
+    marks.forEach(mk => {
+      const cx = x(mk.v), g = el('g', { tabindex: 0, role: 'img', 'aria-label': `${m}${mk.note}: ${mk.v} ${d.unit}` });
+      const col = mk.kind === 'paired' ? 'var(--s-paired)' : 'var(--s-triplet)';
+      g.appendChild(el('circle', { cx, cy, r: 11, fill: 'transparent' }));
+      if (i === 0) { // RPA row: triangle marker
+        const s = 6.5;
+        g.appendChild(el('polygon', { points: `${cx},${cy - s} ${cx + s},${cy + s} ${cx - s},${cy + s}`, fill: mk.kind === 'paired' || mk.kind === 'alt' ? 'var(--surface)' : col, stroke: col, 'stroke-width': 2 }));
+      } else {
+        g.appendChild(el('circle', { cx, cy, r: 5.5, fill: mk.kind === 'paired' || mk.kind === 'alt' ? 'var(--surface)' : col, stroke: mk.kind === 'paired' || mk.kind === 'alt' ? col : 'var(--surface)', 'stroke-width': 2 }));
+      }
+      const label = `${m}${mk.note}: ${d.unit === 'eV' ? mk.v.toFixed(2) : mk.v} ${d.unit}`;
+      g.addEventListener('mouseenter', e => showTip(e, label)); g.addEventListener('mousemove', moveTip); g.addEventListener('mouseleave', hideTip);
+      g.addEventListener('focus', e => { const r = g.getBoundingClientRect(); showTip({ clientX: r.left, clientY: r.top }, label); }); g.addEventListener('blur', hideTip);
+      svg.appendChild(g);
+    });
+    // direct label on the RPA value only
+    if (i === 0) { const v = d.single ? d.single[0] : d.triplet[0]; svg.appendChild(el('text', { x: x(v) + 10, y: cy + 4, 'font-size': 11.5, fill: 'var(--fg)', 'font-variant-numeric': 'tabular-nums' }, d.unit === 'eV' ? v.toFixed(2) : String(v))); }
+  });
+  const wrap = document.createElement('div'); wrap.className = 'panel';
+  const h = document.createElement('h3'); h.innerHTML = `${d.title} <span class="unit">${d.unit === 'eV' ? '64-atom cell' : 'per atom'}</span>`;
+  wrap.appendChild(h); wrap.appendChild(svg); return wrap;
+}
+function render() {
+  const showPaired = document.getElementById('showPaired').checked;
+  const host = document.getElementById('panels'); host.innerHTML = '';
+  ['vac', 'split', 'exfol', 'dg'].forEach(k => host.appendChild(panel(k, showPaired)));
+}
+document.getElementById('showPaired').addEventListener('change', render);
+render();
+
+// table
+const T = document.getElementById('table');
+const f2 = v => v == null ? '<td class="na">–</td>' : `<td>${v.toFixed(2)}</td>`;
+const f0 = v => v == null ? '<td class="na">–</td>' : `<td>${v}</td>`;
+let html = '<thead><tr><th>Level of theory (tier)</th><th>E_f vac, spin-paired</th><th>E_f vac, triplet</th><th>E_f split, spin-paired</th><th>E_f split, triplet</th><th>Exfoliation</th><th>Diamond − graphite</th><th>Cost per 64-atom cell</th></tr></thead><tbody>';
+const COST = ['3 h, 4 TB node, 490 GB', '0.5–11 h', '~3 min', '~3 min', '<1 min', '<1 min', '<1 min', '40 s'];
+METHODS.forEach((m, i) => {
+  const ex = D.exfol.alt[i] != null ? `${D.exfol.single[i]} / ${D.exfol.alt[i]}` : D.exfol.single[i];
+  const dg = D.dg.alt[i] != null ? `${D.dg.single[i]} / ${D.dg.alt[i]}` : D.dg.single[i];
+  const tierTag = i === 0 ? ' <span style="color:var(--muted);font-size:11px">tier 1</span>' : i === 1 ? ' <span style="color:var(--muted);font-size:11px">tier 2</span>' : ' <span style="color:var(--muted);font-size:11px">tier 3</span>';
+  html += `<tr><td>${m}${tierTag}</td>${f2(D.vac.paired[i])}${f2(D.vac.triplet[i])}${f2(D.split.paired[i])}${f2(D.split.triplet[i])}${f0(ex)}${f0(dg)}<td style="text-align:left">${COST[i]}</td></tr>`;
+});
+html += `<tr><td>GAP-20 paper (optB88-vdW, 216 atoms)</td><td>6.6</td><td class="na">–</td><td>11.4</td><td class="na">–</td><td class="na">–</td><td class="na">–</td><td class="na">–</td></tr>`;
+html += `<tr><td>PBE, 216-atom cell (finite-size check)</td><td>6.85</td><td>6.53</td><td>11.65</td><td>11.30</td><td class="na">–</td><td class="na">–</td><td style="text-align:left">6–20 h relaxation</td></tr>`;
+html += '</tbody>';
+T.innerHTML = html;
+</script>
