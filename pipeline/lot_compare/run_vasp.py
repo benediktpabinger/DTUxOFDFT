@@ -28,6 +28,7 @@ XC = {                                                   # VASP 6.6 INCAR settin
     'pbe_mbdnl':    dict(xc='PBE', ivdw=263),             # MBD-NL
     'scan_rvv10':   dict(metagga='SCAN', luse_vdw=True, bparam=15.7, cparam=0.0093, lasph=True),
     'r2scan_rvv10': dict(metagga='R2SCAN', luse_vdw=True, bparam=11.95, cparam=0.0093, lasph=True),
+    'hse06':        dict(xc='PBE', lhfcalc=True, hfscreen=0.2, algo='All', precfock='Fast'),   # no dispersion
     'hse06_mbd':    dict(xc='PBE', lhfcalc=True, hfscreen=0.2, ivdw=202, algo='All',
                          precfock='Fast'),
 }
@@ -51,6 +52,9 @@ atoms, kpts, _ = build(args.cell)
 kpts = tuple(k * args.kmult for k in kpts)
 if args.gamma_only:
     kpts = (1, 1, 1)
+    import os
+    # the Gamma-only executable: real orbitals, about half the time and memory
+    os.environ['VASP_COMMAND'] = os.environ.get('VASP_COMMAND', 'srun vasp_std').replace('vasp_std', 'vasp_gam')
 if args.geom:
     from ase.io import read as _read
     _g = _read(ROOT / args.geom)
