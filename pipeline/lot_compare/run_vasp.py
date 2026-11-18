@@ -63,7 +63,8 @@ if args.fixocc:
     # same integer filling at every k-point: N/2+1 spin-up and N/2-1 spin-down bands (S = 1).
     # ISYM=0: the 2x2x2 Gamma-centred mesh then has all 8 points (none are related by time reversal).
     nel = 4 * len(atoms)
-    nup, ndn, nb, nk = nel // 2 + 1, nel // 2 - 1, nel // 2 + 64, int(np.prod(kpts))
+    nup, ndn, nk = nel // 2 + 1, nel // 2 - 1, int(np.prod(kpts))
+    nb = -(-(nel // 2 + 64) // 24) * 24                    # VASP rounds NBANDS up to a multiple of NPAR; pick one it keeps
     settings.update(ismear=-2, isym=0, nbands=nb, nupdown=2,
                     custom={'FERWE': ' '.join([f'{nup}*1.0 {nb - nup}*0.0'] * nk),
                             'FERDO': ' '.join([f'{ndn}*1.0 {nb - ndn}*0.0'] * nk)})
