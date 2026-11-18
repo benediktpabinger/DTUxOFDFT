@@ -39,6 +39,8 @@ parser.add_argument('--relax', action='store_true', help='PBE relaxation of posi
 parser.add_argument('--dry-run', action='store_true', help='write the input files only')
 parser.add_argument('--kmult', type=int, default=1, help='multiply the default k-mesh (convergence checks)')
 parser.add_argument('--spin', action='store_true', help='spin-polarised (ISPIN=2, high-spin start)')
+parser.add_argument('--gamma-only', action='store_true', help='single k-point (Gamma) instead of the default mesh')
+parser.add_argument('--geom', help='read atomic positions from this file instead of the default geometry')
 parser.add_argument('--bs', action='store_true',
                     help='broken-symmetry singlet: +1/-1 moments on the defect atoms, total moment 0')
 parser.add_argument('--fixocc', action='store_true',
@@ -47,7 +49,14 @@ args = parser.parse_args()
 
 atoms, kpts, _ = build(args.cell)
 kpts = tuple(k * args.kmult for k in kpts)
-tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '') + ('_fixocc' if args.fixocc else '') + ('_bs' if args.bs else '')
+if args.gamma_only:
+    kpts = (1, 1, 1)
+if args.geom:
+    from ase.io import read as _read
+    _g = _read(ROOT / args.geom)
+    assert len(_g) == len(atoms), 'geometry file does not match the cell'
+    atoms.set_positions(_g.get_positions())
+tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '') + ('_g' if args.gamma_only else '') + ('_fixocc' if args.fixocc else '') + ('_bs' if args.bs else '')
 # a cell name ending in 's' (vacancy63s) is already the spin-polarised defect; no extra tag
 workdir = ROOT / 'data' / 'vasp' / args.cell / tag
 out = ROOT / 'results' / 'lot_compare'
