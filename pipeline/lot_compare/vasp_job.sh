@@ -15,7 +15,9 @@ module load VASP/6.6.1-intel-2025b
 export PYTHONNOUSERSITE=1
 export VASP_COMMAND="srun --ntasks=$SLURM_NTASKS vasp_std"
 cd /home/energy/bepab/OFDFT
-for task in "$@"; do
+# sbatch allows at most 10 script arguments: "@file" reads the tasks from a file, one per line
+if [ "${1:0:1}" = "@" ]; then mapfile -t TASKS < "${1:1}"; else TASKS=("$@"); fi
+for task in "${TASKS[@]}"; do
     IFS=: read -r cell xc flags <<< "$task"
     [ "${flags:-}" = relax ] && flags=--relax         # old form "cell:xc:relax" still works
     echo "=== $cell $xc ${flags:-sp}  $(date)"
