@@ -1,0 +1,11 @@
+cgap4612:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap4476:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap1261:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap1418:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap2391:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap4945:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap2498:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap5014:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap1943:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap4078:pbe:--kdensity 5 --sigma 0.1 --spin
+cgap4191:pbe:--kdensity 5 --sigma 0.1 --spin

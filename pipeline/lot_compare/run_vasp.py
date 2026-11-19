@@ -46,6 +46,7 @@ parser.add_argument('--kdensity', type=float,
                          '1 point along vacuum directions. 5.0 is the C-GAP-20U rule (spacing 0.2 1/A)')
 parser.add_argument('--nkred', type=int, help='exact exchange on a mesh coarser by this factor (NKREDX/Y/Z)')
 parser.add_argument('--sigma', type=float, default=0.05, help='Gaussian smearing width in eV (C-GAP-20U: 0.1)')
+parser.add_argument('--save-wave', action='store_true', help='keep the orbitals (WAVECAR, large)')
 parser.add_argument('--geom', help='read atomic positions from this file instead of the default geometry')
 parser.add_argument('--bs', action='store_true',
                     help='broken-symmetry singlet: +1/-1 moments on the defect atoms, total moment 0')
@@ -89,6 +90,11 @@ settings.update(XC[args.xc])
 if args.spin or atoms.get_initial_magnetic_moments().any():
     settings.update(ispin=2, magmom=[1.0] * len(atoms))
     args.spin = True
+keep = args.cell.startswith('cgap')
+if keep:
+    # dataset structures: keep what an orbital-free model could be trained on. CHGCAR (valence density),
+    # AECCAR0/1/2 (all-electron density), LOCPOT (total local potential), TAUCAR (meta-GGA only), vasprun.xml.
+    settings.update(lcharg=True, laechg=True, lvtot=True, lwave=args.save_wave)
 if args.nkred:
     # fine mesh for the orbitals, exchange on every nkred-th point (not along directions with one k-point)
     settings.update({f'nkred{x}': args.nkred if k > 1 else 1 for x, k in zip('xyz', kpts)})
@@ -155,8 +161,9 @@ if 'ref_energy' in atoms.info:
                config_type=atoms.info.get('config_type'), vacuum=list(vacuum), volume=float(atoms.get_volume()))
     try:
         nk = len(calc.get_ibz_k_points())
-        eig = np.array([calc.get_eigenvalues(k) for k in range(nk)])
-        occ = np.array([calc.get_occupation_numbers(k) for k in range(nk)]) / 2     # per state, spin-paired
+        spins = (0, 1) if args.spin else (0,)
+        eig = np.array([[calc.get_eigenvalues(k, sp) for k in range(nk)] for sp in spins])
+        occ = np.array([[calc.get_occupation_numbers(k, sp) for k in range(nk)] for sp in spins]) / (1 if args.spin else 2)   # per state
         res.update(n_ibz_kpts=nk, n_fractional=int(((occ > 0.01) & (occ < 0.99)).sum()),
                    gap=float(eig[occ < 0.5].min() - eig[occ >= 0.5].max()),
                    n_scf=sum(1 for l in open(workdir / 'OSZICAR') if l[:4] in ('DAV:', 'RMM:', 'CGA:', 'SDA:')))
@@ -176,5 +183,9 @@ if args.relax:
 print(json.dumps(res, indent=2))
 # keep the file count down. Only this run's directory: deleting vasprun.xml under another tag of the
 # same cell kills rank 0 of a VASP run still writing there (the other ranks then spin until the time limit).
-for name in ('WAVECAR', 'CHG', 'CHGCAR', 'vasprun.xml'):
+for name in ('CHG',) if keep else ('WAVECAR', 'CHG', 'CHGCAR', 'vasprun.xml'):
     (workdir / name).unlink(missing_ok=True)
+if keep:
+    import subprocess
+    big = [str(workdir / n) for n in ('CHGCAR', 'AECCAR0', 'AECCAR1', 'AECCAR2', 'LOCPOT', 'TAUCAR', 'vasprun.xml') if (workdir / n).exists()]
+    subprocess.run(['gzip', '-f', *big], check=False)

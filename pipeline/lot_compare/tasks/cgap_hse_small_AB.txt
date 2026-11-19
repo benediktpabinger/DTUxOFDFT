@@ -1,0 +1,9 @@
+cgap2391:hse06_mbd:--kdensity 1.7 --sigma 0.1 --save-wave
+cgap4612:hse06_mbd:--kdensity 1.7 --sigma 0.1 --save-wave
+cgap4612:hse06_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1 --nkred 2
+cgap4476:hse06_mbd:--kdensity 1.7 --sigma 0.1 --save-wave
+cgap4476:hse06_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1 --nkred 2
+cgap1261:hse06_mbd:--kdensity 1.7 --sigma 0.1 --save-wave
+cgap1261:hse06_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1 --nkred 2
+cgap1418:hse06_mbd:--kdensity 1.7 --sigma 0.1 --save-wave
+cgap1418:hse06_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1 --nkred 2

@@ -6,7 +6,7 @@ cgap4945:pbe:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4945:pbe_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4945:optb88_vdw:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4945:r2scan_rvv10:--kdensity 1.7 --kmult 2 --sigma 0.1
-cgap4945:pbe:--kdensity 5 --sigma 0.1
+cgap4945:pbe:--kdensity 5 --sigma 0.1 --save-wave
 cgap4945:pbe_mbd:--kdensity 5 --sigma 0.1
 cgap4945:optb88_vdw:--kdensity 5 --sigma 0.1
 cgap4945:r2scan_rvv10:--kdensity 5 --sigma 0.1

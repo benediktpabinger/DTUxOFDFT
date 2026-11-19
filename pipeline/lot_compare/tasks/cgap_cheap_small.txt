@@ -6,7 +6,7 @@ cgap4612:pbe:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4612:pbe_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4612:optb88_vdw:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4612:r2scan_rvv10:--kdensity 1.7 --kmult 2 --sigma 0.1
-cgap4612:pbe:--kdensity 5 --sigma 0.1
+cgap4612:pbe:--kdensity 5 --sigma 0.1 --save-wave
 cgap4612:pbe_mbd:--kdensity 5 --sigma 0.1
 cgap4612:optb88_vdw:--kdensity 5 --sigma 0.1
 cgap4612:r2scan_rvv10:--kdensity 5 --sigma 0.1
@@ -22,7 +22,7 @@ cgap4476:pbe:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4476:pbe_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4476:optb88_vdw:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap4476:r2scan_rvv10:--kdensity 1.7 --kmult 2 --sigma 0.1
-cgap4476:pbe:--kdensity 5 --sigma 0.1
+cgap4476:pbe:--kdensity 5 --sigma 0.1 --save-wave
 cgap4476:pbe_mbd:--kdensity 5 --sigma 0.1
 cgap4476:optb88_vdw:--kdensity 5 --sigma 0.1
 cgap4476:r2scan_rvv10:--kdensity 5 --sigma 0.1
@@ -38,7 +38,7 @@ cgap1261:pbe:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap1261:pbe_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap1261:optb88_vdw:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap1261:r2scan_rvv10:--kdensity 1.7 --kmult 2 --sigma 0.1
-cgap1261:pbe:--kdensity 5 --sigma 0.1
+cgap1261:pbe:--kdensity 5 --sigma 0.1 --save-wave
 cgap1261:pbe_mbd:--kdensity 5 --sigma 0.1
 cgap1261:optb88_vdw:--kdensity 5 --sigma 0.1
 cgap1261:r2scan_rvv10:--kdensity 5 --sigma 0.1
@@ -54,7 +54,7 @@ cgap1418:pbe:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap1418:pbe_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap1418:optb88_vdw:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap1418:r2scan_rvv10:--kdensity 1.7 --kmult 2 --sigma 0.1
-cgap1418:pbe:--kdensity 5 --sigma 0.1
+cgap1418:pbe:--kdensity 5 --sigma 0.1 --save-wave
 cgap1418:pbe_mbd:--kdensity 5 --sigma 0.1
 cgap1418:optb88_vdw:--kdensity 5 --sigma 0.1
 cgap1418:r2scan_rvv10:--kdensity 5 --sigma 0.1
@@ -70,7 +70,7 @@ cgap2391:pbe:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap2391:pbe_mbd:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap2391:optb88_vdw:--kdensity 1.7 --kmult 2 --sigma 0.1
 cgap2391:r2scan_rvv10:--kdensity 1.7 --kmult 2 --sigma 0.1
-cgap2391:pbe:--kdensity 5 --sigma 0.1
+cgap2391:pbe:--kdensity 5 --sigma 0.1 --save-wave
 cgap2391:pbe_mbd:--kdensity 5 --sigma 0.1
 cgap2391:optb88_vdw:--kdensity 5 --sigma 0.1
 cgap2391:r2scan_rvv10:--kdensity 5 --sigma 0.1
