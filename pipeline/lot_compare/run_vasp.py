@@ -62,7 +62,7 @@ if args.kdensity:
     b = np.linalg.norm(2 * np.pi * atoms.cell.reciprocal(), axis=1)
     frac = atoms.get_scaled_positions(wrap=True)
     gaps = [np.diff(np.append(np.sort(frac[:, i]), np.sort(frac[:, i])[0] + 1)).max() * 2 * np.pi / b[i] for i in range(3)]
-    vacuum = tuple(g > 4.5 for g in gaps)
+    vacuum = tuple(bool(g > 4.5) for g in gaps)
     kpts = tuple(1 if v else max(1, int(np.ceil(bi * args.kdensity - 0.01))) for bi, v in zip(b, vacuum))
 kpts = tuple(k if v else k * args.kmult for k, v in zip(kpts, vacuum))
 if args.gamma_only:
