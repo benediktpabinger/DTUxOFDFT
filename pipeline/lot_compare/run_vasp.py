@@ -41,6 +41,11 @@ parser.add_argument('--dry-run', action='store_true', help='write the input file
 parser.add_argument('--kmult', type=int, default=1, help='multiply the default k-mesh (convergence checks)')
 parser.add_argument('--spin', action='store_true', help='spin-polarised (ISPIN=2, high-spin start)')
 parser.add_argument('--gamma-only', action='store_true', help='single k-point (Gamma) instead of the default mesh')
+parser.add_argument('--kdensity', type=float,
+                    help='k-mesh from a density (points per 1/A, ASE convention: N_i = ceil(density * |b_i|)); '
+                         '1 point along vacuum directions. 5.0 is the C-GAP-20U rule (spacing 0.2 1/A)')
+parser.add_argument('--nkred', type=int, help='exact exchange on a mesh coarser by this factor (NKREDX/Y/Z)')
+parser.add_argument('--sigma', type=float, default=0.05, help='Gaussian smearing width in eV (C-GAP-20U: 0.1)')
 parser.add_argument('--geom', help='read atomic positions from this file instead of the default geometry')
 parser.add_argument('--bs', action='store_true',
                     help='broken-symmetry singlet: +1/-1 moments on the defect atoms, total moment 0')
@@ -49,9 +54,19 @@ parser.add_argument('--fixocc', action='store_true',
 args = parser.parse_args()
 
 atoms, kpts, _ = build(args.cell)
-kpts = tuple(k * args.kmult for k in kpts)
+vacuum = (False,) * 3
+if args.kdensity:
+    # one density for every cell shape: N_i = ceil(density * |b_i|). A direction counts as vacuum if the
+    # atoms leave an empty slab thicker than 4.5 A along it; one k-point there.
+    b = np.linalg.norm(2 * np.pi * atoms.cell.reciprocal(), axis=1)
+    frac = atoms.get_scaled_positions(wrap=True)
+    gaps = [np.diff(np.append(np.sort(frac[:, i]), np.sort(frac[:, i])[0] + 1)).max() * 2 * np.pi / b[i] for i in range(3)]
+    vacuum = tuple(g > 4.5 for g in gaps)
+    kpts = tuple(1 if v else max(1, int(np.ceil(bi * args.kdensity - 0.01))) for bi, v in zip(b, vacuum))
+kpts = tuple(k if v else k * args.kmult for k, v in zip(kpts, vacuum))
 if args.gamma_only:
     kpts = (1, 1, 1)
+if kpts == (1, 1, 1):
     import os
     # the Gamma-only executable: real orbitals, about half the time and memory
     os.environ['VASP_COMMAND'] = os.environ.get('VASP_COMMAND', 'srun vasp_std').replace('vasp_std', 'vasp_gam')
@@ -60,20 +75,24 @@ if args.geom:
     _g = _read(ROOT / args.geom)
     assert len(_g) == len(atoms), 'geometry file does not match the cell'
     atoms.set_positions(_g.get_positions())
-tag = args.xc + (f'_k{args.kmult}' if args.kmult != 1 else '') + ('_spin' if args.spin else '') + ('_g' if args.gamma_only else '') + ('_fixocc' if args.fixocc else '') + ('_bs' if args.bs else '')
+tag = args.xc + (f'_d{args.kdensity:g}' if args.kdensity else '') + (f'_k{args.kmult}' if args.kmult != 1 else '') + (f'_nk{args.nkred}' if args.nkred else '') + (f'_s{args.sigma:g}' if args.sigma != 0.05 else '') + ('_spin' if args.spin else '') + ('_g' if args.gamma_only else '') + ('_fixocc' if args.fixocc else '') + ('_bs' if args.bs else '')
 # a cell name ending in 's' (vacancy63s) is already the spin-polarised defect; no extra tag
 workdir = ROOT / 'data' / 'vasp' / args.cell / tag
 out = ROOT / 'results' / 'lot_compare'
 out.mkdir(parents=True, exist_ok=True)
 
 workdir.mkdir(parents=True, exist_ok=True)
-settings = dict(pp='PBE', encut=600, prec='Accurate', ediff=1e-6, ismear=0, sigma=0.05, ispin=1,
+settings = dict(pp='PBE', encut=600, prec='Accurate', ediff=1e-6, ismear=0, sigma=args.sigma, ispin=1,
                 lreal=False, ncore=4, lwave=False, lcharg=False, nelm=120,
                 kpts=kpts, gamma=True, directory=str(workdir))
 settings.update(XC[args.xc])
 if args.spin or atoms.get_initial_magnetic_moments().any():
     settings.update(ispin=2, magmom=[1.0] * len(atoms))
     args.spin = True
+if args.nkred:
+    # fine mesh for the orbitals, exchange on every nkred-th point (not along directions with one k-point)
+    settings.update({f'nkred{x}': args.nkred if k > 1 else 1 for x, k in zip('xyz', kpts)})
+    assert all(k % args.nkred == 0 or k == 1 for k in kpts), f'mesh {kpts} not divisible by NKRED'
 bs_atoms = None
 if args.bs:
     # Broken-symmetry (open-shell) singlet, the usual single-determinant stand-in for the
@@ -129,6 +148,20 @@ res = {'cell': args.cell, 'xc': args.xc, 'tag': tag, 'natoms': len(atoms), 'kpts
        'energy': float(energy), 'energy_per_atom': float(energy) / len(atoms),
        'incar': {k: v for k, v in settings.items() if k not in ('directory', 'kpts')},
        'wall_s': time.time() - t0, 'ntasks': calc.int_params.get('ncore')}
+if 'ref_energy' in atoms.info:
+    # dataset structure: keep forces and the published labels, and say how metallic the cell is
+    f = atoms.get_forces()
+    res.update(forces=f.tolist(), ref_energy=atoms.info['ref_energy'], ref_forces=atoms.arrays['ref_forces'].tolist(),
+               config_type=atoms.info.get('config_type'), vacuum=list(vacuum), volume=float(atoms.get_volume()))
+    try:
+        nk = len(calc.get_ibz_k_points())
+        eig = np.array([calc.get_eigenvalues(k) for k in range(nk)])
+        occ = np.array([calc.get_occupation_numbers(k) for k in range(nk)]) / 2     # per state, spin-paired
+        res.update(n_ibz_kpts=nk, n_fractional=int(((occ > 0.01) & (occ < 0.99)).sum()),
+                   gap=float(eig[occ < 0.5].min() - eig[occ >= 0.5].max()),
+                   n_scf=sum(1 for l in open(workdir / 'OSZICAR') if l[:4] in ('DAV:', 'RMM:', 'CGA:', 'SDA:')))
+    except Exception as e:                                # diagnostics only
+        res['diagnostics_error'] = repr(e)
 if args.spin:
     res['magmom'] = float(atoms.get_magnetic_moment())
 if bs_atoms is not None:

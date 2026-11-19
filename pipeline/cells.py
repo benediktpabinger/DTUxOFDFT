@@ -36,11 +36,33 @@ def _split_interstitial(atoms):
 SPIN_RELAXED_DIR = RELAXED_DIR.parent / 'lot_compare'     # VASP spin-polarised PBE relaxations
 
 
+CGAP_FILE = Path(__file__).resolve().parents[1] / 'data' / 'cgap20u' / 'train_GAP20_optB88vdW.xyz.gz'
+
+
 def build(name, relaxed_dir=RELAXED_DIR):
-    """Names: graphite[_d<d>][_k<n>], diamond2[_k<n>], diamond64/216, vacancy63/215, split65/217.
+    """Names: cgap<i>, graphite[_d<d>][_k<n>], diamond2[_k<n>], diamond64/216, vacancy63/215, split65/217.
     A trailing 's' on a defect cell (vacancy63s, split65s) means the spin-polarised (triplet)
     defect: geometry from the VASP ISPIN=2 relaxation and initial magnetic moments set, which
     the GPAW/VASP runners read as the signal to run spin-polarised."""
+    if name.startswith('cgap'):
+        # cgap<i>: structure number i (0-based) of the C-GAP-20U training file, exactly as published
+        # (no relaxation). The published energy and forces go along as ref_energy / ref_forces.
+        frame = CGAP_FILE.parent / 'frames' / f'{name}.xyz'
+        if not frame.exists():                        # cut the one frame out of the archive (reading by index is slow)
+            import gzip
+            frame.parent.mkdir(exist_ok=True)
+            with gzip.open(CGAP_FILE, 'rt') as f:
+                for _ in range(int(name[4:])):
+                    for _ in range(int(f.readline()) + 1):
+                        f.readline()
+                n = f.readline()
+                frame.write_text(n + ''.join(f.readline() for _ in range(int(n) + 1)))
+        atoms = read(frame)
+        atoms.info['ref_energy'] = float(atoms.get_potential_energy())
+        atoms.arrays['ref_forces'] = atoms.get_forces()
+        atoms.calc = None
+        atoms.pbc = True                              # the file says pbc="F F F" for every structure
+        return atoms, (1, 1, 1), False                # mesh comes from run_vasp.py --kdensity
     kabs = None                                       # '_k<n>': n k-points per direction (in-plane for graphite)
     if '_k' in name:
         name, k = name.split('_k')
