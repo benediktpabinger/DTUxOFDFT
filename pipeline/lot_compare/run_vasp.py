@@ -46,6 +46,8 @@ parser.add_argument('--kdensity', type=float,
                          '1 point along vacuum directions. 5.0 is the C-GAP-20U rule (spacing 0.2 1/A)')
 parser.add_argument('--nkred', type=int, help='exact exchange on a mesh coarser by this factor (NKREDX/Y/Z)')
 parser.add_argument('--sigma', type=float, default=0.05, help='Gaussian smearing width in eV (C-GAP-20U: 0.1)')
+parser.add_argument('--collect', action='store_true',
+                    help='do not run VASP: write the result file from a finished run in the work directory')
 parser.add_argument('--save-wave', action='store_true', help='keep the orbitals (WAVECAR, large)')
 parser.add_argument('--geom', help='read atomic positions from this file instead of the default geometry')
 parser.add_argument('--bs', action='store_true',
@@ -148,7 +150,13 @@ if args.dry_run:
     raise SystemExit
 
 t0 = time.time()
-energy = atoms.get_potential_energy()
+if args.collect:
+    calc = Vasp(restart=True, directory=str(workdir))     # reads OUTCAR and vasprun.xml, never starts VASP
+    energy = calc.results['energy']
+    import re
+    t0 -= float(re.search(r'Elapsed time \(sec\):\s+([\d.]+)', (workdir / 'OUTCAR').read_text()).group(1))
+else:
+    energy = atoms.get_potential_energy()
 res = {'cell': args.cell, 'xc': args.xc, 'tag': tag, 'natoms': len(atoms), 'kpts': list(kpts),
        'spin': args.spin, 'relaxed': args.relax,
        'energy': float(energy), 'energy_per_atom': float(energy) / len(atoms),
@@ -156,7 +164,7 @@ res = {'cell': args.cell, 'xc': args.xc, 'tag': tag, 'natoms': len(atoms), 'kpts
        'wall_s': time.time() - t0, 'ntasks': calc.int_params.get('ncore')}
 if 'ref_energy' in atoms.info:
     # dataset structure: keep forces and the published labels, and say how metallic the cell is
-    f = atoms.get_forces()
+    f = calc.results['forces'] if args.collect else atoms.get_forces()
     res.update(forces=f.tolist(), ref_energy=atoms.info['ref_energy'], ref_forces=atoms.arrays['ref_forces'].tolist(),
                config_type=atoms.info.get('config_type'), vacuum=list(vacuum), volume=float(atoms.get_volume()))
     try:
