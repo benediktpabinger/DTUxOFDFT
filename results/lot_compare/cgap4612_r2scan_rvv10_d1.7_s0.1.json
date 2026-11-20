@@ -1,0 +1,95 @@
+{
+  "cell": "cgap4612",
+  "xc": "r2scan_rvv10",
+  "tag": "r2scan_rvv10_d1.7_s0.1",
+  "natoms": 4,
+  "kpts": [
+    6,
+    6,
+    2
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -38.96398005,
+  "energy_per_atom": -9.7409950125,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.1,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": true,
+    "nelm": 120,
+    "gamma": true,
+    "metagga": "R2SCAN",
+    "luse_vdw": true,
+    "bparam": 11.95,
+    "cparam": 0.0093,
+    "lasph": true,
+    "laechg": true,
+    "lvtot": true
+  },
+  "wall_s": 10.554920434951782,
+  "ntasks": 4,
+  "forces": [
+    [
+      0.00385747,
+      0.00222711,
+      -0.00047233
+    ],
+    [
+      -0.00385747,
+      -0.00222711,
+      0.00047233
+    ],
+    [
+      -0.00378452,
+      -0.002185,
+      8.76e-06
+    ],
+    [
+      0.00378452,
+      0.002185,
+      -8.76e-06
+    ]
+  ],
+  "ref_energy": -31.67469223,
+  "ref_forces": [
+    [
+      -7.9e-05,
+      -4.6e-05,
+      7e-06
+    ],
+    [
+      7.9e-05,
+      4.6e-05,
+      -7e-06
+    ],
+    [
+      -2.5e-05,
+      -1.4e-05,
+      2e-05
+    ],
+    [
+      2.5e-05,
+      1.4e-05,
+      -2e-05
+    ]
+  ],
+  "config_type": "Graphite",
+  "vacuum": [
+    false,
+    false,
+    false
+  ],
+  "volume": 31.37228766600173,
+  "n_ibz_kpts": 26,
+  "n_fractional": 6,
+  "gap": 0.03200000000000003,
+  "n_scf": 12
+}

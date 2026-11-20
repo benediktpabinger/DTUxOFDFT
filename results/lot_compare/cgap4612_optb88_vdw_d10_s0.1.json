@@ -1,0 +1,95 @@
+{
+  "cell": "cgap4612",
+  "xc": "optb88_vdw",
+  "tag": "optb88_vdw_d10_s0.1",
+  "natoms": 4,
+  "kpts": [
+    31,
+    31,
+    10
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -31.68428668,
+  "energy_per_atom": -7.92107167,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.1,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": true,
+    "nelm": 120,
+    "gamma": true,
+    "gga": "BO",
+    "param1": 0.1833333333,
+    "param2": 0.22,
+    "luse_vdw": true,
+    "aggac": 0.0,
+    "laechg": true,
+    "lvtot": true
+  },
+  "wall_s": 111.2365198135376,
+  "ntasks": 4,
+  "forces": [
+    [
+      -5.971e-05,
+      -3.447e-05,
+      2.26e-06
+    ],
+    [
+      5.971e-05,
+      3.447e-05,
+      -2.26e-06
+    ],
+    [
+      -8.598e-05,
+      -4.964e-05,
+      -5.4e-07
+    ],
+    [
+      8.598e-05,
+      4.964e-05,
+      5.4e-07
+    ]
+  ],
+  "ref_energy": -31.67469223,
+  "ref_forces": [
+    [
+      -7.9e-05,
+      -4.6e-05,
+      7e-06
+    ],
+    [
+      7.9e-05,
+      4.6e-05,
+      -7e-06
+    ],
+    [
+      -2.5e-05,
+      -1.4e-05,
+      2e-05
+    ],
+    [
+      2.5e-05,
+      1.4e-05,
+      -2e-05
+    ]
+  ],
+  "config_type": "Graphite",
+  "vacuum": [
+    false,
+    false,
+    false
+  ],
+  "volume": 31.37228766600173,
+  "n_ibz_kpts": 2496,
+  "n_fractional": 22,
+  "gap": 0.1036999999999999,
+  "n_scf": 11
+}
