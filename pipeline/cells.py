@@ -4,6 +4,7 @@ build(name) -> (atoms, kpts, needs_relax). PBE-relaxed defect geometries are
 read from results/rpa_pilot/<name>_relaxed.xyz when present, so every level of
 theory is evaluated on identical atoms.
 """
+import os
 from pathlib import Path
 
 import numpy as np
@@ -60,7 +61,10 @@ def build(name, relaxed_dir=RELAXED_DIR):
                     for _ in range(int(f.readline()) + 1):
                         f.readline()
                 n = f.readline()
-                frame.write_text(n + ''.join(f.readline() for _ in range(int(n) + 1)))
+                # write-then-rename: jobs started together on one cell otherwise read a half-written file
+                tmp = frame.with_suffix(f'.{os.getpid()}.tmp')
+                tmp.write_text(n + ''.join(f.readline() for _ in range(int(n) + 1)))
+                tmp.replace(frame)
         atoms = read(frame)
         atoms.info['ref_energy'] = float(atoms.get_potential_energy())
         atoms.arrays['ref_forces'] = atoms.get_forces()
