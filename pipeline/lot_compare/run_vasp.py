@@ -52,6 +52,8 @@ parser.add_argument('--save-wave', action='store_true', help='keep the orbitals 
 parser.add_argument('--geom', help='read atomic positions from this file instead of the default geometry')
 parser.add_argument('--bs', action='store_true',
                     help='broken-symmetry singlet: +1/-1 moments on the defect atoms, total moment 0')
+parser.add_argument('--prepbe', action='store_true',
+                    help='hybrids: converge PBE orbitals on the same mesh first and start the hybrid from them')
 parser.add_argument('--fixocc', action='store_true',
                     help='integer occupations, identical at every k-point (ISMEAR=-2, FERWE/FERDO), triplet')
 args = parser.parse_args()
@@ -156,12 +158,26 @@ if args.collect:
     import re
     t0 -= float(re.search(r'Elapsed time \(sec\):\s+([\d.]+)', (workdir / 'OUTCAR').read_text()).group(1))
 else:
+    t_pre = None
+    if args.prepbe and settings.get('lhfcalc'):
+        # metallic and amorphous cells took 40-80 hybrid SCF steps from random orbitals on the doubled mesh;
+        # a converged PBE start removes the cheap-to-fix part of that
+        hyb = ('lhfcalc', 'hfscreen', 'algo', 'precfock', 'ivdw', 'nkredx', 'nkredy', 'nkredz')
+        pre = {k: v for k, v in settings.items() if k not in hyb}
+        pre.update(lwave=True, lcharg=False, laechg=False, lvtot=False, ediff=1e-5)
+        Vasp(**pre).get_potential_energy(atoms.copy())
+        t_pre = time.time() - t0
+        settings['istart'] = 1
+        calc = Vasp(**settings)
+        atoms.calc = calc
     energy = atoms.get_potential_energy()
 res = {'cell': args.cell, 'xc': args.xc, 'tag': tag, 'natoms': len(atoms), 'kpts': list(kpts),
        'spin': args.spin, 'relaxed': args.relax,
        'energy': float(energy), 'energy_per_atom': float(energy) / len(atoms),
        'incar': {k: v for k, v in settings.items() if k not in ('directory', 'kpts')},
        'wall_s': time.time() - t0, 'ntasks': calc.int_params.get('ncore')}
+if not args.collect and t_pre is not None:
+    res['prepbe_wall_s'] = t_pre
 if 'ref_energy' in atoms.info:
     # dataset structure: keep forces and the published labels, and say how metallic the cell is
     f = calc.results['forces'] if args.collect else atoms.get_forces()
@@ -191,7 +207,7 @@ if args.relax:
 print(json.dumps(res, indent=2))
 # keep the file count down. Only this run's directory: deleting vasprun.xml under another tag of the
 # same cell kills rank 0 of a VASP run still writing there (the other ranks then spin until the time limit).
-for name in ('CHG',) if keep else ('WAVECAR', 'CHG', 'CHGCAR', 'vasprun.xml'):
+for name in (('CHG',) if args.save_wave else ('CHG', 'WAVECAR')) if keep else ('WAVECAR', 'CHG', 'CHGCAR', 'vasprun.xml'):
     (workdir / name).unlink(missing_ok=True)
 if keep:
     import subprocess
