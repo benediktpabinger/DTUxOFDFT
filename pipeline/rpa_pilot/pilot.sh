@@ -21,6 +21,8 @@ ECUT=${ECUT:+--ecut $ECUT}
 NRANKS=${NRANKS:-$SLURM_NTASKS}   # RPA ranks; memory per node scales with ranks per node (each rank
 MPIEXEC_FLAGS=${MPIEXEC_FLAGS:-}  # holds all bands of its k-points), e.g. MPIEXEC_FLAGS="--map-by ppr:16:node"
 RPA_THREADS=${RPA_THREADS:-1}     # BLAS threads per RPA rank, so few ranks per node still use all cores
+NBLOCKS=${NBLOCKS:+--nblocks $NBLOCKS}   # chi0 split over G blocks: the q=0 Allreduce of 27-atom cells at 200 eV
+                                         # is 4.4 GB, above the 4 GB PSM2 message limit
 for cell in "$@"; do
     echo "=== $cell  $(date)"
     for stage in $STAGES; do
@@ -39,7 +41,7 @@ for cell in "$@"; do
                 echo "--- rpa"
                 OMP_NUM_THREADS=$RPA_THREADS OPENBLAS_NUM_THREADS=$RPA_THREADS \
                     mpiexec -n "$NRANKS" $MPIEXEC_FLAGS -x OMP_NUM_THREADS -x OPENBLAS_NUM_THREADS \
-                    gpaw python $S -- --cell "$cell" --stage rpa $ECUT ;;
+                    gpaw python $S -- --cell "$cell" --stage rpa $ECUT $NBLOCKS ;;
         esac
     done
     echo "=== $cell done  $(date)"
