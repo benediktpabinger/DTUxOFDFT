@@ -1,0 +1,46 @@
+{
+  "calibration": {
+    "hse_A_node_h": 0.23954424073947467,
+    "hse_ratio_range": [
+      0.11307035669114869,
+      0.6929503710904021
+    ],
+    "hse_n_runs": 20,
+    "r2scan_C": 5.929225325179062e-07,
+    "r2scan_ratio_range": [
+      0.2390734280704656,
+      8.134271356982888
+    ],
+    "r2scan_n_runs": 35,
+    "mbd_force_h_at_644_gamma_lower_bound": 339.2610206221884
+  },
+  "n_structures": 6088,
+  "node_h": {
+    "hse06_coarse_no_mbd_force": 11063.174282413102,
+    "hse06_coarse_small_cells_doubled_no_mbd_force": 36716.565269155195,
+    "hse06_coarse_small_cells_doubled_nkred2_no_mbd_force": 13937.065442385452,
+    "mbd_force_vasp_coarse": 2815.9589423535426,
+    "r2scan_rvv10_density5": 5021.436666433927,
+    "r2scan_rvv10_density3.4": 1930.8524917908044
+  },
+  "by_size": {
+    "0-64": {
+      "n": 4685,
+      "hse06_coarse": 3757.819168424446,
+      "mbd_force_vasp_coarse": 92.49586003929986,
+      "r2scan_rvv10_density5": 2316.6057856864113
+    },
+    "65-216": {
+      "n": 1317,
+      "hse06_coarse": 7000.402333080879,
+      "mbd_force_vasp_coarse": 1697.6357948891334,
+      "r2scan_rvv10_density5": 2351.938588325994
+    },
+    "217-1000": {
+      "n": 86,
+      "hse06_coarse": 304.95278090765254,
+      "mbd_force_vasp_coarse": 1025.8272874250465,
+      "r2scan_rvv10_density5": 352.89229242156915
+    }
+  }
+}
