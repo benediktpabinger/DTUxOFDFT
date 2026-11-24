@@ -1,0 +1,10 @@
+cgap460:pbe:--kdensity 1.7 --sigma 0.1
+cgap460:pbe:--kdensity 5 --sigma 0.1
+cgap460:optb88_vdw:--kdensity 1.7 --sigma 0.1
+cgap460:optb88_vdw:--kdensity 5 --sigma 0.1
+cgap460:pbe_mbd:--kdensity 1.7 --sigma 0.1
+cgap460:pbe_mbd:--kdensity 5 --sigma 0.1
+cgap460:r2scan_rvv10:--kdensity 1.7 --sigma 0.1
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1
+cgap460:hse06_mbd:--kdensity 1.7 --sigma 0.1 --prepbe
+cgap460:hse06_mbd:--kdensity 1.7 --kmult 2 --nkred 2 --sigma 0.1 --prepbe

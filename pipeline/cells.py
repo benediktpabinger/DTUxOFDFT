@@ -47,6 +47,10 @@ def build(name, relaxed_dir=RELAXED_DIR):
     if name.startswith('cgap'):
         # cgap<i>: structure number i (0-based) of the C-GAP-20U training file, exactly as published
         # (no relaxation). The published energy and forces go along as ref_energy / ref_forces.
+        # cgap<i>_k<n>: n x n x n Gamma-centred mesh (for the GPAW RPA runs; VASP takes --kdensity)
+        kn = 1
+        if '_k' in name:
+            name, kn = name.split('_k')[0], int(name.split('_k')[1])
         frame = CGAP_FILE.parent / 'frames' / f'{name}.xyz'
         if not frame.exists():                        # cut the one frame out of the archive (reading by index is slow)
             import gzip
@@ -62,7 +66,7 @@ def build(name, relaxed_dir=RELAXED_DIR):
         atoms.arrays['ref_forces'] = atoms.get_forces()
         atoms.calc = None
         atoms.pbc = True                              # the file says pbc="F F F" for every structure
-        return atoms, (1, 1, 1), False                # mesh comes from run_vasp.py --kdensity
+        return atoms, (kn, kn, kn), False             # VASP: mesh comes from run_vasp.py --kdensity
     kabs = None                                       # '_k<n>': n k-points per direction (in-plane for graphite)
     if '_k' in name:
         name, k = name.split('_k')

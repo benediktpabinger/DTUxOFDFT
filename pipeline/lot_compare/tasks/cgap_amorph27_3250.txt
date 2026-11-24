@@ -1,0 +1,10 @@
+cgap3250:pbe:--kdensity 1.7 --sigma 0.1
+cgap3250:pbe:--kdensity 5 --sigma 0.1
+cgap3250:optb88_vdw:--kdensity 1.7 --sigma 0.1
+cgap3250:optb88_vdw:--kdensity 5 --sigma 0.1
+cgap3250:pbe_mbd:--kdensity 1.7 --sigma 0.1
+cgap3250:pbe_mbd:--kdensity 5 --sigma 0.1
+cgap3250:r2scan_rvv10:--kdensity 1.7 --sigma 0.1
+cgap3250:r2scan_rvv10:--kdensity 5 --sigma 0.1
+cgap3250:hse06_mbd:--kdensity 1.7 --sigma 0.1 --prepbe
+cgap3250:hse06_mbd:--kdensity 1.7 --kmult 2 --nkred 2 --sigma 0.1 --prepbe
