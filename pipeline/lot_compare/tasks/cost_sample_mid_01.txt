@@ -1,0 +1,15 @@
+cgap4999:hse06_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+cgap4999:pbe:--kdensity 1.7 --sigma 0.1
+cgap4999:pbe:--kdensity 5 --sigma 0.1
+cgap348:hse06_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+cgap348:pbe:--kdensity 1.7 --sigma 0.1
+cgap348:pbe:--kdensity 5 --sigma 0.1
+cgap455:hse06_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+cgap455:pbe:--kdensity 1.7 --sigma 0.1
+cgap455:pbe:--kdensity 5 --sigma 0.1
+cgap4039:hse06_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+cgap4039:pbe:--kdensity 1.7 --sigma 0.1
+cgap4039:pbe:--kdensity 5 --sigma 0.1
+cgap2280:hse06_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+cgap2280:pbe:--kdensity 1.7 --sigma 0.1
+cgap2280:pbe:--kdensity 5 --sigma 0.1

@@ -1,0 +1,158 @@
+{
+  "small": [
+    {
+      "cell": "cgap2177",
+      "natoms": 32,
+      "config_type": "SACADA"
+    },
+    {
+      "cell": "cgap734",
+      "natoms": 27,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap1493",
+      "natoms": 64,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap1294",
+      "natoms": 27,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap2963",
+      "natoms": 4,
+      "config_type": "Crystalline_Bulk"
+    },
+    {
+      "cell": "cgap963",
+      "natoms": 64,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap2845",
+      "natoms": 48,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap227",
+      "natoms": 40,
+      "config_type": "SACADA"
+    },
+    {
+      "cell": "cgap2420",
+      "natoms": 27,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap5207",
+      "natoms": 48,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap2002",
+      "natoms": 4,
+      "config_type": "Crystalline_Bulk"
+    },
+    {
+      "cell": "cgap3907",
+      "natoms": 16,
+      "config_type": "Crystalline_RSS"
+    },
+    {
+      "cell": "cgap1139",
+      "natoms": 64,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap1744",
+      "natoms": 64,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap63",
+      "natoms": 64,
+      "config_type": "Amorphous_Bulk"
+    }
+  ],
+  "mid": [
+    {
+      "cell": "cgap71",
+      "natoms": 96,
+      "config_type": "SACADA"
+    },
+    {
+      "cell": "cgap862",
+      "natoms": 172,
+      "config_type": "Defects"
+    },
+    {
+      "cell": "cgap5382",
+      "natoms": 125,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap2200",
+      "natoms": 96,
+      "config_type": "Surfaces"
+    },
+    {
+      "cell": "cgap2227",
+      "natoms": 170,
+      "config_type": "Defects"
+    },
+    {
+      "cell": "cgap4999",
+      "natoms": 80,
+      "config_type": "Amorphous_Bulk"
+    },
+    {
+      "cell": "cgap348",
+      "natoms": 72,
+      "config_type": "Graphite"
+    },
+    {
+      "cell": "cgap455",
+      "natoms": 80,
+      "config_type": "SACADA"
+    },
+    {
+      "cell": "cgap4039",
+      "natoms": 216,
+      "config_type": "Surfaces"
+    },
+    {
+      "cell": "cgap2280",
+      "natoms": 124,
+      "config_type": "Nanotubes"
+    }
+  ],
+  "large": [
+    {
+      "cell": "cgap4135",
+      "natoms": 217,
+      "config_type": "Defects"
+    },
+    {
+      "cell": "cgap4733",
+      "natoms": 289,
+      "config_type": "Defects"
+    },
+    {
+      "cell": "cgap4178",
+      "natoms": 217,
+      "config_type": "Defects"
+    },
+    {
+      "cell": "cgap3591",
+      "natoms": 644,
+      "config_type": "SACADA"
+    }
+  ],
+  "group_sizes": {
+    "small": 4685,
+    "mid": 1317,
+    "large": 86
+  }
+}
