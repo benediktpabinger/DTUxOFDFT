@@ -14,7 +14,12 @@ module load ASE/3.29.0-gfbf-2025b
 export VASP_MODULE=${VASP_MODULE:-VASP/6.6.1-intel-2025b}   # libMBD build (epyc96el9 only so far):
 module load $VASP_MODULE                                     # VASP_MODULE=VASP/6.6.1-foss-2025b-libmbd sbatch -p epyc96el9 --ntasks 96 ...
 export PYTHONNOUSERSITE=1
-export VASP_COMMAND="srun --ntasks=$SLURM_NTASKS vasp_std"
+# Intel MPI starts under srun; the foss (Open MPI) build does not (srun finds no PMIx and starts
+# every rank as its own serial VASP, all writing the same files), so it goes through mpiexec
+case $VASP_MODULE in
+    *foss*) export VASP_COMMAND="mpiexec -n $SLURM_NTASKS vasp_std" ;;
+    *)      export VASP_COMMAND="srun --ntasks=$SLURM_NTASKS vasp_std" ;;
+esac
 cd /home/energy/bepab/OFDFT
 # sbatch allows at most 10 script arguments: "@file" reads the tasks from a file, one per line
 if [ "${1:0:1}" = "@" ]; then mapfile -t TASKS < "${1:1}"; else TASKS=("$@"); fi
