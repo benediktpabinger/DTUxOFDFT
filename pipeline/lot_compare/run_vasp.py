@@ -61,7 +61,8 @@ parser.add_argument('--prepbe', action='store_true',
 parser.add_argument('--fixocc', action='store_true',
                     help='integer occupations, identical at every k-point (ISMEAR=-2, FERWE/FERDO), triplet')
 parser.add_argument('--mbd-kdensity', type=float,
-                    help='libMBD: its own k-mesh from this density (LIBMBD_K_GRID); default the electronic mesh')
+                    help='libMBD: its own k-mesh from this density (LIBMBD_K_GRID). Without it VASP 6.6.1 gives libMBD '
+                         'half the electronic mesh (6x6x6 -> 3x3x3, 2x2x2 -> 1x1x1), so always set it')
 parser.add_argument('--mbd-shift', type=float,
                     help='libMBD: k-mesh shift (LIBMBD_K_GRID_SHIFT; libMBD default 0.5, 0 is Gamma-centred like VASP)')
 parser.add_argument('--suffix', help='extra tag, e.g. the VASP build when comparing builds')
