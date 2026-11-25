@@ -11,7 +11,8 @@ source /etc/profile            # before set -u: debuginfod.sh references an unse
 set -euo pipefail
 module use /home/modules/energy/modules/all
 module load ASE/3.29.0-gfbf-2025b
-module load VASP/6.6.1-intel-2025b
+export VASP_MODULE=${VASP_MODULE:-VASP/6.6.1-intel-2025b}   # libMBD build (epyc96el9 only so far):
+module load $VASP_MODULE                                     # VASP_MODULE=VASP/6.6.1-foss-2025b-libmbd sbatch -p epyc96el9 --ntasks 96 ...
 export PYTHONNOUSERSITE=1
 export VASP_COMMAND="srun --ntasks=$SLURM_NTASKS vasp_std"
 cd /home/energy/bepab/OFDFT

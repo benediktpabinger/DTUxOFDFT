@@ -1,0 +1,30 @@
+cgap460:pbe_mbd:--kdensity 1.7 --sigma 0.1 --suffix foss
+cgap460:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-shift 0
+cgap460:pbe_libmbd:--kdensity 5 --sigma 0.1 --mbd-shift 0
+cgap460:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0
+cgap460:pbe_libmbd:--kdensity 1.7 --sigma 0.1
+cgap460:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5
+cgap28:pbe_mbd:--kdensity 1.7 --sigma 0.1 --suffix foss
+cgap28:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-shift 0
+cgap28:pbe_libmbd:--kdensity 5 --sigma 0.1 --mbd-shift 0
+cgap28:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0
+cgap28:pbe_libmbd:--kdensity 1.7 --sigma 0.1
+cgap28:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5
+cgap917:pbe_mbd:--kdensity 1.7 --sigma 0.1 --suffix foss
+cgap917:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-shift 0
+cgap917:pbe_libmbd:--kdensity 5 --sigma 0.1 --mbd-shift 0
+cgap917:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0
+cgap917:pbe_libmbd:--kdensity 1.7 --sigma 0.1
+cgap917:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5
+cgap3250:pbe_mbd:--kdensity 1.7 --sigma 0.1 --suffix foss
+cgap3250:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-shift 0
+cgap3250:pbe_libmbd:--kdensity 5 --sigma 0.1 --mbd-shift 0
+cgap3250:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0
+cgap3250:pbe_libmbd:--kdensity 1.7 --sigma 0.1
+cgap3250:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5
+cgap1750:pbe_mbd:--kdensity 1.7 --sigma 0.1 --suffix foss
+cgap1750:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-shift 0
+cgap1750:pbe_libmbd:--kdensity 5 --sigma 0.1 --mbd-shift 0
+cgap1750:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0
+cgap1750:pbe_libmbd:--kdensity 1.7 --sigma 0.1
+cgap1750:pbe_libmbd:--kdensity 1.7 --sigma 0.1 --mbd-kdensity 5

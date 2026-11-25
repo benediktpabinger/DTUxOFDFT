@@ -10,6 +10,7 @@ pipeline/cells.py, so differences between functionals are not numerical.
 """
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -31,6 +32,9 @@ XC = {                                                   # VASP 6.6 INCAR settin
     'hse06':        dict(xc='PBE', lhfcalc=True, hfscreen=0.2, algo='All', precfock='Fast'),   # no dispersion
     'hse06_mbd':    dict(xc='PBE', lhfcalc=True, hfscreen=0.2, ivdw=202, algo='All',
                          precfock='Fast'),
+    # MBD@rsSCS through libMBD (needs a VASP built with -DLIBMBD): analytical forces and its own k-mesh
+    'pbe_libmbd':   dict(xc='PBE', ivdw=14),
+    'hse06_libmbd': dict(xc='PBE', lhfcalc=True, hfscreen=0.2, ivdw=14, algo='All', precfock='Fast'),
 }
 
 parser = argparse.ArgumentParser()
@@ -56,6 +60,11 @@ parser.add_argument('--prepbe', action='store_true',
                     help='hybrids: converge PBE orbitals on the same mesh first and start the hybrid from them')
 parser.add_argument('--fixocc', action='store_true',
                     help='integer occupations, identical at every k-point (ISMEAR=-2, FERWE/FERDO), triplet')
+parser.add_argument('--mbd-kdensity', type=float,
+                    help='libMBD: its own k-mesh from this density (LIBMBD_K_GRID); default the electronic mesh')
+parser.add_argument('--mbd-shift', type=float,
+                    help='libMBD: k-mesh shift (LIBMBD_K_GRID_SHIFT; libMBD default 0.5, 0 is Gamma-centred like VASP)')
+parser.add_argument('--suffix', help='extra tag, e.g. the VASP build when comparing builds')
 args = parser.parse_args()
 
 atoms, kpts, _ = build(args.cell)
@@ -68,6 +77,8 @@ if args.kdensity:
     gaps = [np.diff(np.append(np.sort(frac[:, i]), np.sort(frac[:, i])[0] + 1)).max() * 2 * np.pi / b[i] for i in range(3)]
     vacuum = tuple(bool(g > 4.5) for g in gaps)
     kpts = tuple(1 if v else max(1, int(np.ceil(bi * args.kdensity - 0.01))) for bi, v in zip(b, vacuum))
+    if args.mbd_kdensity:
+        mbd_kpts = tuple(1 if v else max(1, int(np.ceil(bi * args.mbd_kdensity - 0.01))) for bi, v in zip(b, vacuum))
 kpts = tuple(k if v else k * args.kmult for k, v in zip(kpts, vacuum))
 if args.gamma_only:
     kpts = (1, 1, 1)
@@ -80,7 +91,7 @@ if args.geom:
     _g = _read(ROOT / args.geom)
     assert len(_g) == len(atoms), 'geometry file does not match the cell'
     atoms.set_positions(_g.get_positions())
-tag = args.xc + (f'_d{args.kdensity:g}' if args.kdensity else '') + (f'_k{args.kmult}' if args.kmult != 1 else '') + (f'_nk{args.nkred}' if args.nkred else '') + (f'_s{args.sigma:g}' if args.sigma != 0.05 else '') + ('_spin' if args.spin else '') + ('_g' if args.gamma_only else '') + ('_fixocc' if args.fixocc else '') + ('_bs' if args.bs else '')
+tag = args.xc + (f'_d{args.kdensity:g}' if args.kdensity else '') + (f'_k{args.kmult}' if args.kmult != 1 else '') + (f'_nk{args.nkred}' if args.nkred else '') + (f'_s{args.sigma:g}' if args.sigma != 0.05 else '') + ('_spin' if args.spin else '') + ('_g' if args.gamma_only else '') + ('_fixocc' if args.fixocc else '') + ('_bs' if args.bs else '') + (f'_mk{args.mbd_kdensity:g}' if args.mbd_kdensity else '') + (f'_ms{args.mbd_shift:g}' if args.mbd_shift is not None else '') + (f'_{args.suffix}' if args.suffix else '')
 # a cell name ending in 's' (vacancy63s) is already the spin-polarised defect; no extra tag
 workdir = ROOT / 'data' / 'vasp' / args.cell / tag
 out = ROOT / 'results' / 'lot_compare'
@@ -91,6 +102,11 @@ settings = dict(pp='PBE', encut=600, prec='Accurate', ediff=1e-6, ismear=0, sigm
                 lreal=False, ncore=4, lwave=False, lcharg=False, nelm=120,
                 kpts=kpts, gamma=True, directory=str(workdir))
 settings.update(XC[args.xc])
+if args.mbd_kdensity or args.mbd_shift is not None:
+    assert settings.get('ivdw') == 14, '--mbd-kdensity/--mbd-shift need a libMBD functional'
+    assert args.mbd_kdensity is None or args.kdensity, '--mbd-kdensity goes with --kdensity'
+    settings['custom'] = {**({'LIBMBD_K_GRID': ' '.join(map(str, mbd_kpts))} if args.mbd_kdensity else {}),
+                          **({'LIBMBD_K_GRID_SHIFT': args.mbd_shift} if args.mbd_shift is not None else {})}
 if args.spin or atoms.get_initial_magnetic_moments().any():
     settings.update(ispin=2, magmom=[1.0] * len(atoms))
     args.spin = True
@@ -176,6 +192,8 @@ res = {'cell': args.cell, 'xc': args.xc, 'tag': tag, 'natoms': len(atoms), 'kpts
        'energy': float(energy), 'energy_per_atom': float(energy) / len(atoms),
        'incar': {k: v for k, v in settings.items() if k not in ('directory', 'kpts')},
        'wall_s': time.time() - t0, 'ntasks': calc.int_params.get('ncore')}
+if os.environ.get('VASP_MODULE'):
+    res['vasp_module'] = os.environ['VASP_MODULE']
 if not args.collect and t_pre is not None:
     res['prepbe_wall_s'] = t_pre
 if 'ref_energy' in atoms.info:
