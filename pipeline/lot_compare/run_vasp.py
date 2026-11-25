@@ -179,7 +179,7 @@ else:
     if args.prepbe and settings.get('lhfcalc'):
         # metallic and amorphous cells took 40-80 hybrid SCF steps from random orbitals on the doubled mesh;
         # a converged PBE start removes the cheap-to-fix part of that
-        hyb = ('lhfcalc', 'hfscreen', 'algo', 'precfock', 'ivdw', 'nkredx', 'nkredy', 'nkredz')
+        hyb = ('lhfcalc', 'hfscreen', 'algo', 'precfock', 'ivdw', 'custom', 'nkredx', 'nkredy', 'nkredz')
         pre = {k: v for k, v in settings.items() if k not in hyb}
         pre.update(lwave=True, lcharg=False, laechg=False, lvtot=False, ediff=1e-5)
         Vasp(**pre).get_potential_energy(atoms.copy())
