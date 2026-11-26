@@ -1,0 +1,258 @@
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.7.0
+
+User:   bepab@x157.nifl.fysik.dtu.dk
+Date:   Thu Nov 26 09:38:12 2026
+Arch:   x86_64
+Pid:    144463
+CWD:    /home/energy/bepab/OFDFT
+units:  Angstrom and eV
+cores:  24
+OpenMP: False
+
+Versions:
+  Python: 3.13.5
+  ASE:    3.29.0
+  Numpy:  2.3.2
+  Scipy:  1.16.1
+  Libxc:  7.0.0
+
+Paths:
+  gpaw:  /home/modules/software/GPAW/26.7.0-foss-2025b-ASE-3.29.0/lib/python3.13/site-packages/gpaw
+  _gpaw: /home/modules/software/GPAW/26.7.0-foss-2025b-ASE-3.29.0/lib/python3.13/site-packages/
+        _gpaw.cpython-313-x86_64-linux-gnu.so
+  ase:   /home/modules/software/ASE/3.29.0-gfbf-2025b/lib/python3.13/site-packages/ase
+  numpy: /home/modules/software/SciPy-bundle/2025.07-gfbf-2025b/lib/python3.13/site-packages/numpy
+  scipy: /home/modules/software/SciPy-bundle/2025.07-gfbf-2025b/lib/python3.13/site-packages/scipy
+
+Git-hashes:
+
+OMP_NUM_THREADS: 1
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    cgpaw
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=PW(ecut=600.0),
+  convergence={'density': 1e-06},
+  kpts=MonkhorstPack(size=(10, 10, 10), gamma=True),
+  occupations=Occupations(name='fermi-dirac', width=0.01, fixmagmom=False),
+  spinpol=False,
+  xc=XC(name='PBE')
+
+Diagonalizing LCAO Hamiltonian
+Converting LCAO to pw mode
+   .--C----.  
+  /C       |  
+ * |    C  |  
+ | .-----C-.  
+ |/       /   
+ *-------*    
+
+Atoms  # Å, Bohr magnetons
+|   | symbol |        x |        y |        z |    initial magnetic moments |
+|---|--------|----------|----------|----------|-----------------------------|
+| 0 |      C | 1.136000 | 3.061000 | 2.312000 | ( 0.0000,  0.0000,  0.0000) |
+| 1 |      C | 2.710000 | 1.600000 | 1.067000 | ( 0.0000,  0.0000,  0.0000) |
+| 2 |      C | 1.974000 | 3.017000 | 1.088000 | ( 0.0000,  0.0000,  0.0000) |
+| 3 |      C | 0.390000 | 1.636000 | 2.308000 | ( 0.0000,  0.0000,  0.0000) |
+
+
+Unit cell  # Å
+| periodic |        x |        y |        z |  lengths |    angles |
+|----------|----------|----------|----------|----------|-----------|
+|      yes | 3.105000 | 0.000000 | 0.000000 | 3.105000 | 90.000000 |
+|      yes | 0.000000 | 3.105000 | 0.000000 | 3.105000 | 90.000000 |
+|      yes | 0.000000 | 0.000000 | 2.451000 | 2.451000 | 90.000000 |
+
+
+Number of symmetries: 1
+Symmetry operations  # r_c * U_cc + t_c -> r_c
+|   | kind |            matrix            |
+|---|------|------------------------------|
+| 0 |  E   |  1, 0, 0,  0, 1, 0,  0, 0, 1 |
+
+BZ-sampling:
+  Number of BZ points: 1000
+  Number of IBZ points: 504
+
+  Monkhorst-Pack size: [10, 10, 10]
+  Monkhorst-Pack shift: [0.05, 0.05, 0.05]
+
+K-points  # in reciprocal-cell coordinates
+|     |                                coordinates |     weight |
+|-----|--------------------------------------------|------------|
+|   0 | (  0.00000000,   0.00000000,   0.00000000) | 0.00100000 |
+|   1 | (  0.00000000,   0.00000000,   0.10000000) | 0.00200000 |
+|   2 | (  0.00000000,   0.00000000,   0.20000000) | 0.00200000 |
+|   3 | (  0.00000000,   0.00000000,   0.30000000) | 0.00200000 |
+|   4 | (  0.00000000,   0.00000000,   0.40000000) | 0.00200000 |
+|   5 | (  0.00000000,   0.00000000,   0.50000000) | 0.00100000 |
+|   6 | (  0.00000000,   0.10000000,  -0.40000000) | 0.00200000 |
+|   7 | (  0.00000000,   0.10000000,  -0.30000000) | 0.00200000 |
+|   8 | (  0.00000000,   0.10000000,  -0.20000000) | 0.00200000 |
+|   9 | (  0.00000000,   0.10000000,  -0.10000000) | 0.00200000 |
+| ... |                                            |            |
+| 503 | (  0.50000000,   0.50000000,   0.50000000) | 0.00100000 |
+
+Plane wave coefficients: 806
+Cutoff: 600.0 eV
+
+Spin-components: 1 (collinear spins)
+Bands:           14
+Projectors:      20
+Spin-degeneracy: 2
+Datatype:        complex128
+
+Memory:
+  Storage: CPU
+  Wave functions: 85_913_856 bytes (3_579_744 per core)
+  Projectors: 110_460_672 bytes (4_602_528 per core)
+
+Parallelization:
+  kpt:    24
+  domain: 1
+  band:   1
+
+Density:
+  Valence electrons: 16.0
+  Components: 1
+  Grid points: [18 18 14]
+  Charge: 0.0  # |e|
+
+Potential:
+  Grid points: [18 18 14]
+
+species:
+  C:
+    name:    Carbon
+    id:      4aa54d4b901d75f77cc0ea3eec22967b
+    Z:       6.0
+    valence: 4
+    core:    2
+    charge:  0.0  # [|e|]
+    file:    /home/modules/software/gpaw-data/1.0.1-GCCcore-14.3.0/lib/python3.13/site-packages/gpaw_data/setups/C.PBE.gz
+    compensation charges:
+      type: gauss
+      rc: 0.20  # [Å]
+      lmax: 2
+    cutoffs:
+      filter: 1.14  # [Å]
+      core: 1.14  # [Å]
+    projectors
+    | kind |    occ | energy [eV] | rcut [Å] |
+    |------|--------|-------------|----------|
+    |   2s |  2.000 |     -13.751 |    0.635 |
+    |   2p |  2.000 |      -5.284 |    0.635 |
+    |    s |        |      13.461 |    0.635 |
+    |    p |        |      21.927 |    0.635 |
+    |    d |        |       0.000 |    0.635 |
+  
+    Using partial waves for C as LCAO basis
+
+Reference energy: -4110.512462  # eV
+
+eigensolver:
+  PPCG
+  Converge bands: occupied
+  niter=2
+  
+density mixing:
+  MSR1-Mixer
+  Pratt-step length: 0.05
+  Maximum mixing coefficient: 0.75
+  Old densities: 10
+  SVD Regularization: 0.005
+  Good broyden scale: 1.0
+  Trust region scale: 1.0
+  Backstep threshold: 4.0
+  History deletion threshold: 6.0
+  Fourier metric: weight=20.0, sigma=0.015
+  
+occupation numbers:
+  Fermi-Dirac:
+    width: 0.0100  # eV
+  
+
+poisson solver:
+  ecut: 4800.0  # eV
+
+xc functional:
+  name: PBE with 2 nearest neighbor stencil
+
+Initialization done in: 2.444 s
+
+convergence criteria:
+- Maximum integral of absolute [dens]ity change: 1e-06 electrons / valence electron
+- Maximum [total energy] change in last 3 cyles: 0.0005 eV / valence electron
+- Maximum integral of absolute [eigenst]ate change: 4e-08 eV^2 / valence electron
+maximum number of iterations: 333
+
+SCF iterations
+|iter     |     time |      energy | eigst |  dens |
+|---------|----------|-------------|-------|-------|
+|iter:   1| 09:38:15 |  -33.904394 | +0.14 |       |
+|iter:   2| 09:38:16 |  -33.772913 | -2.32 | -0.84 |
+|iter:   3| 09:38:16 |  -32.967664 | -1.32 | -0.86 |
+|iter:   4| 09:38:17 |  -32.966091 | -2.56 | -1.52 |
+|iter:   5| 09:38:18 |  -32.967573c| -4.20 | -2.16 |
+|iter:   6| 09:38:18 |  -32.967600c| -5.14 | -2.95 |
+|iter:   7| 09:38:19 |  -32.967596c| -6.09 | -3.47 |
+|iter:   8| 09:38:19 |  -32.967596c| -7.53c| -3.93 |
+|iter:   9| 09:38:20 |  -32.967596c| -7.71c| -4.62 |
+|iter:  10| 09:38:20 |  -32.967596c| -8.34c| -5.08 |
+|iter:  11| 09:38:20 |  -32.967596c| -9.16c| -5.58 |
+|iter:  12| 09:38:20 |  -32.967596c|-10.20c| -6.37c|
+
+Converged in 12 steps
+SCF loop duration: 5.729 s (0.477 s/step)
+Energy contributions relative to reference atoms: (reference = -4110.512462)
+
+Energy contributions:
+  Kinetic:          31.497171
+  Coulomb:         -28.465877
+  Zero:              0.067338
+  External:          0.000000
+  Xc:              -36.066194
+  Entropy:          -0.000069
+  Spinorbit:         0.000000
+  ----------------------------
+  Free energy:     -32.967631
+  Extrapolated:    -32.967596
+
+dipole moment: (-0.032516, 11.092742, 7.431131)  # |e|*Ang
+
+
+Fermi level: 11.642
+Eigenvalues  # (at kpt = [0.000, 0.000, 0.000])
+| band index |      eig [eV] | occ [0-2] |
+|------------|---------------|-----------|
+|          0 |        -9.756 |     2.000 |
+|          1 |        -0.989 |     2.000 |
+|          2 |         1.988 |     2.000 |
+|          3 |         2.584 |     2.000 |
+|          4 |         5.438 |     2.000 |
+|          5 |         9.593 |     2.000 |
+|          6 |        10.106 |     2.000 |
+|          7 |        11.790 |     0.000 |
+|          8 |        12.153 |     0.000 |
+|          9 |        14.079 |     0.000 |
+|         10 |        16.213 |     0.000 |
+|         11 |        17.281 |     0.000 |
+|         12 |        21.051 |     0.000 |
+|         13 |        24.816 |     0.000 |
+
+
+No gap
+No difference between direct/indirect transitions
+# Writing to results/rpa_pilot/cgap1383_k10_scf.gpw (mode='all')
+

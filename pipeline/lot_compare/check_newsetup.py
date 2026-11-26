@@ -13,7 +13,8 @@ for tag, dg, split in (('hse06_libmbd_d3.4_mk5_ms0', -16.6, 11.39), ('r2scan_rvv
     x = 1000 * (E(f'diamond2_{tag}') / 2 - E(f'graphite_{tag}') / 4)
     s = E(f'split65s_{tag}') - 65 / 64 * E(f'diamond64_{tag}')
     assert near(x, dg, 0.05) and near(s, split, 0.005), (tag, x, s)
-assert near(E('vacancy63s_r2scan_rvv10_d5') - 63 / 64 * E('diamond64_r2scan_rvv10_d5'), 6.64, 0.005)
+for tag, vac in (('hse06_libmbd_d3.4_mk5_ms0', 7.24), ('r2scan_rvv10_d5', 6.64)):
+    assert near(E(f'vacancy63s_{tag}') - 63 / 64 * E(f'diamond64_{tag}'), vac, 0.005), tag
 
 # PBE density 2.5 vs 5: all finished test cells within 2.3 meV/atom, worst cgap1418
 err = {}
