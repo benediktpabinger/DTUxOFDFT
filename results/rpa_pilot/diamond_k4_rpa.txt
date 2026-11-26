@@ -1,0 +1,193 @@
+----------------------------------------------------------
+Non-self-consistent RPA correlation energy
+----------------------------------------------------------
+Started at:   Thu Nov  5 00:45:27 2026
+
+Atoms                          : C2
+Ground state XC functional     : PBE
+Valence electrons              : 8
+Number of bands                : 339
+Number of spins                : 1
+Number of k-points             : 64
+Number of irreducible k-points : 8
+Number of irreducible q-points : 8
+
+    q: [0.0000 0.0000 0.0000] - weight: 0.016
+    q: [0.2500 0.2500 0.0000] - weight: 0.094
+    q: [0.2500 0.2500 0.2500] - weight: 0.125
+    q: [0.5000 0.2500 0.7500] - weight: 0.094
+    q: [0.5000 0.2500 0.2500] - weight: 0.188
+    q: [0.5000 0.5000 0.0000] - weight: 0.047
+    q: [0.5000 0.5000 0.2500] - weight: 0.375
+    q: [0.5000 0.5000 0.5000] - weight: 0.062
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Analytical coupling constant integration
+
+Frequencies
+    Gauss-Legendre integration with 16 frequency points
+    Transformed from [0,oo] to [0,1] using e^[-aw^(1/B)]
+    Highest frequency point at 800.0 eV and B=2.0
+
+Parallelization
+    Total number of CPUs          : 24
+    G-vector decomposition        : 8
+    K-point/band decomposition    : 3
+
+Response function bands : Equal to number of plane waves
+Plane wave cutoffs (eV) : 200.000 250.000 300.000 350.000 400.000
+No Coulomb truncation
+
+# 0  -  00:45:27
+q = [0.000 0.000 0.000]
+E_cut = 200 eV / Bands = 65:
+E_c(q) = -16.975 eV
+E_cut = 250 eV / Bands = 113:
+E_c(q) = -17.735 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -17.904 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -18.065 eV
+E_cut = 400 eV / Bands = 181:
+E_c(q) = -18.104 eV
+
+# 1  -  00:45:30
+q = [0.250 0.250 0.000]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -13.348 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -13.737 eV
+E_cut = 300 eV / Bands = 133:
+E_c(q) = -14.018 eV
+E_cut = 350 eV / Bands = 165:
+E_c(q) = -14.178 eV
+E_cut = 400 eV / Bands = 202:
+E_c(q) = -14.296 eV
+
+# 2  -  00:45:31
+q = [0.250 0.250 0.250]
+E_cut = 200 eV / Bands = 68:
+E_c(q) = -13.265 eV
+E_cut = 250 eV / Bands = 98:
+E_c(q) = -13.793 eV
+E_cut = 300 eV / Bands = 138:
+E_c(q) = -14.136 eV
+E_cut = 350 eV / Bands = 162:
+E_c(q) = -14.258 eV
+E_cut = 400 eV / Bands = 205:
+E_c(q) = -14.395 eV
+
+# 3  -  00:45:31
+q = [0.500 0.250 0.750]
+E_cut = 200 eV / Bands = 68:
+E_c(q) = -12.075 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -12.640 eV
+E_cut = 300 eV / Bands = 144:
+E_c(q) = -12.990 eV
+E_cut = 350 eV / Bands = 176:
+E_c(q) = -13.127 eV
+E_cut = 400 eV / Bands = 208:
+E_c(q) = -13.223 eV
+
+# 4  -  00:45:32
+q = [0.500 0.250 0.250]
+E_cut = 200 eV / Bands = 75:
+E_c(q) = -12.573 eV
+E_cut = 250 eV / Bands = 97:
+E_c(q) = -12.938 eV
+E_cut = 300 eV / Bands = 134:
+E_c(q) = -13.271 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -13.444 eV
+E_cut = 400 eV / Bands = 210:
+E_c(q) = -13.562 eV
+
+# 5  -  00:45:33
+q = [0.500 0.500 0.000]
+E_cut = 200 eV / Bands = 64:
+E_c(q) = -11.958 eV
+E_cut = 250 eV / Bands = 108:
+E_c(q) = -12.722 eV
+E_cut = 300 eV / Bands = 126:
+E_c(q) = -12.872 eV
+E_cut = 350 eV / Bands = 174:
+E_c(q) = -13.111 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.209 eV
+
+# 6  -  00:45:34
+q = [0.500 0.500 0.250]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.348 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -12.771 eV
+E_cut = 300 eV / Bands = 132:
+E_c(q) = -13.057 eV
+E_cut = 350 eV / Bands = 171:
+E_c(q) = -13.245 eV
+E_cut = 400 eV / Bands = 211:
+E_c(q) = -13.363 eV
+
+# 7  -  00:45:36
+q = [0.500 0.500 0.500]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.327 eV
+E_cut = 250 eV / Bands = 108:
+E_c(q) = -12.790 eV
+E_cut = 300 eV / Bands = 138:
+E_c(q) = -13.020 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -13.164 eV
+E_cut = 400 eV / Bands = 210:
+E_c(q) = -13.288 eV
+
+==========================================================
+
+Total correlation energy:
+   200:   -12.6256 eV
+   250:   -13.0849 eV
+   300:   -13.3804 eV
+   350:   -13.5492 eV
+   400:   -13.6656 eV
+
+Extrapolated energies:
+   200 - 250:  -14.240 eV
+   250 - 300:  -14.320 eV
+   300 - 350:  -14.198 eV
+   350 - 400:  -14.191 eV
+
+Calculation completed at:  Thu Nov  5 00:45:36 2026
+
+Timing:                                incl.     excl.
+-------------------------------------------------------------
+RPA:                                   9.330     0.016   0.2% |
+ chi0(q):                              9.315     0.636   6.4% |--|
+  Calculate CHI_0:                     8.679     4.199  42.5% |----------------|
+   Get eigenvalues:                    0.058     0.058   0.6% |
+   Get kpoints:                        0.053     0.053   0.5% |
+   Get matrix element:                 3.270     0.194   2.0% ||
+    Get kpoint pair:                   2.201     0.037   0.4% |
+     fft indices:                      0.027     0.027   0.3% |
+     get k-points:                     2.137     0.003   0.0% |
+      Get a k-point:                   2.134     0.042   0.4% |
+       Load projections:               0.196     0.196   2.0% ||
+       load wfs:                       1.896     1.896  19.2% |-------|
+    get_optical_pair_density_head:     0.030     0.002   0.0% |
+     Optical limit:                    0.028     0.011   0.1% |
+      Derivatives:                     0.017     0.017   0.2% |
+    get_pair_density:                  0.844     0.037   0.4% |
+     conj:                             0.019     0.019   0.2% |
+     paw:                              0.788     0.249   2.5% ||
+      Calculate pair-densities:        0.539     0.117   1.2% |
+       all_gather:                     0.159     0.159   1.6% ||
+       fft:                            0.229     0.229   2.3% ||
+       gemm:                           0.034     0.034   0.3% |
+   symmetrize_wGG:                     1.099     1.099  11.1% |---|
+Other:                                 0.546     0.546   5.5% |-|
+-------------------------------------------------------------
+Total:                                           9.876 100.0%
+
+Thu Nov  5 00:45:36 2026

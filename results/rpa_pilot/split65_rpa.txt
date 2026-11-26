@@ -1,0 +1,122 @@
+----------------------------------------------------------
+Non-self-consistent RPA correlation energy
+----------------------------------------------------------
+Started at:   Fri Nov  6 12:52:45 2026
+
+Atoms                          : C65
+Ground state XC functional     : PBE
+Valence electrons              : 260
+Number of bands                : 2681
+Number of spins                : 1
+Number of k-points             : 8
+Number of irreducible k-points : 6
+Number of irreducible q-points : 6
+
+    q: [0.0000 0.0000 0.0000] - weight: 0.125
+    q: [0.0000 0.5000 0.0000] - weight: 0.250
+    q: [0.0000 0.5000 0.5000] - weight: 0.125
+    q: [0.5000 0.0000 0.0000] - weight: 0.125
+    q: [0.5000 0.5000 0.0000] - weight: 0.250
+    q: [0.5000 0.5000 0.5000] - weight: 0.125
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Analytical coupling constant integration
+
+Frequencies
+    Gauss-Legendre integration with 16 frequency points
+    Transformed from [0,oo] to [0,1] using e^[-aw^(1/B)]
+    Highest frequency point at 800.0 eV and B=2.0
+
+Parallelization
+    Total number of CPUs          : 32
+    G-vector decomposition        : 1
+    K-point/band decomposition    : 32
+
+Response function bands : Equal to number of plane waves
+Plane wave cutoffs (eV) : 150.000 200.000
+No Coulomb truncation
+
+# 0  -  12:52:45
+q = [0.000 0.000 0.000]
+E_cut = 150 eV / Bands = 1503:
+E_c(q) = -382.106 eV
+E_cut = 200 eV / Bands = 2325:
+E_c(q) = -411.576 eV
+
+# 1  -  13:40:25
+q = [0.000 0.500 0.000]
+E_cut = 150 eV / Bands = 1510:
+E_c(q) = -385.123 eV
+E_cut = 200 eV / Bands = 2360:
+E_c(q) = -415.078 eV
+
+# 2  -  14:16:41
+q = [0.000 0.500 0.500]
+E_cut = 150 eV / Bands = 1516:
+E_c(q) = -386.914 eV
+E_cut = 200 eV / Bands = 2360:
+E_c(q) = -416.559 eV
+
+# 3  -  14:52:29
+q = [0.500 0.000 0.000]
+E_cut = 150 eV / Bands = 1510:
+E_c(q) = -387.919 eV
+E_cut = 200 eV / Bands = 2360:
+E_c(q) = -417.880 eV
+
+# 4  -  15:26:17
+q = [0.500 0.500 0.000]
+E_cut = 150 eV / Bands = 1516:
+E_c(q) = -384.507 eV
+E_cut = 200 eV / Bands = 2360:
+E_c(q) = -414.145 eV
+
+# 5  -  16:02:13
+q = [0.500 0.500 0.500]
+E_cut = 150 eV / Bands = 1568:
+E_c(q) = -384.424 eV
+E_cut = 200 eV / Bands = 2320:
+E_c(q) = -410.434 eV
+
+==========================================================
+
+Total correlation energy:
+   150:   -385.0778 eV
+   200:   -414.3619 eV
+
+Extrapolated energies:
+   150 - 200:  -468.632 eV
+
+Calculation completed at:  Fri Nov  6 16:35:44 2026
+
+Timing:                                incl.     excl.
+-------------------------------------------------------------
+RPA:                               13378.870     1.061   0.0% |
+ chi0(q):                          13377.809    77.794   0.6% |
+  Calculate CHI_0:                 13300.015  8848.081  66.1% |-------------------------|
+   Get eigenvalues:                    0.024     0.024   0.0% |
+   Get kpoints:                        0.012     0.012   0.0% |
+   Get matrix element:              4357.386    20.741   0.2% |
+    Get kpoint pair:                 485.505     0.002   0.0% |
+     fft indices:                      0.002     0.002   0.0% |
+     get k-points:                   485.501     0.000   0.0% |
+      Get a k-point:                 485.500     0.054   0.0% |
+       Load projections:               0.423     0.423   0.0% |
+       load wfs:                     485.023   485.023   3.6% ||
+    get_optical_pair_density_head:   143.819     0.061   0.0% |
+     Optical limit:                  143.758   140.186   1.0% |
+      Derivatives:                     3.572     3.572   0.0% |
+    get_pair_density:               3707.322     0.036   0.0% |
+     conj:                             0.719     0.719   0.0% |
+     paw:                           3706.567   164.102   1.2% |
+      Calculate pair-densities:     3542.466   820.237   6.1% |-|
+       fft:                         1709.509  1709.509  12.8% |----|
+       gemm:                        1012.719  1012.719   7.6% |--|
+   symmetrize_wGG:                    94.512    94.512   0.7% |
+Other:                                13.168    13.168   0.1% |
+-------------------------------------------------------------
+Total:                                       13392.038 100.0%
+
+Fri Nov  6 16:35:44 2026

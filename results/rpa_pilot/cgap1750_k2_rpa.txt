@@ -1,0 +1,156 @@
+----------------------------------------------------------
+Non-self-consistent RPA correlation energy
+----------------------------------------------------------
+Started at:   Thu Nov 26 00:47:05 2026
+
+Atoms                          : C27
+Ground state XC functional     : PBE
+Valence electrons              : 108
+Number of bands                : 2094
+Number of spins                : 1
+Number of k-points             : 8
+Number of irreducible k-points : 8
+Number of irreducible q-points : 8
+
+    q: [0.0000 0.0000 0.0000] - weight: 0.125
+    q: [0.0000 0.0000 0.5000] - weight: 0.125
+    q: [0.0000 0.5000 0.0000] - weight: 0.125
+    q: [0.0000 0.5000 0.5000] - weight: 0.125
+    q: [0.5000 0.0000 0.0000] - weight: 0.125
+    q: [0.5000 0.0000 0.5000] - weight: 0.125
+    q: [0.5000 0.5000 0.0000] - weight: 0.125
+    q: [0.5000 0.5000 0.5000] - weight: 0.125
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Analytical coupling constant integration
+
+Frequencies
+    Gauss-Legendre integration with 16 frequency points
+    Transformed from [0,oo] to [0,1] using e^[-aw^(1/B)]
+    Highest frequency point at 800.0 eV and B=2.0
+
+Parallelization
+    Total number of CPUs          : 24
+    G-vector decomposition        : 1
+    K-point/band decomposition    : 24
+
+Response function bands : Equal to number of plane waves
+Plane wave cutoffs (eV) : 200.000 250.000 300.000
+No Coulomb truncation
+
+# 0  -  00:47:05
+q = [0.000 0.000 0.000]
+E_cut = 200 eV / Bands = 1021:
+E_c(q) = -200.677 eV
+E_cut = 250 eV / Bands = 1357:
+E_c(q) = -206.271 eV
+E_cut = 300 eV / Bands = 1839:
+E_c(q) = -210.613 eV
+
+# 1  -  01:03:03
+q = [0.000 0.000 0.500]
+E_cut = 200 eV / Bands = 1020:
+E_c(q) = -183.568 eV
+E_cut = 250 eV / Bands = 1406:
+E_c(q) = -189.770 eV
+E_cut = 300 eV / Bands = 1840:
+E_c(q) = -193.545 eV
+
+# 2  -  01:15:52
+q = [0.000 0.500 0.000]
+E_cut = 200 eV / Bands = 1020:
+E_c(q) = -184.696 eV
+E_cut = 250 eV / Bands = 1406:
+E_c(q) = -190.896 eV
+E_cut = 300 eV / Bands = 1840:
+E_c(q) = -194.673 eV
+
+# 3  -  01:28:32
+q = [0.000 0.500 0.500]
+E_cut = 200 eV / Bands = 992:
+E_c(q) = -181.792 eV
+E_cut = 250 eV / Bands = 1372:
+E_c(q) = -188.204 eV
+E_cut = 300 eV / Bands = 1772:
+E_c(q) = -191.920 eV
+
+# 4  -  01:39:57
+q = [0.500 0.000 0.000]
+E_cut = 200 eV / Bands = 1020:
+E_c(q) = -184.874 eV
+E_cut = 250 eV / Bands = 1406:
+E_c(q) = -191.074 eV
+E_cut = 300 eV / Bands = 1840:
+E_c(q) = -194.852 eV
+
+# 5  -  01:52:35
+q = [0.500 0.000 0.500]
+E_cut = 200 eV / Bands = 992:
+E_c(q) = -181.946 eV
+E_cut = 250 eV / Bands = 1372:
+E_c(q) = -188.362 eV
+E_cut = 300 eV / Bands = 1772:
+E_c(q) = -192.078 eV
+
+# 6  -  02:04:01
+q = [0.500 0.500 0.000]
+E_cut = 200 eV / Bands = 992:
+E_c(q) = -182.465 eV
+E_cut = 250 eV / Bands = 1372:
+E_c(q) = -188.882 eV
+E_cut = 300 eV / Bands = 1772:
+E_c(q) = -192.600 eV
+
+# 7  -  02:15:27
+q = [0.500 0.500 0.500]
+E_cut = 200 eV / Bands = 968:
+E_c(q) = -180.627 eV
+E_cut = 250 eV / Bands = 1376:
+E_c(q) = -187.655 eV
+E_cut = 300 eV / Bands = 1856:
+E_c(q) = -191.891 eV
+
+==========================================================
+
+Total correlation energy:
+   200:   -185.0805 eV
+   250:   -191.3891 eV
+   300:   -195.2716 eV
+
+Extrapolated energies:
+   200 - 250:  -207.258 eV
+   250 - 300:  -207.615 eV
+
+Calculation completed at:  Thu Nov 26 02:28:28 2026
+
+Timing:                                incl.     excl.
+-------------------------------------------------------------
+RPA:                                6082.938     1.350   0.0% |
+ chi0(q):                           6081.588   100.961   1.7% ||
+  Calculate CHI_0:                  5980.627  5271.692  86.6% |----------------------------------|
+   Get eigenvalues:                    0.015     0.015   0.0% |
+   Get kpoints:                        0.027     0.027   0.0% |
+   Get matrix element:               652.372    10.363   0.2% |
+    Get kpoint pair:                  27.258     0.005   0.0% |
+     fft indices:                      0.004     0.004   0.0% |
+     get k-points:                    27.249     0.001   0.0% |
+      Get a k-point:                  27.248     0.070   0.0% |
+       Load projections:               0.331     0.331   0.0% |
+       load wfs:                      26.847    26.847   0.4% |
+    get_optical_pair_density_head:    23.408     0.042   0.0% |
+     Optical limit:                   23.366    22.225   0.4% |
+      Derivatives:                     1.140     1.140   0.0% |
+    get_pair_density:                591.343     0.019   0.0% |
+     conj:                             0.243     0.243   0.0% |
+     paw:                            591.080    41.436   0.7% |
+      Calculate pair-densities:      549.643    97.892   1.6% ||
+       fft:                          267.685   267.685   4.4% |-|
+       gemm:                         184.067   184.067   3.0% ||
+   symmetrize_wGG:                    56.521    56.521   0.9% |
+Other:                                 1.083     1.083   0.0% |
+-------------------------------------------------------------
+Total:                                        6084.021 100.0%
+
+Thu Nov 26 02:28:28 2026

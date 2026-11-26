@@ -1,0 +1,92 @@
+{
+  "cell": "cgap828",
+  "xc": "pbe",
+  "tag": "pbe_d5_s0.1",
+  "natoms": 4,
+  "kpts": [
+    15,
+    15,
+    8
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -34.20739616,
+  "energy_per_atom": -8.55184904,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.1,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": true,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE",
+    "laechg": true,
+    "lvtot": true
+  },
+  "wall_s": 37.588836908340454,
+  "ntasks": 4,
+  "vasp_module": "VASP/6.6.1-intel-2025b",
+  "forces": [
+    [
+      -2.79940238,
+      8.12690791,
+      -3.92229826
+    ],
+    [
+      4.07392218,
+      -6.88115369,
+      5.06856485
+    ],
+    [
+      -4.23603101,
+      1.98944507,
+      -4.71483613
+    ],
+    [
+      2.9615112,
+      -3.2351993,
+      3.56856953
+    ]
+  ],
+  "ref_energy": -29.56041523,
+  "ref_forces": [
+    [
+      -2.73238,
+      7.989731,
+      -3.890468
+    ],
+    [
+      4.007817,
+      -6.740717,
+      5.060508
+    ],
+    [
+      -4.176304,
+      1.96563,
+      -4.718566
+    ],
+    [
+      2.900867,
+      -3.214644,
+      3.548527
+    ]
+  ],
+  "config_type": "Crystalline_RSS",
+  "vacuum": [
+    false,
+    false,
+    false
+  ],
+  "volume": 22.817351361192014,
+  "n_ibz_kpts": 901,
+  "n_fractional": 2,
+  "gap": 0.2925000000000004,
+  "n_scf": 12
+}

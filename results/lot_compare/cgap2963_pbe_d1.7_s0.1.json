@@ -1,0 +1,92 @@
+{
+  "cell": "cgap2963",
+  "xc": "pbe",
+  "tag": "pbe_d1.7_s0.1",
+  "natoms": 4,
+  "kpts": [
+    6,
+    6,
+    2
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -36.30208461,
+  "energy_per_atom": -9.0755211525,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.1,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": true,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE",
+    "laechg": true,
+    "lvtot": true
+  },
+  "wall_s": 9.828327417373657,
+  "ntasks": 4,
+  "vasp_module": "VASP/6.6.1-foss-2025b-libmbd",
+  "forces": [
+    [
+      0.74932829,
+      0.42795112,
+      0.00860451
+    ],
+    [
+      -0.74932829,
+      -0.42795112,
+      -0.00860451
+    ],
+    [
+      -0.74274254,
+      -0.40783339,
+      0.00636259
+    ],
+    [
+      0.74274254,
+      0.40783339,
+      -0.00636259
+    ]
+  ],
+  "ref_energy": -31.68098809,
+  "ref_forces": [
+    [
+      1.072693,
+      0.57142,
+      -0.001708
+    ],
+    [
+      -1.072693,
+      -0.57142,
+      0.001708
+    ],
+    [
+      -1.082404,
+      -0.568358,
+      -0.000614
+    ],
+    [
+      1.082404,
+      0.568358,
+      0.000614
+    ]
+  ],
+  "config_type": "Crystalline_Bulk",
+  "vacuum": [
+    false,
+    false,
+    false
+  ],
+  "volume": 31.588518593086608,
+  "n_ibz_kpts": 40,
+  "n_fractional": 3,
+  "gap": 0.19500000000000028,
+  "n_scf": 12
+}

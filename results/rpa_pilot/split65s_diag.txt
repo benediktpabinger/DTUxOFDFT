@@ -1,0 +1,58 @@
+Reading from results/rpa_pilot/split65s_scf.gpw
+Read dipole, energy, free_energy, magmom, magmoms, non_collinear_magmom, non_collinear_magmoms
+  __  _  _
+ | _ |_)|_||  |
+ |__||  | ||/\| - 26.7.0
+
+User:   bepab@a004.nifl.fysik.dtu.dk
+Date:   Sun Nov  8 12:53:12 2026
+Arch:   x86_64
+Pid:    10333
+CWD:    /home/energy/bepab/OFDFT
+units:  Angstrom and eV
+cores:  40
+OpenMP: False
+
+Versions:
+  Python: 3.13.5
+  ASE:    3.29.0
+  Numpy:  2.3.2
+  Scipy:  1.16.1
+  Libxc:  7.0.0
+
+Paths:
+  gpaw:  /home/modules/software/GPAW/26.7.0-foss-2025b-ASE-3.29.0/lib/python3.13/site-packages/gpaw
+  _gpaw: /home/modules/software/GPAW/26.7.0-foss-2025b-ASE-3.29.0/lib/python3.13/site-packages/
+        _gpaw.cpython-313-x86_64-linux-gnu.so
+  ase:   /home/modules/software/ASE/3.29.0-gfbf-2025b/lib/python3.13/site-packages/ase
+  numpy: /home/modules/software/SciPy-bundle/2025.07-gfbf-2025b/lib/python3.13/site-packages/numpy
+  scipy: /home/modules/software/SciPy-bundle/2025.07-gfbf-2025b/lib/python3.13/site-packages/scipy
+
+Git-hashes:
+
+OMP_NUM_THREADS: 1
+
+
+Environment variables:
+  GPAW_CPUPY:          False
+  GPAW_DEBUG:          False
+  GPAW_MPI_BACKEND:    cgpaw
+  GPAW_MPI_OPTIONS:    None
+  GPAW_NO_C_EXTENSION: False
+  GPAW_NO_GPU_MPI:     False
+  GPAW_TRACE:          False
+  GPAW_USE_GPUS:       False
+
+Input parameters:
+  mode=PW(ecut=600.0),
+  convergence={'density': 1e-06},
+  kpts=MonkhorstPack(size=[2, 2, 2], gamma=True),
+  nbands=199,
+  occupations=Occupations(name='fermi-dirac', width=0.01, fixmagmom=False),
+  parallel={'domain': 1, 'band': 40},
+  spinpol=True,
+  xc=XC(name='PBE')
+Matrix size: 12168x12168
+Using scalapack: 8x5 blocks of size 64x64
+# Writing to results/rpa_pilot/split65s.gpw (mode='all')
+

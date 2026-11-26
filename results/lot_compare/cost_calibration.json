@@ -1,0 +1,422 @@
+{
+  "A_node_h_per_unit": 0.05768151836073152,
+  "ratio_min_over_A": 0.2910150899406437,
+  "ratio_max_over_A": 4.8505143246161015,
+  "sample_node_h": 17.198923676345082,
+  "dataset_epyc96_node_h": {
+    "d1.7_nkred1": 2663.9784305772473,
+    "d1.7_nkred2": 1295.3616587887218,
+    "d2.5_nkred1": 12422.756996742783,
+    "d2.5_nkred2": 7600.905555566117,
+    "d3.4_nkred1": 34639.95535660364,
+    "d3.4_nkred2": 28626.140890810057
+  },
+  "rows": [
+    {
+      "cell": "cgap2177",
+      "group": "small",
+      "config_type": "SACADA",
+      "natoms": 32,
+      "kpts": [
+        2,
+        2,
+        3
+      ],
+      "node_h": 0.07478873882028791,
+      "model": 1.785223544470733,
+      "pbe_d1.7_err_meV": 2.1212818750004914
+    },
+    {
+      "cell": "cgap734",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 27,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.05286810470951928,
+      "model": 0.5248779300041077,
+      "pbe_d1.7_err_meV": 0.26761370370387283
+    },
+    {
+      "cell": "cgap1493",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 64,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.3743202504184511,
+      "model": 7.844219564677017,
+      "pbe_d1.7_err_meV": 0.31434281249964613
+    },
+    {
+      "cell": "cgap1294",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 27,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.06007043586836921,
+      "model": 0.7977612466227259,
+      "pbe_d1.7_err_meV": -0.46943111111108493
+    },
+    {
+      "cell": "cgap2963",
+      "group": "small",
+      "config_type": "Crystalline_Bulk",
+      "natoms": 4,
+      "kpts": [
+        6,
+        6,
+        2
+      ],
+      "node_h": 0.023533086909188164,
+      "model": 0.1310039043092488,
+      "pbe_d1.7_err_meV": 13.669769999999914
+    },
+    {
+      "cell": "cgap963",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 64,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.5304003747966555,
+      "model": 11.180821378746236,
+      "pbe_d1.7_err_meV": -0.029377656249884865
+    },
+    {
+      "cell": "cgap2845",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 48,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.19283556958039602,
+      "model": 3.045545247454646,
+      "pbe_d1.7_err_meV": -1.3843585416655202
+    },
+    {
+      "cell": "cgap227",
+      "group": "small",
+      "config_type": "SACADA",
+      "natoms": 40,
+      "kpts": [
+        1,
+        1,
+        2
+      ],
+      "node_h": 0.04184798876444499,
+      "model": 0.29248845600127993,
+      "pbe_d1.7_err_meV": 0.5615015000000056
+    },
+    {
+      "cell": "cgap2420",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 27,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.054986924661530386,
+      "model": 0.5300191415387364,
+      "pbe_d1.7_err_meV": 3.0795729629637947
+    },
+    {
+      "cell": "cgap5207",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 48,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.14476737320423128,
+      "model": 2.4581175972759115,
+      "pbe_d1.7_err_meV": 3.5789452083330175
+    },
+    {
+      "cell": "cgap2002",
+      "group": "small",
+      "config_type": "Crystalline_Bulk",
+      "natoms": 4,
+      "kpts": [
+        6,
+        6,
+        2
+      ],
+      "node_h": 0.03297470649083455,
+      "model": 0.11785729338062277,
+      "pbe_d1.7_err_meV": 20.37297000000038
+    },
+    {
+      "cell": "cgap3907",
+      "group": "small",
+      "config_type": "Crystalline_RSS",
+      "natoms": 16,
+      "kpts": [
+        3,
+        4,
+        2
+      ],
+      "node_h": 0.04033836093213823,
+      "model": 0.7447572377939327,
+      "pbe_d1.7_err_meV": 0.5290893750000691
+    },
+    {
+      "cell": "cgap1139",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 64,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.666678847471873,
+      "model": 11.180821378746236,
+      "pbe_d1.7_err_meV": 0.3714492187496532
+    },
+    {
+      "cell": "cgap1744",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 64,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.6237910277313656,
+      "model": 11.180821378746236,
+      "pbe_d1.7_err_meV": -0.33800953125062705
+    },
+    {
+      "cell": "cgap63",
+      "group": "small",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 64,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.7142097187042237,
+      "model": 11.180821378746236,
+      "pbe_d1.7_err_meV": 0.0033398437500054
+    },
+    {
+      "cell": "cgap71",
+      "group": "mid",
+      "config_type": "SACADA",
+      "natoms": 96,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.4390280466609531,
+      "model": 25.838355933777265,
+      "pbe_d1.7_err_meV": 0.938848958334404
+    },
+    {
+      "cell": "cgap862",
+      "group": "mid",
+      "config_type": "Defects",
+      "natoms": 172,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 0.24428008019924163,
+      "model": 14.55244146545281,
+      "pbe_d1.7_err_meV": 0.28894837209314517
+    },
+    {
+      "cell": "cgap5382",
+      "group": "mid",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 125,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 2.805129820836915,
+      "model": 37.63915032162583,
+      "pbe_d1.7_err_meV": -0.28584807999987305
+    },
+    {
+      "cell": "cgap2200",
+      "group": "mid",
+      "config_type": "Surfaces",
+      "natoms": 96,
+      "kpts": [
+        3,
+        3,
+        1
+      ],
+      "node_h": 2.9219859529203838,
+      "model": 35.195236835233615,
+      "pbe_d1.7_err_meV": 3.2107438541668643
+    },
+    {
+      "cell": "cgap2227",
+      "group": "mid",
+      "config_type": "Defects",
+      "natoms": 170,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 1.0439474901225831,
+      "model": 24.729794823522965,
+      "pbe_d1.7_err_meV": 0.5644751764712908
+    },
+    {
+      "cell": "cgap4999",
+      "group": "mid",
+      "config_type": "Amorphous_Bulk",
+      "natoms": 80,
+      "kpts": [
+        2,
+        2,
+        2
+      ],
+      "node_h": 0.5560401271449195,
+      "model": 9.8711293199233,
+      "pbe_d1.7_err_meV": 0.5814935000003629
+    },
+    {
+      "cell": "cgap348",
+      "group": "mid",
+      "config_type": "Graphite",
+      "natoms": 72,
+      "kpts": [
+        2,
+        2,
+        1
+      ],
+      "node_h": 0.21921738372908697,
+      "model": 2.805536633870569,
+      "pbe_d1.7_err_meV": 9.40107277777713
+    },
+    {
+      "cell": "cgap455",
+      "group": "mid",
+      "config_type": "SACADA",
+      "natoms": 80,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 0.08380109442604913,
+      "model": 1.403161701293439,
+      "pbe_d1.7_err_meV": -0.02598712499946032
+    },
+    {
+      "cell": "cgap4039",
+      "group": "mid",
+      "config_type": "Surfaces",
+      "natoms": 216,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 0.29636290967464446,
+      "model": 6.716067636861562,
+      "pbe_d1.7_err_meV": 0.01638777778012468
+    },
+    {
+      "cell": "cgap2280",
+      "group": "mid",
+      "config_type": "Nanotubes",
+      "natoms": 124,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 0.1732294687959883,
+      "model": 8.422357759999997,
+      "pbe_d1.7_err_meV": -7.36128379032408
+    },
+    {
+      "cell": "cgap4135",
+      "group": "large",
+      "config_type": "Defects",
+      "natoms": 217,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 0.37674099690384333,
+      "model": 5.784793761807903,
+      "pbe_d1.7_err_meV": 7.634345253455521
+    },
+    {
+      "cell": "cgap4733",
+      "group": "large",
+      "config_type": "Defects",
+      "natoms": 289,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 0.874496237900522,
+      "model": 21.082805874346974,
+      "pbe_d1.7_err_meV": 15.744056885813151
+    },
+    {
+      "cell": "cgap4178",
+      "group": "large",
+      "config_type": "Defects",
+      "natoms": 217,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 0.29922318001588183,
+      "model": 5.784793761807903,
+      "pbe_d1.7_err_meV": 7.86713949308826
+    },
+    {
+      "cell": "cgap3591",
+      "group": "large",
+      "config_type": "SACADA",
+      "natoms": 644,
+      "kpts": [
+        1,
+        1,
+        1
+      ],
+      "node_h": 3.2370293779505626,
+      "model": 157.56309766129002,
+      "pbe_d1.7_err_meV": 0.07784125776311157
+    }
+  ]
+}

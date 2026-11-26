@@ -1,0 +1,111 @@
+----------------------------------------------------------
+Non-self-consistent RPA correlation energy
+----------------------------------------------------------
+Started at:   Thu Nov 26 06:20:40 2026
+
+Atoms                          : C27
+Ground state XC functional     : PBE
+Valence electrons              : 108
+Number of bands                : 2094
+Number of spins                : 1
+Number of k-points             : 64
+Number of irreducible k-points : 36
+Number of irreducible q-points : 36
+
+    q: [0.0000 0.0000 0.0000] - weight: 0.016
+    q: [0.0000 0.0000 0.2500] - weight: 0.031
+    q: [0.0000 0.0000 0.5000] - weight: 0.016
+    q: [0.0000 0.2500 -0.2500] - weight: 0.031
+    q: [0.0000 0.2500 0.0000] - weight: 0.031
+    q: [0.0000 0.2500 0.2500] - weight: 0.031
+    q: [0.0000 0.2500 0.5000] - weight: 0.031
+    q: [0.0000 0.5000 0.0000] - weight: 0.016
+    q: [0.0000 0.5000 0.2500] - weight: 0.031
+    q: [0.0000 0.5000 0.5000] - weight: 0.016
+    q: [0.2500 -0.2500 -0.2500] - weight: 0.031
+    q: [0.2500 -0.2500 0.0000] - weight: 0.031
+    q: [0.2500 -0.2500 0.2500] - weight: 0.031
+    q: [0.2500 -0.2500 0.5000] - weight: 0.031
+    q: [0.2500 0.0000 -0.2500] - weight: 0.031
+    q: [0.2500 0.0000 0.0000] - weight: 0.031
+    q: [0.2500 0.0000 0.2500] - weight: 0.031
+    q: [0.2500 0.0000 0.5000] - weight: 0.031
+    q: [0.2500 0.2500 -0.2500] - weight: 0.031
+    q: [0.2500 0.2500 0.0000] - weight: 0.031
+    q: [0.2500 0.2500 0.2500] - weight: 0.031
+    q: [0.2500 0.2500 0.5000] - weight: 0.031
+    q: [0.2500 0.5000 -0.2500] - weight: 0.031
+    q: [0.2500 0.5000 0.0000] - weight: 0.031
+    q: [0.2500 0.5000 0.2500] - weight: 0.031
+    q: [0.2500 0.5000 0.5000] - weight: 0.031
+    q: [0.5000 0.0000 0.0000] - weight: 0.016
+    q: [0.5000 0.0000 0.2500] - weight: 0.031
+    q: [0.5000 0.0000 0.5000] - weight: 0.016
+    q: [0.5000 0.2500 -0.2500] - weight: 0.031
+    q: [0.5000 0.2500 0.0000] - weight: 0.031
+    q: [0.5000 0.2500 0.2500] - weight: 0.031
+    q: [0.5000 0.2500 0.5000] - weight: 0.031
+    q: [0.5000 0.5000 0.0000] - weight: 0.016
+    q: [0.5000 0.5000 0.2500] - weight: 0.031
+    q: [0.5000 0.5000 0.5000] - weight: 0.016
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Analytical coupling constant integration
+
+Frequencies
+    Gauss-Legendre integration with 16 frequency points
+    Transformed from [0,oo] to [0,1] using e^[-aw^(1/B)]
+    Highest frequency point at 800.0 eV and B=2.0
+
+Parallelization
+    Total number of CPUs          : 24
+    G-vector decomposition        : 1
+    K-point/band decomposition    : 24
+
+Response function bands : Equal to number of plane waves
+Plane wave cutoffs (eV) : 200.000 250.000 300.000
+No Coulomb truncation
+
+# 0  -  06:20:40
+q = [0.000 0.000 0.000]
+E_cut = 200 eV / Bands = 1021:
+E_c(q) = -192.646 eV
+E_cut = 250 eV / Bands = 1357:
+E_c(q) = -198.246 eV
+E_cut = 300 eV / Bands = 1839:
+E_c(q) = -202.582 eV
+
+# 1  -  06:53:49
+q = [0.000 0.000 0.250]
+E_cut = 200 eV / Bands = 992:
+E_c(q) = -186.094 eV
+E_cut = 250 eV / Bands = 1386:
+E_c(q) = -192.699 eV
+E_cut = 300 eV / Bands = 1815:
+E_c(q) = -196.538 eV
+
+# 2  -  07:31:59
+q = [0.000 0.000 0.500]
+E_cut = 200 eV / Bands = 1020:
+E_c(q) = -183.671 eV
+E_cut = 250 eV / Bands = 1406:
+E_c(q) = -189.876 eV
+E_cut = 300 eV / Bands = 1840:
+E_c(q) = -193.647 eV
+
+# 3  -  07:58:38
+q = [0.000 0.250 -0.250]
+E_cut = 200 eV / Bands = 995:
+E_c(q) = -184.319 eV
+E_cut = 250 eV / Bands = 1376:
+E_c(q) = -190.733 eV
+E_cut = 300 eV / Bands = 1835:
+E_c(q) = -194.826 eV
+
+# 4  -  08:37:54
+q = [0.000 0.250 0.000]
+E_cut = 200 eV / Bands = 992:
+E_c(q) = -187.147 eV
+E_cut = 250 eV / Bands = 1386:
