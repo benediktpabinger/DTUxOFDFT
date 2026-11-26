@@ -38,7 +38,7 @@ for cell in "$@"; do
                 OMP_NUM_THREADS=1 mpiexec -n "$SLURM_NTASKS" gpaw python $S -- --cell "$cell" --stage gs ;;
             diag)
                 echo "--- diag (band-parallel)"
-                OMP_NUM_THREADS=1 mpiexec -n "$SLURM_NTASKS" gpaw python $S -- --cell "$cell" --stage diag $ECUT ;;
+                OMP_NUM_THREADS=1 mpiexec -n "${DIAG_RANKS:-$SLURM_NTASKS}" gpaw python $S -- --cell "$cell" --stage diag $ECUT ;;
             rpa)
                 echo "--- rpa"
                 OMP_NUM_THREADS=$RPA_THREADS OPENBLAS_NUM_THREADS=$RPA_THREADS \
