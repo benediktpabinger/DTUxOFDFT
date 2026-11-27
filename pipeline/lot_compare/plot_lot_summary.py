@@ -34,7 +34,7 @@ METHODS = {
     'optB88-vdW\n(C-GAP-20U labels)': ('optb88_vdw', 'optb88_vdw', 'optb88_vdw_d5_s0.1', 'optb88_vdw_k2'),
     'PBE+MBD': ('pbe_mbd', 'pbe_mbd', 'pbe_mbd_d5_s0.1', 'pbe_mbd'),
     'r²SCAN+rVV10': ('r2scan_rvv10_d5', 'r2scan_rvv10_d5', 'r2scan_rvv10_d5_s0.1', 'r2scan_rvv10_d5'),
-    'HSE06+MBD': ('hse06_libmbd_d3.4_mk5_ms0', 'hse06_libmbd_d3.4_mk5_ms0', 'hse06_libmbd_d5_s0.1_mk5_ms0',
+    'HSE06+MBD': ('hse06_libmbd_d3.4_mk5_ms0', 'hse06_libmbd_d3.4_mk5_ms0', 'hse06_libmbd_d2.5_s0.1_mk5_ms0',
                   'hse06_libmbd_d3.4_mk5_ms0'),
 }
 
@@ -82,7 +82,8 @@ for ax, (key, title, fmt) in zip(axes, PANELS):
         ax.axhline(y, color='#e5e4de', lw=0.8, zorder=0)
         ax.plot([ref, v], [y, y], color=ACCENT if n == 'HSE06+MBD' else OTHER, lw=2, zorder=2)
         ax.plot(v, y, 'o', ms=8, color=ACCENT if n == 'HSE06+MBD' else OTHER, mec='white', mew=2, zorder=3)
-        ax.annotate(fmt.format(v), (v, y), xytext=(0, 8), textcoords='offset points', ha='center', fontsize=8.5,
+        lab = fmt.format(v) + (f"  (k {'2.5' if n == 'HSE06+MBD' else '5'})" if key.startswith('amorphous') else '')
+        ax.annotate(lab, (v, y), xytext=(0, 8), textcoords='offset points', ha='center', fontsize=8.5,
                     color='#222')
     ax.set_title(title, fontsize=10, loc='left')
     ax.set_ylim(-1, len(names))
@@ -91,10 +92,11 @@ for ax, (key, title, fmt) in zip(axes, PANELS):
     ax.tick_params(axis='y', length=0)
     ax.margins(x=0.15)
 axes[0].set_yticks(range(len(names)), names, fontsize=9.5)
-fig.text(0.5, 0.01, 'Line from the RPA reference to each functional = its error. Shaded: RPA spread over cutoff-fit windows. '
-         'Defects: 64-atom cells, PBE triplet geometries; RPA defect values from a 150/200 eV cutoff fit (less certain).',
+fig.text(0.5, 0.01, 'Line from the RPA reference to each functional = its error. Amorphous: HSE06+MBD at the production k-density 2.5, '
+         'the cheaper functionals at density 5 (finest). Shaded: RPA spread over cutoff-fit windows.\n'
+         'Diamond/graphite: converged meshes. Defects: 64-atom cells, PBE triplet geometries; RPA defect values from a 150/200 eV cutoff fit (less certain).',
          ha='center', fontsize=8.5, color='#444')
-fig.tight_layout(rect=(0, 0.05, 1, 1))
+fig.tight_layout(rect=(0, 0.08, 1, 1))
 fig.savefig(sys.argv[1], dpi=150)
 
 for n in ['RPA'] + list(METHODS)[::-1]:
