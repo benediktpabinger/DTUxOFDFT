@@ -48,10 +48,11 @@ def build(name, relaxed_dir=RELAXED_DIR):
     if name.startswith('cgap'):
         # cgap<i>: structure number i (0-based) of the C-GAP-20U training file, exactly as published
         # (no relaxation). The published energy and forces go along as ref_energy / ref_forces.
-        # cgap<i>_k<n>: n x n x n Gamma-centred mesh (for the GPAW RPA runs; VASP takes --kdensity)
+        # cgap<i>_k<n>: n x n x n Gamma-centred mesh (for the GPAW RPA runs; VASP takes --kdensity);
+        # a further _<tag> only names the outputs (cgap1750_k2_e450: response cutoffs up to 450 eV)
         kn = 1
         if '_k' in name:
-            name, kn = name.split('_k')[0], int(name.split('_k')[1])
+            name, kn = name.split('_k')[0], int(name.split('_k')[1].split('_')[0])
         frame = CGAP_FILE.parent / 'frames' / f'{name}.xyz'
         if not frame.exists():                        # cut the one frame out of the archive (reading by index is slow)
             import gzip
