@@ -1,1 +1,0 @@
-{"E_pbe": -32.96759649889973, "natoms": 4, "spinpol": false, "magmom": 0.0, "timings_s": {"pbe_scf": 10.328148603439331, "full_diag": 115.56056571006775}, "ntasks_gs": 24, "nbands": 493}

@@ -1,0 +1,42 @@
+{
+  "PBE": {
+    "diamond_graphite_meV": 117.73330249999958,
+    "amorphous_cgap1750_meV": 1897.1324531481475,
+    "vacancy_eV": 6.445190405468793,
+    "split_eV": 11.640929904531276
+  },
+  "optB88-vdW\n(C-GAP-20U labels)": {
+    "diamond_graphite_meV": 99.78387000000043,
+    "amorphous_cgap1750_meV": 1907.1422770370373,
+    "vacancy_eV": 6.450729388124955,
+    "split_eV": 11.786553311875025
+  },
+  "PBE+MBD": {
+    "diamond_graphite_meV": 47.83004749999975,
+    "amorphous_cgap1750_meV": 1884.8088861111112,
+    "vacancy_eV": 6.567058528906273,
+    "split_eV": 11.411833751093695
+  },
+  "r\u00b2SCAN+rVV10": {
+    "diamond_graphite_meV": 66.06083249999983,
+    "amorphous_cgap1750_meV": 1969.1575237037046,
+    "vacancy_eV": 6.636193325312547,
+    "split_eV": 11.538576994687446
+  },
+  "HSE06+MBD": {
+    "diamond_graphite_meV": -16.625167499999094,
+    "amorphous_cgap1750_meV": 2017.7165133333333,
+    "vacancy_eV": 7.235629267656236,
+    "split_eV": 11.39099117234366
+  },
+  "RPA": {
+    "diamond_graphite_meV": -14.395784206852724,
+    "diamond_graphite_range_meV": [
+      -13.700008767955296,
+      -15.679392796274172
+    ],
+    "amorphous_cgap1750_meV": 2013.355093940472,
+    "vacancy_eV": 7.888699179347668,
+    "split_eV": 12.281311255324681
+  }
+}
