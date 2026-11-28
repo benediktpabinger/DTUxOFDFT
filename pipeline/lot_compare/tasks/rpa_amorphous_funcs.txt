@@ -1,0 +1,15 @@
+cgap1351:pbe:--kdensity 5 --sigma 0.1
+cgap1351:optb88_vdw:--kdensity 5 --sigma 0.1
+cgap1351:pbe_mbd:--kdensity 5 --sigma 0.1
+cgap1351:r2scan_rvv10:--kdensity 5 --sigma 0.1
+cgap1351:hse06_libmbd:--kdensity 2.5 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+cgap1050:pbe:--kdensity 5 --sigma 0.1
+cgap1050:optb88_vdw:--kdensity 5 --sigma 0.1
+cgap1050:pbe_mbd:--kdensity 5 --sigma 0.1
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1
+cgap1050:hse06_libmbd:--kdensity 2.5 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+cgap960:pbe:--kdensity 5 --sigma 0.1
+cgap960:optb88_vdw:--kdensity 5 --sigma 0.1
+cgap960:pbe_mbd:--kdensity 5 --sigma 0.1
+cgap960:r2scan_rvv10:--kdensity 5 --sigma 0.1
+cgap960:hse06_libmbd:--kdensity 2.5 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe

@@ -1,0 +1,4 @@
+cgap460:hse06_libmbd:--kdensity 2.5 --sigma 0.1 --mbd-kdensity 5 --mbd-shift 0 --prepbe --spin
+cgap460:pbe:--kdensity 2.5 --sigma 0.1 --spin
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap460:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
