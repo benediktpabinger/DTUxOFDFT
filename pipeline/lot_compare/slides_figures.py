@@ -267,9 +267,9 @@ PAN = [('Diamond − graphite\n2 and 4 atoms', 'Diamond − graphite', 3, 'solid
         near('cgap960'), 'amorphous at 2.3 ± 0.25 g/cm³'),
        ('cgap1050 · 27 atoms\namorphous, 2.05 g/cm³', 'cgap1050', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
         near('cgap1050'), 'amorphous at 2.1 ± 0.25 g/cm³'),
-       ('cgap1351 · 27 atoms\nlow-density amorphous, 1.79 g/cm³', 'cgap1351', 18, 'fair', 'one k-mesh, long cutoff extrapolation',
+       ('cgap1351 · 27 atoms\nlow-density amorphous, 1.79 g/cm³', 'cgap1351', 30, 'fair', 'one k-mesh, long cutoff extrapolation',
         near('cgap1351'), 'amorphous at 1.8 ± 0.25 g/cm³'),
-       ('cgap460 · 27 atoms\nlow-density amorphous, 1.50 g/cm³', 'cgap460', 18, 'fair', 'long cutoff extrapolation',
+       ('cgap460 · 27 atoms\nlow-density amorphous, 1.50 g/cm³', 'cgap460', 35, 'fair', 'long cutoff extrapolation',
         near('cgap460'), 'amorphous at 1.5 ± 0.25 g/cm³')]
 panels = []
 for title, k, unc, trust, why, n, what in PAN:
