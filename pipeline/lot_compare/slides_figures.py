@@ -1,6 +1,7 @@
 """Figures for the level-of-theory discussion (Monday slides), every value recomputed from the result files.
 
-Writes docs/figures/{rpa_convergence,errors_vs_rpa,mbd_effect,census,cost}.png and
+Writes docs/figures/{rpa_convergence,errors_vs_rpa,errors_candidates,error_vs_density,accuracy_vs_cost,
+mbd_effect,census,cost}.png and
 results/lot_compare/slides_numbers.json (the numbers the slides quote).
 RPA amorphous - diamond values: 200-300 eV fit at 3x3x3/4x4x4, shifted by the 300-400 minus 200-300 eV fit
 difference measured on cgap1750 at 3x3x3 (that difference is also the error bar).
@@ -71,32 +72,42 @@ census = {r['cell']: r for r in json.loads((R / 'census.json').read_text())['row
 
 # ---- figure: errors against RPA --------------------------------------------------------------
 keys = list(ref)
-fig, axes = plt.subplots(1, len(keys), figsize=(4.2 * len(keys), 6.2), sharey=True)
-names = list(FUN)[::-1]
-for ax, k in zip(np.atleast_1d(axes), keys):
-    ax.axvline(0, color=REF, lw=2)
-    ax.axvspan(-ref[k][1], ref[k][1], color=REF, alpha=0.08, lw=0)
-    for y, n in enumerate(names):
-        e = err[n][k]
-        ax.axhline(y, color=GRID, lw=1, zorder=0)
-        if e is None:
-            continue
-        col = HSE if n.startswith('HSE') else R2 if n.startswith('r²') else GGA
-        face = BG if 'no dispersion' in n else col
-        mk = 's' if 'D3' in n else 'o'
-        ax.plot([0, e], [y, y], color=col, lw=2, alpha=0.6)
-        ax.plot(e, y, mk, ms=11, color=col, mfc=face, mew=2.2)
-        ax.annotate(f'{e:+.0f}', (e, y), xytext=(0, 10), textcoords='offset points', ha='center', fontsize=13,
-                    color=INK)
-    ax.set_title(k, fontsize=15, loc='left', color=INK)
-    ax.margins(x=0.18)
-    ax.set_xlabel('error vs RPA (meV/atom)', fontsize=13, color=MUTED)
-    for s in ('top', 'right', 'left'):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(axis='y', length=0)
-np.atleast_1d(axes)[0].set_yticks(range(len(names)), names, fontsize=14)
-fig.tight_layout()
-fig.savefig(F / 'errors_vs_rpa.png', dpi=200)
+CAND = ['PBE', 'r²SCAN+rVV10', 'HSE06 (no dispersion)', 'HSE06+D3', 'HSE06+MBD']
+CAND = [n for n in CAND if n in FUN]
+
+
+def errors_fig(funs, fname):
+    fig, axes = plt.subplots(1, len(keys), figsize=(4.2 * len(keys), 1.8 + 0.72 * len(funs)), sharey=True)
+    names = funs[::-1]
+    for ax, k in zip(np.atleast_1d(axes), keys):
+        ax.axvline(0, color=REF, lw=2)
+        ax.axvspan(-ref[k][1], ref[k][1], color=REF, alpha=0.08, lw=0)
+        for y, n in enumerate(names):
+            e = err[n][k]
+            ax.axhline(y, color=GRID, lw=1, zorder=0)
+            if e is None:
+                continue
+            col = HSE if n.startswith('HSE') else R2 if n.startswith('r²') else GGA
+            face = BG if 'no dispersion' in n else col
+            mk = 's' if 'D3' in n else 'o'
+            ax.plot([0, e], [y, y], color=col, lw=2, alpha=0.6)
+            ax.plot(e, y, mk, ms=11, color=col, mfc=face, mew=2.2)
+            ax.annotate(f'{e:+.0f}', (e, y), xytext=(0, 10), textcoords='offset points', ha='center', fontsize=13,
+                        color=INK)
+        ax.set_title(k, fontsize=15, loc='left', color=INK, pad=14)
+        ax.set_ylim(-0.4, len(names) - 0.35)
+        ax.margins(x=0.18)
+        ax.set_xlabel('error vs RPA (meV/atom)', fontsize=13, color=MUTED)
+        for s in ('top', 'right', 'left'):
+            ax.spines[s].set_visible(False)
+        ax.tick_params(axis='y', length=0)
+    np.atleast_1d(axes)[0].set_yticks(range(len(names)), names, fontsize=14)
+    fig.tight_layout()
+    fig.savefig(F / fname, dpi=200)
+
+
+errors_fig(list(FUN), 'errors_vs_rpa.png')
+errors_fig(CAND, 'errors_candidates.png')
 
 # ---- figure: MBD contribution vs two-fold fraction -------------------------------------------
 cells = ['cgap1383', 'cgap1750', 'cgap960', 'cgap1050', 'cgap1351', 'cgap460']
@@ -204,8 +215,147 @@ ax.tick_params(axis='y', length=0)
 fig.tight_layout()
 fig.savefig(F / 'cost.png', dpi=200)
 
+# ---- figure: error against density, over the dataset's density distribution ------------------
+STYLE = {'PBE': (GGA, 'o', GGA, ':'), 'r²SCAN+rVV10': (R2, 'o', R2, '-'), 'HSE06 (no dispersion)': (HSE, 'o', BG, ''),
+         'HSE06+D3': (HSE, 's', HSE, '--'), 'HSE06+MBD': (HSE, 'o', HSE, '-')}
+ckeys = sorted((k for k in ref if k.startswith('cgap')), key=lambda k: census[k.split()[0]]['rho'])
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 8.6), sharex=True, gridspec_kw={'height_ratios': [2.6, 1]})
+a1.axhline(0, color=REF, lw=2)
+a1.axhspan(-abs(shift), abs(shift), color=REF, alpha=0.08, lw=0)
+for n in CAND:
+    col, mk, face, ls = STYLE[n]
+    pts = [(census[k.split()[0]]['rho'], err[n][k]) for k in ckeys if err[n][k] is not None]
+    a1.plot(*zip(*pts), ls=ls, marker=mk, ms=11, color=col, mfc=face, mew=2.2, lw=2, label=n)
+for i, k in enumerate(ckeys):
+    c = k.split()[0]
+    a1.axvline(census[c]['rho'], color=GRID, lw=1, zorder=0)
+    a1.text(census[c]['rho'], 1.02 + 0.05 * (i % 2), c, transform=a1.get_xaxis_transform(), ha='center', fontsize=12, color=MUTED)
+a1.set_ylabel('error vs RPA (meV/atom)')
+a1.legend(frameon=False, fontsize=13, ncol=2, loc='lower right')
+a2.hist([r['rho'] for r in am], bins=np.arange(1.0, 3.8, 0.1), color=GGA, edgecolor=BG)
+a2.set_xlabel('density (g/cm³)')
+a2.set_ylabel('amorphous\nstructures')
+for a in (a1, a2):
+    for s in ('top', 'right'):
+        a.spines[s].set_visible(False)
+fig.tight_layout()
+fig.savefig(F / 'error_vs_density.png', dpi=200)
+
+# ---- figure: one panel per reference (incl. defects), with reliability and dataset share --------
+rows_all = list(census.values())
+ntype = lambda *ty: sum(r['config_type'] in ty for r in rows_all)
+near = lambda c: sum(abs(r['rho'] - census[c]['rho']) <= 0.25 for r in am)      # amorphous, similar density
+D64 = Rp('diamond64')
+DEF_TAG = {'PBE': 'pbe_d5', 'r²SCAN+rVV10': 'r2scan_rvv10_d5', 'HSE06+MBD': 'hse06_libmbd_d3.4_mk5_ms0'}
+
+
+def defect_err(cell, n):
+    d = Rp(cell)
+    rpa = tot(d, 150, 200) - n / 64 * tot(D64, 150, 200)
+    return {f: V(f'{cell}_{tg}')['energy'] - n / 64 * V(f'diamond64_{tg}')['energy'] - rpa for f, tg in DEF_TAG.items()}
+
+
+# title, error dict, unit, RPA uncertainty, reliability, reason, structures of this kind, what they are
+PAN = [('Diamond − graphite', 'Diamond − graphite', 3, 'solid', 'dense k-mesh, cutoff to 450 eV',
+        ntype('Diamond', 'Graphite'), 'diamond and graphite cells'),
+       ('cgap1383\ncrystal from structure search', 'cgap1383', 5, 'solid', '4 atoms, fully converged',
+        ntype('Crystalline_RSS'), 'structure-search crystals'),
+       ('cgap1750\ndense amorphous, 3.49 g/cm³', 'cgap1750', 10, 'solid', 'k-mesh and cutoff both checked',
+        near('cgap1750'), 'amorphous at 3.5 ± 0.25 g/cm³'),
+       ('cgap960\namorphous, 2.27 g/cm³', 'cgap960', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
+        near('cgap960'), 'amorphous at 2.3 ± 0.25 g/cm³'),
+       ('cgap1050\namorphous, 2.05 g/cm³', 'cgap1050', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
+        near('cgap1050'), 'amorphous at 2.1 ± 0.25 g/cm³'),
+       ('cgap1351\nlow-density amorphous, 1.79 g/cm³', 'cgap1351', 18, 'fair', 'one k-mesh, long cutoff extrapolation',
+        near('cgap1351'), 'amorphous at 1.8 ± 0.25 g/cm³'),
+       ('cgap460\nlow-density amorphous, 1.50 g/cm³', 'cgap460', 18, 'fair', 'long cutoff extrapolation',
+        near('cgap460'), 'amorphous at 1.5 ± 0.25 g/cm³')]
+panels = []
+for title, k, unc, trust, why, n, what in PAN:
+    kk = next((x for x in ref if x.startswith(k)), None)
+    panels.append((title, None if kk is None else {f: err[f][kk] for f in CAND}, 'meV/atom', unc, trust, why, n, what))
+for title, cell, n, unc, trust, why in (('Vacancy in diamond\nformation energy', 'vacancy63s', 63, 0.5, 'rough',
+                                         'two cutoffs only, no gap'),
+                                        ('Split interstitial in diamond\nformation energy', 'split65s', 65, 0.4, 'fair',
+                                         'two cutoffs only')):
+    panels.append((title, defect_err(cell, n), 'eV', unc, trust, why, ntype('Defects'), 'defect cells (all kinds)'))
+
+TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
+names = CAND[::-1]
+fig, axes = plt.subplots(2, 5, figsize=(23, 11))
+for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
+    ax.set_title(title, fontsize=15, loc='left', color=INK, pad=14)
+    ax.set_ylim(-0.5, len(names) - 0.35)
+    ax.set_yticks(range(len(names)), names, fontsize=14)
+    for s in ('top', 'right', 'left'):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(axis='y', length=0)
+    share = f'In the dataset: {n} structures ({n / len(rows_all):.0%})\n{what}'
+    if e is None:
+        ax.set_xlim(-1, 1); ax.set_xticks([])
+        ax.text(0, (len(names) - 1) / 2, 'RPA still running', ha='center', va='center', fontsize=15, color=MUTED)
+        ax.text(0, -0.3, share, transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
+        continue
+    ax.axvline(0, color=REF, lw=2)
+    ax.axvspan(-unc, unc, color=REF, alpha=0.08, lw=0)
+    for y, f in enumerate(names):
+        ax.axhline(y, color=GRID, lw=1, zorder=0)
+        v = e.get(f)
+        if v is None:
+            continue
+        col, mk, face, _ = STYLE[f]
+        ax.plot([0, v], [y, y], color=col, lw=2, alpha=0.6)
+        ax.plot(v, y, mk, ms=11, color=col, mfc=face, mew=2.2)
+        ax.annotate(f'{v:+.2f}' if unit == 'eV' else f'{v:+.0f}', (v, y), xytext=(0, 10), textcoords='offset points',
+                    ha='center', fontsize=13, color=INK)
+    ax.margins(x=0.2)
+    ax.set_xlabel(f'error vs RPA ({unit})', fontsize=13, color=MUTED)
+    ax.text(0, -0.3, f'RPA reference: {trust}, ±{unc:g} {unit}', transform=ax.transAxes, fontsize=13, va='top',
+            color=TRUST[trust], fontweight='bold')
+    ax.text(0, -0.39, f'{why}\n{share}', transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
+for ax in axes[:, 1:].flat:
+    ax.set_yticklabels([])
+ax = axes.flat[-1]
+ax.axis('off')
+ax.text(0, 0.95, 'How to read', fontsize=15, color=INK, va='top', fontweight='bold')
+ax.text(0, 0.82, 'Black line: RPA reference.\nGrey band: RPA uncertainty.\nDot: error of the functional\n'
+                 '(amorphous and crystals: energy\nabove diamond; defects: formation\nenergy).\n'
+                 'Open circle: HSE06 without\ndispersion. Square: HSE06+D3.\nNo dot: not computed.',
+        fontsize=13.5, color=INK, va='top', linespacing=1.55)
+fig.tight_layout(h_pad=5.5, w_pad=1.5)
+fig.subplots_adjust(bottom=0.16)
+fig.savefig(F / 'comparison_panels.png', dpi=170)
+
+# ---- figure: accuracy against cost -----------------------------------------------------------
+# HSE06+D3 and HSE06 without dispersion are taken at the HSE06+MBD cost (the hybrid part dominates)
+COST = {'r²SCAN+rVV10': r2['d5'], 'HSE06+MBD': hse_h, 'HSE06+D3': hse_h}
+fig, ax = plt.subplots(figsize=(11, 6.4))
+summary = {}
+for n, dx in (('r²SCAN+rVV10', 1), ('HSE06+MBD', 0.88), ('HSE06+D3', 1.14)):
+    if n not in FUN:
+        continue
+    e = np.abs([v for v in err[n].values() if v is not None])
+    col, mk, face, _ = STYLE[n]
+    x = COST[n] * dx
+    ax.plot([x, x], [e.mean(), e.max()], color=col, lw=2, alpha=0.6)
+    ax.plot(x, e.max(), '_', ms=16, color=col, mew=2.2)
+    ax.plot(x, e.mean(), mk, ms=14, color=col, mfc=face, mew=2.2)
+    ax.annotate(f'{n}\nmean {e.mean():.0f}, worst {e.max():.0f}', (x, e.max()), xytext=(0, 12),
+                textcoords='offset points', ha='center', fontsize=13, color=INK)
+    summary[n] = {'mean_abs': e.mean(), 'max_abs': e.max(), 'n': len(e), 'node_h': COST[n]}
+ax.set_xscale('log')
+ax.set_xlim(200, 40000)
+ax.set_ylim(0, 160)
+ax.set_xlabel('epyc96 node-hours for all 6,088 structures')
+ax.set_ylabel('|error| vs RPA (meV/atom)')
+ax.grid(axis='y', color=GRID)
+for s in ('top', 'right'):
+    ax.spines[s].set_visible(False)
+fig.tight_layout()
+fig.savefig(F / 'accuracy_vs_cost.png', dpi=200)
+
 out = {'rpa_cutoff_shift_meV': shift, 'rpa_ref_meV': {k.replace('\n', ' '): v for k, v in ref.items()},
        'errors_meV': {f: {k.replace('\n', ' '): v for k, v in e.items()} for f, e in err.items()},
-       'mbd_shift_meV': mbd, 'cost_node_h': {'hse06_mbd_d2.5': hse_h, **{f'r2scan_{k}': v for k, v in r2.items()}}}
+       'mbd_shift_meV': mbd, 'accuracy_vs_cost': summary, 'cost_node_h': {'hse06_mbd_d2.5': hse_h, **{f'r2scan_{k}': v for k, v in r2.items()}}}
 (R / 'slides_numbers.json').write_text(json.dumps(out, indent=1) + '\n')
 print(json.dumps(out, indent=1))
