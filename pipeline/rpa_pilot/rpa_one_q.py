@@ -23,6 +23,8 @@ parser.add_argument('--ecut', type=float, nargs='+', required=True)
 parser.add_argument('--q', type=int, nargs='+', required=True, help='indices into the irreducible q-points')
 args = parser.parse_args()
 tag = f"{args.cell}_q{'-'.join(map(str, args.q))}"
+if len(tag) > 200:                                        # file names are limited to 255 characters
+    tag = f'{args.cell}_q{args.q[0]}to{args.q[-1]}'
 
 rpa = RPACorrelation(str(out / f'{args.cell}.gpw'), ecut=args.ecut, txt=str(out / f'{tag}_rpa.txt'))
 calc = rpa                                        # RPACorrelation is an RPACalculator
