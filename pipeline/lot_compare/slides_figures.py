@@ -281,15 +281,16 @@ for title, cell, n, unc, trust, why in (('Vacancy · 63 atoms\nformation energy'
                                          'two cutoffs only')):
     panels.append((title, defect_err(cell, n), 'eV', unc, trust, why, ntype('Defects'), 'defect cells (all kinds)'))
 
-DESC = {'Diamond': 'The two stable crystals:\ndiamond against layered graphite',
-        'cgap1383': 'Small dense crystal from a random\nstructure search, 3.38 g/cm³',
-        'cgap1750': 'Dense, diamond-like amorphous\ncarbon, 3.49 g/cm³',
-        'cgap960': 'Amorphous carbon of medium\ndensity, 2.27 g/cm³',
-        'cgap1050': 'Amorphous carbon of medium\ndensity, 2.05 g/cm³',
-        'cgap1351': 'Low-density amorphous carbon with\nmany chain-like atoms, 1.79 g/cm³',
-        'cgap460': 'Low-density amorphous carbon with\nmany chain-like atoms, 1.50 g/cm³',
-        'Vacancy': 'Diamond with one atom removed\n(formation energy, triplet)',
-        'Split': 'Diamond with one extra atom sharing\na lattice site (formation energy, triplet)'}
+# panel headers: what kind of structure (large), then which cell and what is special about it (small)
+DESC = {'Diamond': ('Diamond − graphite', 'the two stable crystals\n2 and 4 atoms'),
+        'cgap1383': ('Dense crystal', 'from a random structure search\ncgap1383 · 4 atoms · 3.38 g/cm³'),
+        'cgap1750': ('High density', 'amorphous carbon, diamond-like\ncgap1750 · 27 atoms · 3.49 g/cm³'),
+        'cgap960': ('Medium density', 'amorphous carbon\ncgap960 · 27 atoms · 2.27 g/cm³'),
+        'cgap1050': ('Medium density', 'amorphous carbon\ncgap1050 · 27 atoms · 2.05 g/cm³'),
+        'cgap1351': ('Low density', 'amorphous, many chain-like atoms\ncgap1351 · 27 atoms · 1.79 g/cm³'),
+        'cgap460': ('Low density', 'amorphous, many chain-like atoms\ncgap460 · 27 atoms · 1.50 g/cm³'),
+        'Vacancy': ('Vacancy', 'diamond with one atom removed\n63 atoms · triplet'),
+        'Split': ('Split interstitial', 'diamond with one extra atom\n65 atoms · triplet')}
 # dataset slices, one per reference and no structure counted twice: amorphous structures go to the reference
 # cell nearest in density; both defect panels stand for the same Defects group; the rest has no reference
 acell = sorted(('cgap460', 'cgap1351', 'cgap1050', 'cgap960', 'cgap1750'), key=lambda c: census[c]['rho'])
@@ -322,9 +323,9 @@ ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: 
 fig, axes = plt.subplots(2, 5, figsize=(24, 15.6))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     head = title.split('\n')[0]
-    ax.text(0, 1.6, head, transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='bottom')
-    ax.text(0, 1.565, next(v for k, v in DESC.items() if head.startswith(k)), transform=ax.transAxes, fontsize=13,
-            color=MUTED, va='top', linespacing=1.4)
+    big, small = next(v for k, v in DESC.items() if head.startswith(k))
+    ax.text(0, 1.59, big, transform=ax.transAxes, fontsize=20, color=INK, fontweight='bold', va='bottom')
+    ax.text(0, 1.555, small, transform=ax.transAxes, fontsize=13, color=MUTED, va='top', linespacing=1.4)
     sk = next(k for k in SLICE if head.startswith(k))
     n, what = SLICE[sk]
     pct = n / len(rows_all)
