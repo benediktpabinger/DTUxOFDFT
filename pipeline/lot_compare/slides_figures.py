@@ -327,18 +327,18 @@ def icon(a, kind):
 # cell nearest in density; both defect panels stand for the same Defects group; the rest has no reference
 acell = sorted(('cgap460', 'cgap1351', 'cgap1050', 'cgap960', 'cgap1750'), key=lambda c: census[c]['rho'])
 edges = [0] + [(census[a]['rho'] + census[b]['rho']) / 2 for a, b in zip(acell, acell[1:])] + [99]
-SLICE = {'Diamond': (ntype('Diamond', 'Graphite'), 'diamond and graphite cells'),
-         'cgap1383': (ntype('Crystalline_RSS'), 'structure-search crystals')}
+SLICE = {'Diamond': (ntype('Diamond', 'Graphite'), 'diamond and\ngraphite cells'),
+         'cgap1383': (ntype('Crystalline_RSS'), 'structure-search\ncrystals')}
 for c, lo, hi in zip(acell, edges, edges[1:]):
     rng = f'below {hi:.2f}' if lo == 0 else f'above {lo:.2f}' if hi == 99 else f'{lo:.2f}–{hi:.2f}'
-    SLICE[c] = (sum(lo <= r['rho'] < hi for r in am), f'amorphous, {rng} g/cm³')
+    SLICE[c] = (sum(lo <= r['rho'] < hi for r in am), f'amorphous\n{rng} g/cm³')
 # cells that behave alike share one slice: the two low-density ones, and the two of medium density
 SLICE['cgap460'] = SLICE['cgap1351'] = (SLICE['cgap460'][0] + SLICE['cgap1351'][0],
-                                        f'amorphous, below {edges[2]:.2f} g/cm³\n(one slice for both panels)')
+                                        f'amorphous\nbelow {edges[2]:.2f} g/cm³')
 SLICE['cgap960'] = SLICE['cgap1050'] = (SLICE['cgap960'][0] + SLICE['cgap1050'][0],
-                                        f'amorphous, {edges[2]:.2f}–{edges[4]:.2f} g/cm³\n(one slice for both panels)')
+                                        f'amorphous\n{edges[2]:.2f}–{edges[4]:.2f} g/cm³')
 SAME = {'Split': 'Vacancy', 'cgap1351': 'cgap460', 'cgap1050': 'cgap960'}
-SLICE['Vacancy'] = SLICE['Split'] = (ntype('Defects'), 'defect group\n(one slice for both panels)')
+SLICE['Vacancy'] = SLICE['Split'] = (ntype('Defects'), 'all defect\nstructures')
 ORDER = ['Diamond', 'cgap1383'] + [c for c in acell[::-1] if c not in SAME] + ['Vacancy']
 sizes = [SLICE[k][0] for k in ORDER]
 sizes.append(len(rows_all) - sum(sizes))                  # no reference
@@ -352,13 +352,13 @@ COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hs
 TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
 REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
 ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
-fig, axes = plt.subplots(2, 5, figsize=(24, 15.6))
+fig, axes = plt.subplots(2, 5, figsize=(19.5, 13.4))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     head = title.split('\n')[0]
     big, small = next(v for k, v in DESC.items() if head.startswith(k))
     icon(ax.inset_axes([0, 1.585, 0.115, 0.13]), next(v for k, v in ICON.items() if head.startswith(k)))
-    ax.text(0.15, 1.59, big, transform=ax.transAxes, fontsize=19, color=INK, fontweight='bold', va='bottom')
-    ax.text(0, 1.555, small, transform=ax.transAxes, fontsize=13, color=MUTED, va='top', linespacing=1.4)
+    ax.text(0.15, 1.59, big, transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='bottom')
+    ax.text(0, 1.555, small, transform=ax.transAxes, fontsize=11.5, color=MUTED, va='top', linespacing=1.4)
     sk = next(k for k in SLICE if head.startswith(k))
     n, what = SLICE[sk]
     pct = n / len(rows_all)
@@ -366,9 +366,8 @@ for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     hit = ORDER.index(SAME.get(sk, sk))
     pie.pie(sizes, startangle=90, counterclock=False, wedgeprops=dict(edgecolor=BG, linewidth=1.2),
             colors=[INK if i == hit else '#f0eeea' if i == len(sizes) - 1 else '#cfccc5' for i in range(len(sizes))])
-    ax.text(0.3, 1.225, f'{pct:.0%}', transform=ax.transAxes, fontsize=19, color=INK, fontweight='bold', va='center')
-    ax.text(0.5, 1.225, f'of the dataset ({n})', transform=ax.transAxes, fontsize=11.5, color=MUTED, va='center')
-    ax.text(0.3, 1.165, what, transform=ax.transAxes, fontsize=11.5, color=MUTED, va='top', linespacing=1.25)
+    ax.text(0.29, 1.19, f'{pct:.0%}', transform=ax.transAxes, fontsize=20, color=INK, fontweight='bold', va='center')
+    ax.text(0.55, 1.19, what, transform=ax.transAxes, fontsize=11, color=MUTED, va='center', linespacing=1.25)
     ax.set_ylim(-0.5, max(ypos.values()) + 0.65)
     ax.set_yticks([])
     for s in ('top', 'right', 'left'):
@@ -398,7 +397,7 @@ for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
                     ha='center', fontsize=13 if top else 11.5, color=INK if top else MUTED)
     ax.margins(x=0.2)
     ax.set_xlabel(f'error vs RPA ({unit})', fontsize=13, color=MUTED)
-    ax.text(0, -0.2, f'RPA reference: {trust}, ±{unc:g} {unit}', transform=ax.transAxes, fontsize=13, va='top',
+    ax.text(0, -0.25, f'RPA reference: {trust}', transform=ax.transAxes, fontsize=13, va='top',
             color=TRUST[trust], fontweight='bold')
 # left of each row of panels: a small table, one line per functional (name, k-point spacing, relabelling time)
 XN, XK, XT = -1.27, -0.5, -0.05
@@ -412,8 +411,8 @@ for ax in axes[:, 0]:
     ax.text(XN, mid, 'FOR COMPARISON', ha='left', **kw)
     for f, y in ypos.items():
         cand = f in TOP
-        kw = dict(transform=tr, fontsize=14, color=INK if cand else MUTED, va='center')
-        ax.text(XN, y, f, ha='left', fontweight='bold' if cand else 'normal', **kw)
+        kw = dict(transform=tr, fontsize=13, color=INK if cand else MUTED, va='center')
+        ax.text(XN, y, f.replace('(no dispersion)', 'alone'), ha='left', fontweight='bold' if cand else 'normal', **kw)
         ax.text(XK, y, SPACING[f], ha='center', **kw)
         if f == 'HSE06+MBD':                                  # the MBD term runs on its own, denser mesh
             ax.text(XK, y - 0.4, 'MBD term: 0.2', transform=tr, ha='center', va='center', fontsize=10.5, color=MUTED)
@@ -421,21 +420,22 @@ for ax in axes[:, 0]:
     ax.plot([XN, XT], [len(REST) + 0.15] * 2, transform=tr, color=GRID, lw=1.5, clip_on=False)
 ax = axes.flat[-1]
 ax.axis('off')
-ax.text(0, 1.6, 'How to read', fontsize=16, color=INK, va='bottom', fontweight='bold')
-ax.text(0, 1.3, 'Black line: RPA reference.\nGrey band: uncertainty of the RPA value\n(the ± written above it).\nDot: error of the functional. No dot:\nnot computed.\n\n'
-                 'k: k-point spacing in Å⁻¹, the largest\nallowed distance between k-points\n(2π/a ÷ N). Smaller = denser.\n'
-                 'For a 27-atom cell: 0.4 → 3×3×3,\n0.2 → 5×5×5 or 6×6×6.\n'
-                 'The MBD term has its own, denser\nmesh. D3 needs no k-mesh.\n\n'
-                 '◷ time: to relabel all 6,088 structures\non 20 nodes (HSE06+D3: taken as\nHSE06+MBD).\n\n'
-                 f'Pie: the slice of the 6,088 structures\nthis reference stands for. Amorphous\nstructures go to the nearest reference\nby density. Palest slice: {sizes[-1] / len(rows_all):.0%} with\nno reference at all.',
-        fontsize=13, color=INK, va='top', linespacing=1.5)
-fig.subplots_adjust(left=0.19, right=0.99, top=0.8, bottom=0.11, hspace=1.12, wspace=0.14)
+ax.text(0, 1.0, 'Black line: RPA\nGrey band: RPA uncertainty\nNo dot: not computed\n\n'
+                'k: k-point spacing (Å⁻¹)\n◷: time for all 6,088\nstructures on 20 nodes\n\n'
+                f'Pie: share of the dataset;\n{sizes[-1] / len(rows_all):.0%} has no reference',
+        fontsize=13, color=MUTED, va='top', linespacing=1.5)
+fig.subplots_adjust(left=0.2, right=0.972, top=0.76, bottom=0.115, hspace=1.14, wspace=0.16)
+amo = [err['r²SCAN+rVV10'][k] for k in ref if k.split()[0] in acell]
+fig.text(0.012, 0.975, 'HSE06 with dispersion matches RPA, except on low-density carbon', fontsize=25, color=INK,
+         fontweight='bold', va='top')
+fig.text(0.012, 0.935, f'r²SCAN+rVV10 is {-max(amo):.0f} to {-min(amo):.0f} meV/atom too low on every amorphous reference.   '
+                       'Error against RPA@PBE, in meV/atom (eV for the defects).', fontsize=14.5, color=MUTED, va='top')
 # the two defect references carry less weight: faded with a translucent veil, the reasons listed below them
 p0, p1 = axes[1, 2].get_position(), axes[1, 3].get_position()
 fig.patches.append(matplotlib.patches.Rectangle(
-    (p0.x0 - 0.008, p0.y0 - 0.28 * p0.height), p1.x1 - p0.x0 + 0.02, 1.99 * p0.height, transform=fig.transFigure,
+    (p0.x0 - 0.008, p0.y0 - 0.33 * p0.height), p1.x1 - p0.x0 + 0.02, 2.04 * p0.height, transform=fig.transFigure,
     facecolor=BG, alpha=0.4, lw=0, zorder=10))
-yb, tick = p0.y0 - 0.31 * p0.height, 0.035 * p0.height                    # bracket under both defect panels
+yb, tick = p0.y0 - 0.38 * p0.height, 0.035 * p0.height                    # bracket under both defect panels
 fig.add_artist(matplotlib.lines.Line2D([p0.x0, p0.x0, p1.x1, p1.x1], [yb + tick, yb, yb, yb + tick], color=MUTED, lw=1.8))
 fig.text((p0.x0 + p1.x1) / 2, yb - 0.03 * p0.height, 'Both defects: reliable RPA reference hardly affordable', fontsize=14,
          color=MUTED, va='top', ha='center', fontweight='bold')
