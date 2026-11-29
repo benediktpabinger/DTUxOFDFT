@@ -292,7 +292,7 @@ DESC = {'Diamond': 'The two stable crystals:\ndiamond against layered graphite',
         'Split': 'Diamond with one extra atom sharing\na lattice site (formation energy, triplet)'}
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
 # candidates on top, the others below a gap as points of comparison; k-point spacing next to each name
-SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4 †', 'PBE': '0.2', 'optB88-vdW': '0.2',
+SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4', 'PBE': '0.2', 'optB88-vdW': '0.2',
            'PBE+MBD': '0.2', 'HSE06 (no dispersion)': '0.4'}
 days = lambda h: f'{h / 20 / 24:.1f}' if h / 20 / 24 < 10 else f'{h / 20 / 24:.0f}'    # on 20 nodes
 COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hse_h)} days',
@@ -359,6 +359,8 @@ for ax in axes[:, 0]:
         kw = dict(transform=tr, fontsize=14, color=INK if cand else MUTED, va='center')
         ax.text(XN, y, f, ha='left', fontweight='bold' if cand else 'normal', **kw)
         ax.text(XK, y, SPACING[f], ha='center', **kw)
+        if f == 'HSE06+MBD':                                  # the MBD term runs on its own, denser mesh
+            ax.text(XK, y - 0.4, 'MBD term: 0.2', transform=tr, ha='center', va='center', fontsize=10.5, color=MUTED)
         ax.text(XT, y, COSTLAB.get(f, ''), ha='right', fontweight='bold' if cand else 'normal', **kw)
     ax.plot([XN, XT], [len(REST) + 0.15] * 2, transform=tr, color=GRID, lw=1.5, clip_on=False)
 ax = axes.flat[-1]
@@ -367,7 +369,7 @@ ax.text(0, 1.42, 'How to read', fontsize=16, color=INK, va='bottom', fontweight=
 ax.text(0, 1.3, 'Black line: RPA reference.\nGrey band: uncertainty of the RPA value\n(the ± written above it).\nDot: error of the functional. No dot:\nnot computed.\n\n'
                  'k: k-point spacing in Å⁻¹, the largest\nallowed distance between k-points\n(2π/a ÷ N). Smaller = denser.\n'
                  'For a 27-atom cell: 0.4 → 3×3×3,\n0.2 → 5×5×5 or 6×6×6.\n'
-                 '† the MBD term has its own, denser\nmesh (0.2). D3 needs no k-mesh.\n\n'
+                 'The MBD term has its own, denser\nmesh. D3 needs no k-mesh.\n\n'
                  '◷ time: to relabel all 6,088 structures\non 20 nodes (HSE06+D3: taken as\nHSE06+MBD).\n\n'
                  'Bar on top: share of the 6,088\nstructures (full bar = 15%).\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
         fontsize=13, color=INK, va='top', linespacing=1.5)
