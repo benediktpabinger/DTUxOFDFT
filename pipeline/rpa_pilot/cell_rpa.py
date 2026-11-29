@@ -31,7 +31,7 @@ from cells import build                                   # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--cell', required=True)
-parser.add_argument('--stage', choices=['relax', 'gs', 'diag', 'rpa'], required=True)
+parser.add_argument('--stage', choices=['relax', 'gs', 'diag', 'exx', 'rpa'], required=True)
 parser.add_argument('--pw', type=float, default=600.0)
 parser.add_argument('--ecut', type=float, nargs='+', default=[200, 250, 300, 350])
 parser.add_argument('--fmax', type=float, default=0.02)
@@ -127,6 +127,8 @@ else:
     gs['timings_s'] = timings
     if world.rank == 0:
         stage_json.write_text(json.dumps(gs) + '\n')
+if args.stage == 'exx':                              # EXX only: the RPA follows q-point by q-point (rpa_one_q.py)
+    raise SystemExit
 
 t0 = time.time()
 from gpaw.xc.rpa import RPACorrelation
