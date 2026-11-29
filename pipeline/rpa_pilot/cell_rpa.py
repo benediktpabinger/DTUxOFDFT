@@ -57,6 +57,8 @@ spinpol = bool(atoms.get_initial_magnetic_moments().any())
 
 
 def pbe_calc(txt, **kw):
+    if tuple(kpts) == (1, 1, 1):          # Gamma only: the full diagonalisation needs complex wave functions
+        kw.setdefault('dtype', complex)
     return GPAW(mode=PW(args.pw), xc='PBE', kpts={'size': kpts, 'gamma': True},
                 occupations=FermiDirac(0.01), spinpol=spinpol, txt=str(out / txt), **kw)
 
