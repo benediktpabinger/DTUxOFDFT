@@ -1,0 +1,834 @@
+----------------------------------------------------------
+Non-self-consistent RPA correlation energy
+----------------------------------------------------------
+Started at:   Sun Nov 29 11:11:14 2026
+
+Atoms                          : C2
+Ground state XC functional     : PBE
+Valence electrons              : 8
+Number of bands                : 282
+Number of spins                : 1
+Number of k-points             : 1000
+Number of irreducible k-points : 47
+Number of irreducible q-points : 47
+
+    q: [0.0000 0.0000 0.0000] - weight: 0.001
+    q: [0.1000 0.1000 0.0000] - weight: 0.006
+    q: [0.1000 0.1000 0.1000] - weight: 0.008
+    q: [0.2000 0.1000 0.1000] - weight: 0.012
+    q: [0.2000 0.2000 0.0000] - weight: 0.006
+    q: [0.2000 0.2000 0.1000] - weight: 0.024
+    q: [0.2000 0.2000 0.2000] - weight: 0.008
+    q: [0.3000 0.2000 0.1000] - weight: 0.024
+    q: [0.3000 0.2000 0.2000] - weight: 0.024
+    q: [0.3000 0.3000 0.0000] - weight: 0.006
+    q: [0.3000 0.3000 0.1000] - weight: 0.024
+    q: [0.3000 0.3000 0.2000] - weight: 0.024
+    q: [0.3000 0.3000 0.3000] - weight: 0.008
+    q: [-0.6000 -0.3000 -0.3000] - weight: 0.012
+    q: [0.4000 0.2000 -0.2000] - weight: 0.024
+    q: [0.4000 0.2000 0.2000] - weight: 0.012
+    q: [0.4000 0.3000 0.6000] - weight: 0.048
+    q: [0.4000 0.3000 0.7000] - weight: 0.024
+    q: [0.4000 0.3000 0.1000] - weight: 0.024
+    q: [0.4000 0.3000 0.2000] - weight: 0.048
+    q: [0.4000 0.3000 0.3000] - weight: 0.024
+    q: [0.4000 0.4000 0.6000] - weight: 0.024
+    q: [0.4000 0.4000 0.7000] - weight: 0.024
+    q: [0.4000 0.4000 -0.2000] - weight: 0.012
+    q: [0.4000 0.4000 0.0000] - weight: 0.006
+    q: [0.4000 0.4000 0.1000] - weight: 0.024
+    q: [0.4000 0.4000 0.2000] - weight: 0.024
+    q: [0.4000 0.4000 0.3000] - weight: 0.024
+    q: [0.4000 0.4000 0.4000] - weight: 0.008
+    q: [0.5000 0.3000 0.7000] - weight: 0.024
+    q: [0.5000 0.3000 -0.2000] - weight: 0.012
+    q: [0.5000 0.3000 0.2000] - weight: 0.024
+    q: [0.5000 0.3000 0.3000] - weight: 0.024
+    q: [0.5000 0.4000 0.6000] - weight: 0.024
+    q: [-0.5000 -0.6000 -0.3000] - weight: 0.048
+    q: [-0.5000 -0.6000 -0.2000] - weight: 0.048
+    q: [0.5000 0.4000 -0.1000] - weight: 0.012
+    q: [0.5000 0.4000 0.1000] - weight: 0.024
+    q: [0.5000 0.4000 0.2000] - weight: 0.048
+    q: [0.5000 0.4000 0.3000] - weight: 0.048
+    q: [0.5000 0.4000 0.4000] - weight: 0.024
+    q: [0.5000 0.5000 0.0000] - weight: 0.003
+    q: [0.5000 0.5000 0.1000] - weight: 0.024
+    q: [0.5000 0.5000 0.2000] - weight: 0.024
+    q: [0.5000 0.5000 0.3000] - weight: 0.024
+    q: [0.5000 0.5000 0.4000] - weight: 0.024
+    q: [0.5000 0.5000 0.5000] - weight: 0.004
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Analytical coupling constant integration
+
+Frequencies
+    Gauss-Legendre integration with 24 frequency points
+    Transformed from [0,oo] to [0,1] using e^[-aw^(1/B)]
+    Highest frequency point at 800.0 eV and B=2.0
+
+Parallelization
+    Total number of CPUs          : 24
+    G-vector decomposition        : 1
+    K-point/band decomposition    : 24
+
+Response function bands : Equal to number of plane waves
+Plane wave cutoffs (eV) : 200.000 250.000 300.000 350.000 400.000 450.000
+No Coulomb truncation
+
+# 0  -  11:11:14
+q = [0.000 0.000 0.000]
+E_cut = 200 eV / Bands = 65:
+E_c(q) = -15.057 eV
+E_cut = 250 eV / Bands = 113:
+E_c(q) = -15.824 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -15.994 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -16.153 eV
+E_cut = 400 eV / Bands = 181:
+E_c(q) = -16.194 eV
+E_cut = 450 eV / Bands = 259:
+E_c(q) = -16.363 eV
+
+# 1  -  11:11:21
+q = [0.100 0.100 0.000]
+E_cut = 200 eV / Bands = 64:
+E_c(q) = -14.579 eV
+E_cut = 250 eV / Bands = 109:
+E_c(q) = -15.333 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -15.545 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -15.704 eV
+E_cut = 400 eV / Bands = 190:
+E_c(q) = -15.770 eV
+E_cut = 450 eV / Bands = 262:
+E_c(q) = -15.918 eV
+
+# 2  -  11:11:26
+q = [0.100 0.100 0.100]
+E_cut = 200 eV / Bands = 65:
+E_c(q) = -14.638 eV
+E_cut = 250 eV / Bands = 107:
+E_c(q) = -15.342 eV
+E_cut = 300 eV / Bands = 135:
+E_c(q) = -15.564 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -15.736 eV
+E_cut = 400 eV / Bands = 193:
+E_c(q) = -15.810 eV
+E_cut = 450 eV / Bands = 259:
+E_c(q) = -15.945 eV
+
+# 3  -  11:11:32
+q = [0.200 0.100 0.100]
+E_cut = 200 eV / Bands = 65:
+E_c(q) = -14.131 eV
+E_cut = 250 eV / Bands = 105:
+E_c(q) = -14.817 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -15.072 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -15.233 eV
+E_cut = 400 eV / Bands = 204:
+E_c(q) = -15.334 eV
+E_cut = 450 eV / Bands = 253:
+E_c(q) = -15.430 eV
+
+# 4  -  11:11:39
+q = [0.200 0.200 0.000]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -13.804 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -14.280 eV
+E_cut = 300 eV / Bands = 133:
+E_c(q) = -14.556 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -14.734 eV
+E_cut = 400 eV / Bands = 202:
+E_c(q) = -14.834 eV
+E_cut = 450 eV / Bands = 246:
+E_c(q) = -14.925 eV
+
+# 5  -  11:11:44
+q = [0.200 0.200 0.100]
+E_cut = 200 eV / Bands = 68:
+E_c(q) = -13.986 eV
+E_cut = 250 eV / Bands = 102:
+E_c(q) = -14.563 eV
+E_cut = 300 eV / Bands = 138:
+E_c(q) = -14.858 eV
+E_cut = 350 eV / Bands = 166:
+E_c(q) = -14.996 eV
+E_cut = 400 eV / Bands = 199:
+E_c(q) = -15.100 eV
+E_cut = 450 eV / Bands = 251:
+E_c(q) = -15.205 eV
+
+# 6  -  11:11:55
+q = [0.200 0.200 0.200]
+E_cut = 200 eV / Bands = 65:
+E_c(q) = -13.715 eV
+E_cut = 250 eV / Bands = 107:
+E_c(q) = -14.421 eV
+E_cut = 300 eV / Bands = 138:
+E_c(q) = -14.662 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -14.808 eV
+E_cut = 400 eV / Bands = 199:
+E_c(q) = -14.905 eV
+E_cut = 450 eV / Bands = 250:
+E_c(q) = -15.008 eV
+
+# 7  -  11:12:00
+q = [0.300 0.200 0.100]
+E_cut = 200 eV / Bands = 68:
+E_c(q) = -13.411 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -13.966 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -14.278 eV
+E_cut = 350 eV / Bands = 164:
+E_c(q) = -14.412 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -14.543 eV
+E_cut = 450 eV / Bands = 250:
+E_c(q) = -14.629 eV
+
+# 8  -  11:12:11
+q = [0.300 0.200 0.200]
+E_cut = 200 eV / Bands = 68:
+E_c(q) = -13.387 eV
+E_cut = 250 eV / Bands = 104:
+E_c(q) = -13.985 eV
+E_cut = 300 eV / Bands = 140:
+E_c(q) = -14.269 eV
+E_cut = 350 eV / Bands = 164:
+E_c(q) = -14.385 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -14.516 eV
+E_cut = 450 eV / Bands = 249:
+E_c(q) = -14.601 eV
+
+# 9  -  11:12:22
+q = [0.300 0.300 0.000]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.997 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -13.369 eV
+E_cut = 300 eV / Bands = 133:
+E_c(q) = -13.658 eV
+E_cut = 350 eV / Bands = 174:
+E_c(q) = -13.850 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.945 eV
+E_cut = 450 eV / Bands = 246:
+E_c(q) = -14.025 eV
+
+# 10  -  11:12:27
+q = [0.300 0.300 0.100]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -13.210 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -13.673 eV
+E_cut = 300 eV / Bands = 136:
+E_c(q) = -13.979 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -14.133 eV
+E_cut = 400 eV / Bands = 204:
+E_c(q) = -14.244 eV
+E_cut = 450 eV / Bands = 243:
+E_c(q) = -14.324 eV
+
+# 11  -  11:12:37
+q = [0.300 0.300 0.200]
+E_cut = 200 eV / Bands = 69:
+E_c(q) = -13.153 eV
+E_cut = 250 eV / Bands = 105:
+E_c(q) = -13.739 eV
+E_cut = 300 eV / Bands = 140:
+E_c(q) = -14.013 eV
+E_cut = 350 eV / Bands = 161:
+E_c(q) = -14.115 eV
+E_cut = 400 eV / Bands = 200:
+E_c(q) = -14.244 eV
+E_cut = 450 eV / Bands = 249:
+E_c(q) = -14.344 eV
+
+# 12  -  11:12:48
+q = [0.300 0.300 0.300]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -13.050 eV
+E_cut = 250 eV / Bands = 98:
+E_c(q) = -13.437 eV
+E_cut = 300 eV / Bands = 138:
+E_c(q) = -13.776 eV
+E_cut = 350 eV / Bands = 162:
+E_c(q) = -13.896 eV
+E_cut = 400 eV / Bands = 205:
+E_c(q) = -14.033 eV
+E_cut = 450 eV / Bands = 253:
+E_c(q) = -14.127 eV
+
+# 13  -  11:12:54
+q = [-0.600 -0.300 -0.300]
+E_cut = 200 eV / Bands = 73:
+E_c(q) = -12.301 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -12.763 eV
+E_cut = 300 eV / Bands = 132:
+E_c(q) = -13.028 eV
+E_cut = 350 eV / Bands = 174:
+E_c(q) = -13.229 eV
+E_cut = 400 eV / Bands = 208:
+E_c(q) = -13.327 eV
+E_cut = 450 eV / Bands = 240:
+E_c(q) = -13.394 eV
+
+# 14  -  11:13:00
+q = [0.400 0.200 -0.200]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.288 eV
+E_cut = 250 eV / Bands = 105:
+E_c(q) = -12.774 eV
+E_cut = 300 eV / Bands = 127:
+E_c(q) = -12.961 eV
+E_cut = 350 eV / Bands = 171:
+E_c(q) = -13.182 eV
+E_cut = 400 eV / Bands = 210:
+E_c(q) = -13.298 eV
+E_cut = 450 eV / Bands = 245:
+E_c(q) = -13.368 eV
+
+# 15  -  11:13:10
+q = [0.400 0.200 0.200]
+E_cut = 200 eV / Bands = 71:
+E_c(q) = -12.931 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -13.428 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -13.728 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -13.875 eV
+E_cut = 400 eV / Bands = 208:
+E_c(q) = -13.996 eV
+E_cut = 450 eV / Bands = 250:
+E_c(q) = -14.078 eV
+
+# 16  -  11:13:17
+q = [0.400 0.300 0.600]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -12.266 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -12.737 eV
+E_cut = 300 eV / Bands = 131:
+E_c(q) = -13.010 eV
+E_cut = 350 eV / Bands = 172:
+E_c(q) = -13.209 eV
+E_cut = 400 eV / Bands = 203:
+E_c(q) = -13.303 eV
+E_cut = 450 eV / Bands = 246:
+E_c(q) = -13.392 eV
+
+# 17  -  11:13:35
+q = [0.400 0.300 0.700]
+E_cut = 200 eV / Bands = 71:
+E_c(q) = -12.158 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -12.666 eV
+E_cut = 300 eV / Bands = 132:
+E_c(q) = -12.931 eV
+E_cut = 350 eV / Bands = 173:
+E_c(q) = -13.128 eV
+E_cut = 400 eV / Bands = 210:
+E_c(q) = -13.236 eV
+E_cut = 450 eV / Bands = 248:
+E_c(q) = -13.311 eV
+
+# 18  -  11:13:46
+q = [0.400 0.300 0.100]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.825 eV
+E_cut = 250 eV / Bands = 98:
+E_c(q) = -13.219 eV
+E_cut = 300 eV / Bands = 136:
+E_c(q) = -13.549 eV
+E_cut = 350 eV / Bands = 166:
+E_c(q) = -13.693 eV
+E_cut = 400 eV / Bands = 209:
+E_c(q) = -13.826 eV
+E_cut = 450 eV / Bands = 247:
+E_c(q) = -13.901 eV
+
+# 19  -  11:13:56
+q = [0.400 0.300 0.200]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -12.866 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -13.327 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -13.638 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -13.790 eV
+E_cut = 400 eV / Bands = 204:
+E_c(q) = -13.898 eV
+E_cut = 450 eV / Bands = 248:
+E_c(q) = -13.986 eV
+
+# 20  -  11:14:15
+q = [0.400 0.300 0.300]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -12.751 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -13.211 eV
+E_cut = 300 eV / Bands = 140:
+E_c(q) = -13.539 eV
+E_cut = 350 eV / Bands = 166:
+E_c(q) = -13.661 eV
+E_cut = 400 eV / Bands = 204:
+E_c(q) = -13.780 eV
+E_cut = 450 eV / Bands = 248:
+E_c(q) = -13.869 eV
+
+# 21  -  11:14:25
+q = [0.400 0.400 0.600]
+E_cut = 200 eV / Bands = 77:
+E_c(q) = -12.365 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -12.735 eV
+E_cut = 300 eV / Bands = 129:
+E_c(q) = -12.984 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -13.189 eV
+E_cut = 400 eV / Bands = 209:
+E_c(q) = -13.304 eV
+E_cut = 450 eV / Bands = 246:
+E_c(q) = -13.379 eV
+
+# 22  -  11:14:36
+q = [0.400 0.400 0.700]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -12.194 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -12.679 eV
+E_cut = 300 eV / Bands = 131:
+E_c(q) = -12.937 eV
+E_cut = 350 eV / Bands = 174:
+E_c(q) = -13.143 eV
+E_cut = 400 eV / Bands = 214:
+E_c(q) = -13.256 eV
+E_cut = 450 eV / Bands = 243:
+E_c(q) = -13.314 eV
+
+# 23  -  11:14:46
+q = [0.400 0.400 -0.200]
+E_cut = 200 eV / Bands = 71:
+E_c(q) = -12.136 eV
+E_cut = 250 eV / Bands = 102:
+E_c(q) = -12.655 eV
+E_cut = 300 eV / Bands = 134:
+E_c(q) = -12.921 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -13.092 eV
+E_cut = 400 eV / Bands = 208:
+E_c(q) = -13.207 eV
+E_cut = 450 eV / Bands = 242:
+E_c(q) = -13.277 eV
+
+# 24  -  11:14:52
+q = [0.400 0.400 0.000]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.425 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -12.803 eV
+E_cut = 300 eV / Bands = 129:
+E_c(q) = -13.068 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -13.270 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.380 eV
+E_cut = 450 eV / Bands = 242:
+E_c(q) = -13.455 eV
+
+# 25  -  11:14:57
+q = [0.400 0.400 0.100]
+E_cut = 200 eV / Bands = 77:
+E_c(q) = -12.649 eV
+E_cut = 250 eV / Bands = 103:
+E_c(q) = -13.038 eV
+E_cut = 300 eV / Bands = 133:
+E_c(q) = -13.292 eV
+E_cut = 350 eV / Bands = 167:
+E_c(q) = -13.458 eV
+E_cut = 400 eV / Bands = 208:
+E_c(q) = -13.585 eV
+E_cut = 450 eV / Bands = 243:
+E_c(q) = -13.656 eV
+
+# 26  -  11:15:07
+q = [0.400 0.400 0.200]
+E_cut = 200 eV / Bands = 75:
+E_c(q) = -12.718 eV
+E_cut = 250 eV / Bands = 97:
+E_c(q) = -13.076 eV
+E_cut = 300 eV / Bands = 136:
+E_c(q) = -13.418 eV
+E_cut = 350 eV / Bands = 171:
+E_c(q) = -13.582 eV
+E_cut = 400 eV / Bands = 205:
+E_c(q) = -13.685 eV
+E_cut = 450 eV / Bands = 245:
+E_c(q) = -13.768 eV
+
+# 27  -  11:15:17
+q = [0.400 0.400 0.300]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.621 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -13.044 eV
+E_cut = 300 eV / Bands = 138:
+E_c(q) = -13.350 eV
+E_cut = 350 eV / Bands = 164:
+E_c(q) = -13.476 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.608 eV
+E_cut = 450 eV / Bands = 246:
+E_c(q) = -13.689 eV
+
+# 28  -  11:15:28
+q = [0.400 0.400 0.400]
+E_cut = 200 eV / Bands = 73:
+E_c(q) = -12.450 eV
+E_cut = 250 eV / Bands = 99:
+E_c(q) = -12.871 eV
+E_cut = 300 eV / Bands = 144:
+E_c(q) = -13.234 eV
+E_cut = 350 eV / Bands = 162:
+E_c(q) = -13.318 eV
+E_cut = 400 eV / Bands = 204:
+E_c(q) = -13.452 eV
+E_cut = 450 eV / Bands = 247:
+E_c(q) = -13.540 eV
+
+# 29  -  11:15:33
+q = [0.500 0.300 0.700]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.227 eV
+E_cut = 250 eV / Bands = 104:
+E_c(q) = -12.703 eV
+E_cut = 300 eV / Bands = 130:
+E_c(q) = -12.919 eV
+E_cut = 350 eV / Bands = 166:
+E_c(q) = -13.103 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.228 eV
+E_cut = 450 eV / Bands = 244:
+E_c(q) = -13.306 eV
+
+# 30  -  11:15:43
+q = [0.500 0.300 -0.200]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -12.163 eV
+E_cut = 250 eV / Bands = 104:
+E_c(q) = -12.684 eV
+E_cut = 300 eV / Bands = 136:
+E_c(q) = -12.936 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -13.098 eV
+E_cut = 400 eV / Bands = 204:
+E_c(q) = -13.204 eV
+E_cut = 450 eV / Bands = 248:
+E_c(q) = -13.292 eV
+
+# 31  -  11:15:50
+q = [0.500 0.300 0.200]
+E_cut = 200 eV / Bands = 75:
+E_c(q) = -12.574 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -12.971 eV
+E_cut = 300 eV / Bands = 136:
+E_c(q) = -13.276 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -13.433 eV
+E_cut = 400 eV / Bands = 207:
+E_c(q) = -13.549 eV
+E_cut = 450 eV / Bands = 243:
+E_c(q) = -13.622 eV
+
+# 32  -  11:16:00
+q = [0.500 0.300 0.300]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.582 eV
+E_cut = 250 eV / Bands = 99:
+E_c(q) = -12.946 eV
+E_cut = 300 eV / Bands = 136:
+E_c(q) = -13.262 eV
+E_cut = 350 eV / Bands = 167:
+E_c(q) = -13.412 eV
+E_cut = 400 eV / Bands = 209:
+E_c(q) = -13.539 eV
+E_cut = 450 eV / Bands = 249:
+E_c(q) = -13.618 eV
+
+# 33  -  11:16:11
+q = [0.500 0.400 0.600]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.337 eV
+E_cut = 250 eV / Bands = 100:
+E_c(q) = -12.713 eV
+E_cut = 300 eV / Bands = 134:
+E_c(q) = -13.005 eV
+E_cut = 350 eV / Bands = 166:
+E_c(q) = -13.164 eV
+E_cut = 400 eV / Bands = 208:
+E_c(q) = -13.292 eV
+E_cut = 450 eV / Bands = 250:
+E_c(q) = -13.376 eV
+
+# 34  -  11:16:21
+q = [-0.500 -0.600 -0.300]
+E_cut = 200 eV / Bands = 73:
+E_c(q) = -12.254 eV
+E_cut = 250 eV / Bands = 103:
+E_c(q) = -12.736 eV
+E_cut = 300 eV / Bands = 132:
+E_c(q) = -12.980 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -13.158 eV
+E_cut = 400 eV / Bands = 204:
+E_c(q) = -13.269 eV
+E_cut = 450 eV / Bands = 247:
+E_c(q) = -13.358 eV
+
+# 35  -  11:16:40
+q = [-0.500 -0.600 -0.200]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.276 eV
+E_cut = 250 eV / Bands = 103:
+E_c(q) = -12.696 eV
+E_cut = 300 eV / Bands = 132:
+E_c(q) = -12.939 eV
+E_cut = 350 eV / Bands = 171:
+E_c(q) = -13.127 eV
+E_cut = 400 eV / Bands = 210:
+E_c(q) = -13.243 eV
+E_cut = 450 eV / Bands = 243:
+E_c(q) = -13.309 eV
+
+# 36  -  11:16:58
+q = [0.500 0.400 -0.100]
+E_cut = 200 eV / Bands = 72:
+E_c(q) = -12.155 eV
+E_cut = 250 eV / Bands = 104:
+E_c(q) = -12.675 eV
+E_cut = 300 eV / Bands = 130:
+E_c(q) = -12.894 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -13.082 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.201 eV
+E_cut = 450 eV / Bands = 240:
+E_c(q) = -13.272 eV
+
+# 37  -  11:17:04
+q = [0.500 0.400 0.100]
+E_cut = 200 eV / Bands = 78:
+E_c(q) = -12.440 eV
+E_cut = 250 eV / Bands = 102:
+E_c(q) = -12.805 eV
+E_cut = 300 eV / Bands = 129:
+E_c(q) = -13.042 eV
+E_cut = 350 eV / Bands = 172:
+E_c(q) = -13.252 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.355 eV
+E_cut = 450 eV / Bands = 241:
+E_c(q) = -13.428 eV
+
+# 38  -  11:17:14
+q = [0.500 0.400 0.200]
+E_cut = 200 eV / Bands = 73:
+E_c(q) = -12.437 eV
+E_cut = 250 eV / Bands = 103:
+E_c(q) = -12.917 eV
+E_cut = 300 eV / Bands = 131:
+E_c(q) = -13.156 eV
+E_cut = 350 eV / Bands = 172:
+E_c(q) = -13.354 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.457 eV
+E_cut = 450 eV / Bands = 247:
+E_c(q) = -13.539 eV
+
+# 39  -  11:17:32
+q = [0.500 0.400 0.300]
+E_cut = 200 eV / Bands = 73:
+E_c(q) = -12.431 eV
+E_cut = 250 eV / Bands = 99:
+E_c(q) = -12.861 eV
+E_cut = 300 eV / Bands = 137:
+E_c(q) = -13.183 eV
+E_cut = 350 eV / Bands = 169:
+E_c(q) = -13.334 eV
+E_cut = 400 eV / Bands = 202:
+E_c(q) = -13.437 eV
+E_cut = 450 eV / Bands = 244:
+E_c(q) = -13.525 eV
+
+# 40  -  11:17:50
+q = [0.500 0.400 0.400]
+E_cut = 200 eV / Bands = 73:
+E_c(q) = -12.349 eV
+E_cut = 250 eV / Bands = 103:
+E_c(q) = -12.819 eV
+E_cut = 300 eV / Bands = 132:
+E_c(q) = -13.065 eV
+E_cut = 350 eV / Bands = 167:
+E_c(q) = -13.241 eV
+E_cut = 400 eV / Bands = 208:
+E_c(q) = -13.365 eV
+E_cut = 450 eV / Bands = 249:
+E_c(q) = -13.447 eV
+
+# 41  -  11:18:01
+q = [0.500 0.500 0.000]
+E_cut = 200 eV / Bands = 64:
+E_c(q) = -11.950 eV
+E_cut = 250 eV / Bands = 108:
+E_c(q) = -12.707 eV
+E_cut = 300 eV / Bands = 126:
+E_c(q) = -12.860 eV
+E_cut = 350 eV / Bands = 174:
+E_c(q) = -13.097 eV
+E_cut = 400 eV / Bands = 206:
+E_c(q) = -13.194 eV
+E_cut = 450 eV / Bands = 254:
+E_c(q) = -13.289 eV
+
+# 42  -  11:18:05
+q = [0.500 0.500 0.100]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.238 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -12.677 eV
+E_cut = 300 eV / Bands = 131:
+E_c(q) = -12.939 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -13.128 eV
+E_cut = 400 eV / Bands = 209:
+E_c(q) = -13.247 eV
+E_cut = 450 eV / Bands = 242:
+E_c(q) = -13.314 eV
+
+# 43  -  11:18:15
+q = [0.500 0.500 0.200]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.370 eV
+E_cut = 250 eV / Bands = 102:
+E_c(q) = -12.774 eV
+E_cut = 300 eV / Bands = 131:
+E_c(q) = -13.023 eV
+E_cut = 350 eV / Bands = 174:
+E_c(q) = -13.228 eV
+E_cut = 400 eV / Bands = 209:
+E_c(q) = -13.331 eV
+E_cut = 450 eV / Bands = 240:
+E_c(q) = -13.395 eV
+
+# 44  -  11:18:25
+q = [0.500 0.500 0.300]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.353 eV
+E_cut = 250 eV / Bands = 103:
+E_c(q) = -12.808 eV
+E_cut = 300 eV / Bands = 132:
+E_c(q) = -13.054 eV
+E_cut = 350 eV / Bands = 170:
+E_c(q) = -13.240 eV
+E_cut = 400 eV / Bands = 205:
+E_c(q) = -13.346 eV
+E_cut = 450 eV / Bands = 242:
+E_c(q) = -13.424 eV
+
+# 45  -  11:18:35
+q = [0.500 0.500 0.400]
+E_cut = 200 eV / Bands = 74:
+E_c(q) = -12.310 eV
+E_cut = 250 eV / Bands = 101:
+E_c(q) = -12.735 eV
+E_cut = 300 eV / Bands = 131:
+E_c(q) = -12.998 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -13.183 eV
+E_cut = 400 eV / Bands = 210:
+E_c(q) = -13.308 eV
+E_cut = 450 eV / Bands = 246:
+E_c(q) = -13.381 eV
+
+# 46  -  11:18:45
+q = [0.500 0.500 0.500]
+E_cut = 200 eV / Bands = 76:
+E_c(q) = -12.320 eV
+E_cut = 250 eV / Bands = 108:
+E_c(q) = -12.774 eV
+E_cut = 300 eV / Bands = 138:
+E_c(q) = -13.004 eV
+E_cut = 350 eV / Bands = 168:
+E_c(q) = -13.147 eV
+E_cut = 400 eV / Bands = 210:
+E_c(q) = -13.271 eV
+E_cut = 450 eV / Bands = 242:
+E_c(q) = -13.337 eV
+
+==========================================================
+
+Total correlation energy:
+   200:   -12.6250 eV
+   250:   -13.0894 eV
+   300:   -13.3624 eV
+   350:   -13.5319 eV
+   400:   -13.6452 eV
+   450:   -13.7267 eV
+
+Extrapolated energies:
+   200 - 250:  -14.257 eV
+   250 - 300:  -14.231 eV
+   300 - 350:  -14.183 eV
+   350 - 400:  -14.156 eV
+   400 - 450:  -14.149 eV
+
+Calculation completed at:  Sun Nov 29 11:18:49 2026
+
+Timing:                                incl.     excl.
+-------------------------------------------------------------
+RPA:                                 455.051     0.350   0.1% |
+ chi0(q):                            454.701     1.760   0.4% |
+  Calculate CHI_0:                   452.941   295.587  63.2% |------------------------|
+   Get eigenvalues:                    1.241     1.241   0.3% |
+   Get kpoints:                        2.659     2.659   0.6% |
+   Get matrix element:               140.456     4.405   0.9% |
+    Get kpoint pair:                  81.762     0.776   0.2% |
+     fft indices:                      0.582     0.582   0.1% |
+     get k-points:                    80.405     0.065   0.0% |
+      Get a k-point:                  80.340     0.886   0.2% |
+       Load projections:               4.131     4.131   0.9% |
+       load wfs:                      75.322    75.322  16.1% |-----|
+    get_optical_pair_density_head:     0.071     0.004   0.0% |
+     Optical limit:                    0.067     0.032   0.0% |
+      Derivatives:                     0.035     0.035   0.0% |
+    get_pair_density:                 54.218     0.819   0.2% |
+     conj:                             0.373     0.373   0.1% |
+     paw:                             53.026     6.165   1.3% ||
+      Calculate pair-densities:       46.861    14.177   3.0% ||
+       fft:                           30.283    30.283   6.5% |--|
+       gemm:                           2.401     2.401   0.5% |
+   symmetrize_wGG:                    12.998    12.998   2.8% ||
+Other:                                12.523    12.523   2.7% ||
+-------------------------------------------------------------
+Total:                                         467.574 100.0%
+
+Sun Nov 29 11:18:49 2026
