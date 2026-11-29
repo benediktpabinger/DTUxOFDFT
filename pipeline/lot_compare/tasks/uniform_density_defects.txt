@@ -1,0 +1,9 @@
+diamond64:pbe:--kdensity 5
+diamond64:optb88_vdw:--kdensity 5
+diamond64:pbe_mbd:--kdensity 5
+vacancy63s:pbe:--kdensity 5
+vacancy63s:optb88_vdw:--kdensity 5
+vacancy63s:pbe_mbd:--kdensity 5
+split65s:pbe:--kdensity 5
+split65s:optb88_vdw:--kdensity 5
+split65s:pbe_mbd:--kdensity 5

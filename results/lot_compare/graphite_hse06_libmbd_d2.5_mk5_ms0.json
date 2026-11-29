@@ -1,0 +1,45 @@
+{
+  "cell": "graphite",
+  "xc": "hse06_libmbd",
+  "tag": "hse06_libmbd_d2.5_mk5_ms0",
+  "natoms": 4,
+  "kpts": [
+    8,
+    8,
+    3
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -42.93005516,
+  "energy_per_atom": -10.73251379,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.05,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": false,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE",
+    "lhfcalc": true,
+    "hfscreen": 0.2,
+    "ivdw": 14,
+    "algo": "All",
+    "precfock": "Fast",
+    "custom": {
+      "LIBMBD_K_GRID": "15 15 5",
+      "LIBMBD_K_GRID_SHIFT": 0.0
+    },
+    "istart": 1
+  },
+  "wall_s": 86.4730658531189,
+  "ntasks": 4,
+  "vasp_module": "VASP/6.6.1-foss-2025b-libmbd",
+  "prepbe_wall_s": 6.49135684967041
+}

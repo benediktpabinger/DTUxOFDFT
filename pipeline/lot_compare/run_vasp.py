@@ -30,6 +30,9 @@ XC = {                                                   # VASP 6.6 INCAR settin
     'scan_rvv10':   dict(metagga='SCAN', luse_vdw=True, bparam=15.7, cparam=0.0093, lasph=True),
     'r2scan_rvv10': dict(metagga='R2SCAN', luse_vdw=True, bparam=11.95, cparam=0.0093, lasph=True),
     'hse06':        dict(xc='PBE', lhfcalc=True, hfscreen=0.2, algo='All', precfock='Fast'),   # no dispersion
+    'pbe_d3':       dict(xc='PBE', ivdw=12),              # D3(BJ), VASP's PBE parameters
+    'hse06_d3':     dict(xc='PBE', lhfcalc=True, hfscreen=0.2, algo='All', precfock='Fast', ivdw=12,
+                         vdw_s8=2.310, vdw_a1=0.383, vdw_a2=5.685),   # D3(BJ) with Grimme's HSE06 parameters
     'hse06_mbd':    dict(xc='PBE', lhfcalc=True, hfscreen=0.2, ivdw=202, algo='All',
                          precfock='Fast'),
     # MBD@rsSCS through libMBD (needs a VASP built with -DLIBMBD): analytical forces and its own k-mesh

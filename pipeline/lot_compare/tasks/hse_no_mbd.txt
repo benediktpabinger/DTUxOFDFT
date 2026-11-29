@@ -1,0 +1,9 @@
+cgap460:hse06:--kdensity 2.5 --sigma 0.1 --prepbe
+cgap1750:hse06:--kdensity 2.5 --sigma 0.1 --prepbe
+cgap1383:hse06:--kdensity 2.5 --sigma 0.1 --prepbe
+diamond2:hse06:--kdensity 3.4 --prepbe
+graphite:hse06:--kdensity 3.4 --prepbe
+cgap460:pbe_mbdnl:--kdensity 5 --sigma 0.1
+cgap1750:pbe_mbdnl:--kdensity 5 --sigma 0.1
+cgap1351:pbe_mbdnl:--kdensity 5 --sigma 0.1
+cgap1383:pbe_mbdnl:--kdensity 5 --sigma 0.1

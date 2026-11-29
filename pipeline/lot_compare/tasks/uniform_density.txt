@@ -1,0 +1,8 @@
+diamond2:hse06_libmbd:--kdensity 2.5 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+graphite:hse06_libmbd:--kdensity 2.5 --mbd-kdensity 5 --mbd-shift 0 --prepbe
+diamond2:pbe:--kdensity 5
+graphite:pbe:--kdensity 5
+diamond2:optb88_vdw:--kdensity 5
+graphite:optb88_vdw:--kdensity 5
+diamond2:pbe_mbd:--kdensity 5
+graphite:pbe_mbd:--kdensity 5
