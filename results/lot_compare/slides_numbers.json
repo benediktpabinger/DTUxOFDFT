@@ -16,6 +16,10 @@
   "cgap460 low-density amorphous": [
    1802.0128239931062,
    9.440258898619504
+  ],
+  "cgap960": [
+   1195.6256801354837,
+   9.440258898619504
   ]
  },
  "errors_meV": {
@@ -23,43 +27,50 @@
    "Diamond \u2212 graphite": 130.72134670685287,
    "cgap1750 dense amorphous": -106.79283689370504,
    "cgap1383 RSS crystal": -44.93601949162246,
-   "cgap460 low-density amorphous": -232.69896732643952
+   "cgap460 low-density amorphous": -232.69896732643952,
+   "cgap960": -189.91951013548385
   },
   "optB88-vdW": {
    "Diamond \u2212 graphite": 112.73338670685185,
    "cgap1750 dense amorphous": -96.78239800481492,
    "cgap1383 RSS crystal": -50.564794491622365,
-   "cgap460 low-density amorphous": -191.07768732643922
+   "cgap460 low-density amorphous": -191.07768732643922,
+   "cgap960": -139.6056723577051
   },
   "PBE+MBD": {
    "Diamond \u2212 graphite": 59.74857170685155,
    "cgap1750 dense amorphous": -117.61649893074014,
    "cgap1383 RSS crystal": -40.683919491621964,
-   "cgap460 low-density amorphous": -125.98975084495669
+   "cgap460 low-density amorphous": -125.98975084495669,
+   "cgap960": -136.69741106141055
   },
   "r\u00b2SCAN+rVV10": {
    "Diamond \u2212 graphite": 80.45661670685256,
    "cgap1750 dense amorphous": -34.75731133814793,
    "cgap1383 RSS crystal": -6.237479491622025,
-   "cgap460 low-density amorphous": -58.114192511624196
+   "cgap460 low-density amorphous": -58.114192511624196,
+   "cgap960": -82.52809754288933
   },
   "HSE06 (no dispersion)": {
    "Diamond \u2212 graphite": 61.58584920685328,
    "cgap1750 dense amorphous": 23.450497550738874,
    "cgap1383 RSS crystal": 41.77213050837736,
-   "cgap460 low-density amorphous": 22.84182008096809
+   "cgap460 low-density amorphous": 22.84182008096809,
+   "cgap960": null
   },
   "HSE06+MBD": {
    "Diamond \u2212 graphite": -1.672775793146286,
    "cgap1750 dense amorphous": 12.524949402591346,
    "cgap1383 RSS crystal": 45.04486300837664,
-   "cgap460 low-density amorphous": 119.80324971059804
+   "cgap460 low-density amorphous": 119.80324971059804,
+   "cgap960": -8.87776606140983
   },
   "HSE06+D3": {
    "Diamond \u2212 graphite": 35.074816706853085,
    "cgap1750 dense amorphous": 22.041820513702987,
    "cgap1383 RSS crystal": 48.024000508377185,
-   "cgap460 low-density amorphous": 92.16113267356013
+   "cgap460 low-density amorphous": 92.16113267356013,
+   "cgap960": -11.77553606140873
   }
  },
  "mbd_shift_meV": {

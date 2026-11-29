@@ -59,7 +59,12 @@
    "cutoffs": "200\u2013300",
    "fit": "200\u2013300",
    "unit": "meV/atom",
-   "gap": "No gap"
+   "gap": "No gap",
+   "kpts": "3\u00b3",
+   "value": 1205.0659390341032,
+   "extrap": 33.59042743508667,
+   "pbe_check": -0.10671452189649244,
+   "value_shifted": 1195.6256801354837
   },
   {
    "name": "cgap1050 a-C",
