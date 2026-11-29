@@ -246,7 +246,8 @@ rows_all = list(census.values())
 ntype = lambda *ty: sum(r['config_type'] in ty for r in rows_all)
 near = lambda c: sum(abs(r['rho'] - census[c]['rho']) <= 0.25 for r in am)      # amorphous, similar density
 D64 = Rp('diamond64')
-DEF_TAG = {'PBE': 'pbe_d5', 'r²SCAN+rVV10': 'r2scan_rvv10_d5', 'HSE06+MBD': 'hse06_libmbd_d3.4_mk5_ms0'}
+DEF_TAG = {'PBE': 'pbe_d5', 'optB88-vdW': 'optb88_vdw_d5', 'PBE+MBD': 'pbe_mbd_d5', 'r²SCAN+rVV10': 'r2scan_rvv10_d5',
+           'HSE06+MBD': 'hse06_libmbd_d3.4_mk5_ms0'}
 
 
 def defect_err(cell, n):
@@ -273,7 +274,7 @@ PAN = [('Diamond − graphite', 'Diamond − graphite', 3, 'solid', 'dense k-mes
 panels = []
 for title, k, unc, trust, why, n, what in PAN:
     kk = next((x for x in ref if x.startswith(k)), None)
-    panels.append((title, None if kk is None else {f: err[f][kk] for f in CAND}, 'meV/atom', unc, trust, why, n, what))
+    panels.append((title, None if kk is None else {f: err[f][kk] for f in FUN}, 'meV/atom', unc, trust, why, n, what))
 for title, cell, n, unc, trust, why in (('Vacancy in diamond\nformation energy', 'vacancy63s', 63, 0.5, 'rough',
                                          'two cutoffs only, no gap'),
                                         ('Split interstitial in diamond\nformation energy', 'split65s', 65, 0.4, 'fair',
@@ -281,38 +282,54 @@ for title, cell, n, unc, trust, why in (('Vacancy in diamond\nformation energy',
     panels.append((title, defect_err(cell, n), 'eV', unc, trust, why, ntype('Defects'), 'defect cells (all kinds)'))
 
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
-names = CAND[::-1]
-fig, axes = plt.subplots(2, 5, figsize=(23, 11))
+# candidates on top, the others below a gap as points of comparison; k-point spacing next to each name
+SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4', 'PBE': '0.2', 'optB88-vdW': '0.2',
+           'PBE+MBD': '0.2', 'HSE06 (no dispersion)': '0.4'}
+TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
+REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
+ypos = {f: len(REST) + 0.9 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
+fig, axes = plt.subplots(2, 5, figsize=(24, 13))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     ax.set_title(title, fontsize=15, loc='left', color=INK, pad=14)
-    ax.set_ylim(-0.5, len(names) - 0.35)
-    ax.set_yticks(range(len(names)), names, fontsize=14)
+    ax.set_ylim(-0.5, max(ypos.values()) + 0.65)
+    ax.set_yticks(list(ypos.values()), [f'{f}  ·  {SPACING[f]} Å⁻¹' for f in ypos], fontsize=13.5)
+    for lab, f in zip(ax.get_yticklabels(), ypos):
+        lab.set_color(INK if f in TOP else MUTED)
     for s in ('top', 'right', 'left'):
         ax.spines[s].set_visible(False)
     ax.tick_params(axis='y', length=0)
     share = f'In the dataset: {n} structures ({n / len(rows_all):.0%})\n{what}'
     if e is None:
         ax.set_xlim(-1, 1); ax.set_xticks([])
-        ax.text(0, (len(names) - 1) / 2, 'RPA still running', ha='center', va='center', fontsize=15, color=MUTED)
-        ax.text(0, -0.3, share, transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
+        ax.text(0, max(ypos.values()) / 2, 'RPA still running', ha='center', va='center', fontsize=15, color=MUTED)
+        ax.text(0, -0.2, share, transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
         continue
     ax.axvline(0, color=REF, lw=2)
     ax.axvspan(-unc, unc, color=REF, alpha=0.08, lw=0)
-    for y, f in enumerate(names):
+    for f, y in ypos.items():
         ax.axhline(y, color=GRID, lw=1, zorder=0)
         v = e.get(f)
         if v is None:
             continue
-        col, mk, face, _ = STYLE[f]
-        ax.plot([0, v], [y, y], color=col, lw=2, alpha=0.6)
-        ax.plot(v, y, mk, ms=11, color=col, mfc=face, mew=2.2)
-        ax.annotate(f'{v:+.2f}' if unit == 'eV' else f'{v:+.0f}', (v, y), xytext=(0, 10), textcoords='offset points',
-                    ha='center', fontsize=13, color=INK)
+        col, mk, face, _ = STYLE.get(f, (GGA, 'o', GGA, ''))
+        top = f in TOP
+        if not top and f.startswith('HSE'):
+            col = '#8aa9de'
+        ax.plot([0, v], [y, y], color=col, lw=2 if top else 1.5, alpha=0.6)
+        ax.plot(v, y, mk, ms=11 if top else 8, color=col, mfc=face, mew=2.2 if top else 1.8)
+        ax.annotate(f'{v:+.2f}' if unit == 'eV' else f'{v:+.0f}', (v, y), xytext=(0, 9), textcoords='offset points',
+                    ha='center', fontsize=13 if top else 11.5, color=INK if top else MUTED)
     ax.margins(x=0.2)
     ax.set_xlabel(f'error vs RPA ({unit})', fontsize=13, color=MUTED)
-    ax.text(0, -0.3, f'RPA reference: {trust}, ±{unc:g} {unit}', transform=ax.transAxes, fontsize=13, va='top',
+    ax.text(0, -0.2, f'RPA reference: {trust}, ±{unc:g} {unit}', transform=ax.transAxes, fontsize=13, va='top',
             color=TRUST[trust], fontweight='bold')
-    ax.text(0, -0.39, f'{why}\n{share}', transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
+    ax.text(0, -0.255, f'{why}\n{share}', transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
+for ax in axes[:, 0]:
+    tr = ax.get_yaxis_transform()
+    ax.text(-0.02, max(ypos.values()) + 0.62, 'CANDIDATES', transform=tr, ha='right', fontsize=11, color=INK,
+            fontweight='bold')
+    ax.text(-0.02, len(REST) - 1 + 0.62, 'FOR COMPARISON', transform=tr, ha='right', fontsize=11, color=MUTED,
+            fontweight='bold')
 for ax in axes[:, 1:].flat:
     ax.set_yticklabels([])
 ax = axes.flat[-1]
@@ -320,9 +337,9 @@ ax.axis('off')
 ax.text(0, 0.95, 'How to read', fontsize=15, color=INK, va='top', fontweight='bold')
 ax.text(0, 0.82, 'Black line: RPA reference.\nGrey band: RPA uncertainty.\nDot: error of the functional\n'
                  '(amorphous and crystals: energy\nabove diamond; defects: formation\nenergy).\n'
-                 'Open circle: HSE06 without\ndispersion. Square: HSE06+D3.\nNo dot: not computed.',
+                 'No dot: not computed.\n\nÅ⁻¹: k-point spacing. HSE06 on the\ndefects, and HSE06 without dispersion\non diamond and graphite, ran at 0.3.',
         fontsize=13.5, color=INK, va='top', linespacing=1.55)
-fig.tight_layout(h_pad=5.5, w_pad=1.5)
+fig.tight_layout(h_pad=5.5, w_pad=1.2)
 fig.subplots_adjust(bottom=0.16)
 fig.savefig(F / 'comparison_panels.png', dpi=170)
 
