@@ -299,8 +299,12 @@ SLICE = {'Diamond': (ntype('Diamond', 'Graphite'), 'diamond and graphite cells')
 for c, lo, hi in zip(acell, edges, edges[1:]):
     rng = f'below {hi:.2f}' if lo == 0 else f'above {lo:.2f}' if hi == 99 else f'{lo:.2f}–{hi:.2f}'
     SLICE[c] = (sum(lo <= r['rho'] < hi for r in am), f'amorphous, {rng} g/cm³')
-SLICE['Vacancy'] = SLICE['Split'] = (ntype('Defects'), 'defect group (one slice\nfor both defect panels)')
-ORDER = ['Diamond', 'cgap1383'] + acell[::-1] + ['Vacancy']
+# the two low-density cells behave alike and share one slice
+SLICE['cgap460'] = SLICE['cgap1351'] = (SLICE['cgap460'][0] + SLICE['cgap1351'][0],
+                                        f'amorphous, below {edges[2]:.2f} g/cm³\n(one slice for both panels)')
+SAME = {'Split': 'Vacancy', 'cgap1351': 'cgap460'}
+SLICE['Vacancy'] = SLICE['Split'] = (ntype('Defects'), 'defect group\n(one slice for both panels)')
+ORDER = ['Diamond', 'cgap1383'] + [c for c in acell[::-1] if c not in SAME] + ['Vacancy']
 sizes = [SLICE[k][0] for k in ORDER]
 sizes.append(len(rows_all) - sum(sizes))                  # no reference
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
@@ -323,7 +327,7 @@ for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     n, what = SLICE[sk]
     pct = n / len(rows_all)
     pie = ax.inset_axes([-0.03, 1.04, 0.3, 0.3])
-    hit = ORDER.index('Vacancy' if sk == 'Split' else sk)
+    hit = ORDER.index(SAME.get(sk, sk))
     pie.pie(sizes, startangle=90, counterclock=False, wedgeprops=dict(edgecolor=BG, linewidth=1.2),
             colors=[INK if i == hit else '#f0eeea' if i == len(sizes) - 1 else '#cfccc5' for i in range(len(sizes))])
     ax.text(0.3, 1.225, f'{pct:.0%}', transform=ax.transAxes, fontsize=19, color=INK, fontweight='bold', va='center')
