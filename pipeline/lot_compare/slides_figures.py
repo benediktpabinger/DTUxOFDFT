@@ -290,6 +290,19 @@ DESC = {'Diamond': 'The two stable crystals:\ndiamond against layered graphite',
         'cgap460': 'Low-density amorphous carbon with\nmany chain-like atoms, 1.50 g/cm³',
         'Vacancy': 'Diamond with one atom removed\n(formation energy, triplet)',
         'Split': 'Diamond with one extra atom sharing\na lattice site (formation energy, triplet)'}
+# dataset slices, one per reference and no structure counted twice: amorphous structures go to the reference
+# cell nearest in density; both defect panels stand for the same Defects group; the rest has no reference
+acell = sorted(('cgap460', 'cgap1351', 'cgap1050', 'cgap960', 'cgap1750'), key=lambda c: census[c]['rho'])
+edges = [0] + [(census[a]['rho'] + census[b]['rho']) / 2 for a, b in zip(acell, acell[1:])] + [99]
+SLICE = {'Diamond': (ntype('Diamond', 'Graphite'), 'diamond and graphite cells'),
+         'cgap1383': (ntype('Crystalline_RSS'), 'structure-search crystals')}
+for c, lo, hi in zip(acell, edges, edges[1:]):
+    rng = f'below {hi:.2f}' if lo == 0 else f'above {lo:.2f}' if hi == 99 else f'{lo:.2f}–{hi:.2f}'
+    SLICE[c] = (sum(lo <= r['rho'] < hi for r in am), f'amorphous, {rng} g/cm³')
+SLICE['Vacancy'] = SLICE['Split'] = (ntype('Defects'), 'defect group (one slice\nfor both defect panels)')
+ORDER = ['Diamond', 'cgap1383'] + acell[::-1] + ['Vacancy']
+sizes = [SLICE[k][0] for k in ORDER]
+sizes.append(len(rows_all) - sum(sizes))                  # no reference
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
 # candidates on top, the others below a gap as points of comparison; k-point spacing next to each name
 SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4', 'PBE': '0.2', 'optB88-vdW': '0.2',
@@ -300,19 +313,22 @@ COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hs
 TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
 REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
 ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
-fig, axes = plt.subplots(2, 5, figsize=(24, 14.6))
+fig, axes = plt.subplots(2, 5, figsize=(24, 15.6))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     head = title.split('\n')[0]
-    pct = n / len(rows_all)
-    ax.text(0, 1.42, head, transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='bottom')
-    ax.text(0, 1.385, next(v for k, v in DESC.items() if head.startswith(k)), transform=ax.transAxes, fontsize=13,
+    ax.text(0, 1.6, head, transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='bottom')
+    ax.text(0, 1.565, next(v for k, v in DESC.items() if head.startswith(k)), transform=ax.transAxes, fontsize=13,
             color=MUTED, va='top', linespacing=1.4)
-    ax.add_patch(plt.Rectangle((0, 1.09), 0.42, 0.045, transform=ax.transAxes, color=GRID, clip_on=False, lw=0))
-    ax.add_patch(plt.Rectangle((0, 1.09), 0.42 * pct / 0.15, 0.045, transform=ax.transAxes, color=INK, clip_on=False,
-                               lw=0))
-    ax.text(0.46, 1.112, f'{pct:.0%}', transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='center')
-    ax.text(0.68, 1.112, f'of the dataset\n{n} structures', transform=ax.transAxes, fontsize=11.5, color=MUTED,
-            va='center', linespacing=1.2)
+    sk = next(k for k in SLICE if head.startswith(k))
+    n, what = SLICE[sk]
+    pct = n / len(rows_all)
+    pie = ax.inset_axes([-0.03, 1.04, 0.3, 0.3])
+    hit = ORDER.index('Vacancy' if sk == 'Split' else sk)
+    pie.pie(sizes, startangle=90, counterclock=False, wedgeprops=dict(edgecolor=BG, linewidth=1.2),
+            colors=[INK if i == hit else '#f0eeea' if i == len(sizes) - 1 else '#cfccc5' for i in range(len(sizes))])
+    ax.text(0.3, 1.225, f'{pct:.0%}', transform=ax.transAxes, fontsize=19, color=INK, fontweight='bold', va='center')
+    ax.text(0.5, 1.225, f'of the dataset ({n})', transform=ax.transAxes, fontsize=11.5, color=MUTED, va='center')
+    ax.text(0.3, 1.165, what, transform=ax.transAxes, fontsize=11.5, color=MUTED, va='top', linespacing=1.25)
     ax.set_ylim(-0.5, max(ypos.values()) + 0.65)
     ax.set_yticks([])
     for s in ('top', 'right', 'left'):
@@ -365,19 +381,19 @@ for ax in axes[:, 0]:
     ax.plot([XN, XT], [len(REST) + 0.15] * 2, transform=tr, color=GRID, lw=1.5, clip_on=False)
 ax = axes.flat[-1]
 ax.axis('off')
-ax.text(0, 1.42, 'How to read', fontsize=16, color=INK, va='bottom', fontweight='bold')
+ax.text(0, 1.6, 'How to read', fontsize=16, color=INK, va='bottom', fontweight='bold')
 ax.text(0, 1.3, 'Black line: RPA reference.\nGrey band: uncertainty of the RPA value\n(the ± written above it).\nDot: error of the functional. No dot:\nnot computed.\n\n'
                  'k: k-point spacing in Å⁻¹, the largest\nallowed distance between k-points\n(2π/a ÷ N). Smaller = denser.\n'
                  'For a 27-atom cell: 0.4 → 3×3×3,\n0.2 → 5×5×5 or 6×6×6.\n'
                  'The MBD term has its own, denser\nmesh. D3 needs no k-mesh.\n\n'
                  '◷ time: to relabel all 6,088 structures\non 20 nodes (HSE06+D3: taken as\nHSE06+MBD).\n\n'
-                 'Bar on top: share of the 6,088\nstructures (full bar = 15%).\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
+                 f'Pie: the slice of the 6,088 structures\nthis reference stands for. Amorphous\nstructures go to the nearest reference\nby density. Palest slice: {sizes[-1] / len(rows_all):.0%} with\nno reference at all.',
         fontsize=13, color=INK, va='top', linespacing=1.5)
-fig.subplots_adjust(left=0.19, right=0.99, top=0.87, bottom=0.12, hspace=0.92, wspace=0.14)
+fig.subplots_adjust(left=0.19, right=0.99, top=0.8, bottom=0.11, hspace=1.12, wspace=0.14)
 # the two defect references carry less weight: faded with a translucent veil, the reasons listed below them
 p0, p1 = axes[1, 2].get_position(), axes[1, 3].get_position()
 fig.patches.append(matplotlib.patches.Rectangle(
-    (p0.x0 - 0.008, p0.y0 - 0.28 * p0.height), p1.x1 - p0.x0 + 0.02, 1.81 * p0.height, transform=fig.transFigure,
+    (p0.x0 - 0.008, p0.y0 - 0.28 * p0.height), p1.x1 - p0.x0 + 0.02, 1.99 * p0.height, transform=fig.transFigure,
     facecolor=BG, alpha=0.4, lw=0, zorder=10))
 yb, tick = p0.y0 - 0.31 * p0.height, 0.035 * p0.height                    # bracket under both defect panels
 fig.add_artist(matplotlib.lines.Line2D([p0.x0, p0.x0, p1.x1, p1.x1], [yb + tick, yb, yb, yb + tick], color=MUTED, lw=1.8))
