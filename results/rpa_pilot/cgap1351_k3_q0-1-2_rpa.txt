@@ -1,0 +1,69 @@
+----------------------------------------------------------
+Non-self-consistent RPA correlation energy
+----------------------------------------------------------
+Started at:   Sun Nov 29 09:57:07 2026
+
+Atoms                          : C27
+Ground state XC functional     : PBE
+Valence electrons              : 108
+Number of bands                : 4089
+Number of spins                : 1
+Number of k-points             : 27
+Number of irreducible k-points : 14
+Number of irreducible q-points : 14
+
+    q: [0.0000 0.0000 0.0000] - weight: 0.037
+    q: [0.0000 0.0000 0.3333] - weight: 0.074
+    q: [0.0000 0.3333 -0.3333] - weight: 0.074
+    q: [0.0000 0.3333 0.0000] - weight: 0.074
+    q: [0.0000 0.3333 0.3333] - weight: 0.074
+    q: [0.3333 -0.3333 -0.3333] - weight: 0.074
+    q: [0.3333 -0.3333 0.0000] - weight: 0.074
+    q: [0.3333 -0.3333 0.3333] - weight: 0.074
+    q: [0.3333 0.0000 -0.3333] - weight: 0.074
+    q: [0.3333 0.0000 0.0000] - weight: 0.074
+    q: [0.3333 0.0000 0.3333] - weight: 0.074
+    q: [0.3333 0.3333 -0.3333] - weight: 0.074
+    q: [0.3333 0.3333 0.0000] - weight: 0.074
+    q: [0.3333 0.3333 0.3333] - weight: 0.074
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Analytical coupling constant integration
+
+Frequencies
+    Gauss-Legendre integration with 16 frequency points
+    Transformed from [0,oo] to [0,1] using e^[-aw^(1/B)]
+    Highest frequency point at 800.0 eV and B=2.0
+
+Parallelization
+    Total number of CPUs          : 24
+    G-vector decomposition        : 1
+    K-point/band decomposition    : 24
+
+Response function bands : Equal to number of plane waves
+Plane wave cutoffs (eV) : 200.000 250.000 300.000
+No Coulomb truncation
+
+# 0  -  09:57:07
+q = [0.000 0.000 0.000]
+E_cut = 200 eV / Bands = 1935:
+E_c(q) = -188.448 eV
+E_cut = 250 eV / Bands = 2721:
+E_c(q) = -193.871 eV
+E_cut = 300 eV / Bands = 3575:
+E_c(q) = -197.022 eV
+
+# 1  -  11:50:04
+q = [0.000 0.000 0.333]
+E_cut = 200 eV / Bands = 1924:
+E_c(q) = -187.242 eV
+E_cut = 250 eV / Bands = 2717:
+E_c(q) = -192.768 eV
+E_cut = 300 eV / Bands = 3555:
+E_c(q) = -195.885 eV
+
+# 2  -  14:49:28
+q = [0.000 0.333 -0.333]
+E_cut = 200 eV / Bands = 1929:

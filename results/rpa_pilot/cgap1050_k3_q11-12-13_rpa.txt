@@ -1,0 +1,114 @@
+----------------------------------------------------------
+Non-self-consistent RPA correlation energy
+----------------------------------------------------------
+Started at:   Sun Nov 29 13:11:15 2026
+
+Atoms                          : C27
+Ground state XC functional     : PBE
+Valence electrons              : 108
+Number of bands                : 3562
+Number of spins                : 1
+Number of k-points             : 27
+Number of irreducible k-points : 14
+Number of irreducible q-points : 14
+
+    q: [0.0000 0.0000 0.0000] - weight: 0.037
+    q: [0.0000 0.0000 0.3333] - weight: 0.074
+    q: [0.0000 0.3333 -0.3333] - weight: 0.074
+    q: [0.0000 0.3333 0.0000] - weight: 0.074
+    q: [0.0000 0.3333 0.3333] - weight: 0.074
+    q: [0.3333 -0.3333 -0.3333] - weight: 0.074
+    q: [0.3333 -0.3333 0.0000] - weight: 0.074
+    q: [0.3333 -0.3333 0.3333] - weight: 0.074
+    q: [0.3333 0.0000 -0.3333] - weight: 0.074
+    q: [0.3333 0.0000 0.0000] - weight: 0.074
+    q: [0.3333 0.0000 0.3333] - weight: 0.074
+    q: [0.3333 0.3333 -0.3333] - weight: 0.074
+    q: [0.3333 0.3333 0.0000] - weight: 0.074
+    q: [0.3333 0.3333 0.3333] - weight: 0.074
+
+----------------------------------------------------------
+----------------------------------------------------------
+
+Analytical coupling constant integration
+
+Frequencies
+    Gauss-Legendre integration with 16 frequency points
+    Transformed from [0,oo] to [0,1] using e^[-aw^(1/B)]
+    Highest frequency point at 800.0 eV and B=2.0
+
+Parallelization
+    Total number of CPUs          : 32
+    G-vector decomposition        : 1
+    K-point/band decomposition    : 32
+
+Response function bands : Equal to number of plane waves
+Plane wave cutoffs (eV) : 200.000 250.000 300.000
+No Coulomb truncation
+
+# 0  -  13:11:15
+q = [0.333 0.333 -0.333]
+E_cut = 200 eV / Bands = 1703:
+E_c(q) = -173.833 eV
+E_cut = 250 eV / Bands = 2365:
+E_c(q) = -179.651 eV
+E_cut = 300 eV / Bands = 3085:
+E_c(q) = -183.098 eV
+
+# 1  -  13:30:51
+q = [0.333 0.333 0.000]
+E_cut = 200 eV / Bands = 1664:
+E_c(q) = -173.413 eV
+E_cut = 250 eV / Bands = 2344:
+E_c(q) = -179.576 eV
+E_cut = 300 eV / Bands = 3109:
+E_c(q) = -183.249 eV
+
+# 2  -  13:50:35
+q = [0.333 0.333 0.333]
+E_cut = 200 eV / Bands = 1703:
+E_c(q) = -173.578 eV
+E_cut = 250 eV / Bands = 2365:
+E_c(q) = -179.395 eV
+E_cut = 300 eV / Bands = 3085:
+E_c(q) = -182.842 eV
+
+==========================================================
+
+Total correlation energy:
+   200:   -38.5795 eV
+   250:   -39.8979 eV
+   300:   -40.6807 eV
+
+Extrapolated energies:
+   200 - 250:  -43.214 eV
+   250 - 300:  -43.170 eV
+
+Calculation completed at:  Sun Nov 29 14:09:51 2026
+
+Timing:                             incl.     excl.
+----------------------------------------------------------
+RPA:                             3515.446     0.436   0.0% |
+ chi0(q):                        3515.010     7.041   0.2% |
+  Calculate CHI_0:               3507.969  3138.360  89.2% |-----------------------------------|
+   Get eigenvalues:                 0.004     0.004   0.0% |
+   Get kpoints:                     0.005     0.005   0.0% |
+   Get matrix element:            353.025     5.384   0.2% |
+    Get kpoint pair:               30.975     0.001   0.0% |
+     fft indices:                   0.002     0.002   0.0% |
+     get k-points:                 30.973     0.000   0.0% |
+      Get a k-point:               30.973     0.028   0.0% |
+       Load projections:            0.069     0.069   0.0% |
+       load wfs:                   30.876    30.876   0.9% |
+    get_pair_density:             316.666     0.006   0.0% |
+     conj:                          0.085     0.085   0.0% |
+     paw:                         316.575    18.578   0.5% |
+      Calculate pair-densities:   297.997    72.718   2.1% ||
+       fft:                       162.913   162.913   4.6% |-|
+       gemm:                       62.366    62.366   1.8% ||
+   symmetrize_wGG:                 16.575    16.575   0.5% |
+Other:                              2.324     2.324   0.1% |
+----------------------------------------------------------
+Total:                                     3517.770 100.0%
+
+Sun Nov 29 14:09:51 2026

@@ -74,7 +74,12 @@
    "cutoffs": "200\u2013300",
    "fit": "200\u2013300",
    "unit": "meV/atom",
-   "gap": "Gap: 0.278 eV"
+   "gap": "Gap: 0.278 eV",
+   "kpts": "3\u00b3",
+   "value": 1333.6143425049904,
+   "extrap": 20.68961031698541,
+   "pbe_check": -0.49236811189325635,
+   "value_shifted": 1324.174083606371
   },
   {
    "name": "cgap1351 a-C",
@@ -84,7 +89,12 @@
    "cutoffs": "200\u2013300",
    "fit": "200\u2013300",
    "unit": "meV/atom",
-   "gap": "No gap"
+   "gap": "No gap",
+   "kpts": "3\u00b3",
+   "value": 1965.4767357806957,
+   "extrap": 62.45164515947886,
+   "pbe_check": -0.3658913889498763,
+   "value_shifted": 1956.0364768820762
   },
   {
    "name": "cgap460 low-density a-C",

@@ -1,0 +1,38 @@
+{
+  "cell": "cgap1351_k3",
+  "natoms": 27,
+  "kpts": [
+    3,
+    3,
+    3
+  ],
+  "ecut": [
+    200.0,
+    250.0,
+    300.0
+  ],
+  "nbands": 4089,
+  "spinpol": false,
+  "magmom": 0.0,
+  "E_pbe": -198.44139853221682,
+  "E_hf": -29.225097846653853,
+  "E_c_rpa": [
+    -185.15516476458976,
+    -190.4987179537245,
+    -193.7336605577584
+  ],
+  "E_c_rpa_extrap": -203.974281479833,
+  "E_rpa_total": -233.19937932648685,
+  "E_pbe_per_atom": -7.349681427119141,
+  "E_rpa_total_per_atom": -8.637014049129142,
+  "combined_from_q": [
+    "cgap1351_k3_q0-1.json",
+    "cgap1351_k3_q12-13.json",
+    "cgap1351_k3_q2-5.json",
+    "cgap1351_k3_q3.json",
+    "cgap1351_k3_q4-7.json",
+    "cgap1351_k3_q6.json",
+    "cgap1351_k3_q8-11.json",
+    "cgap1351_k3_q9-10.json"
+  ]
+}
