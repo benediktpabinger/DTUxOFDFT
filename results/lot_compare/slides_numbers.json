@@ -57,9 +57,9 @@
   },
   "HSE06+D3": {
    "Diamond \u2212 graphite": 35.074816706853085,
-   "cgap1750 dense amorphous": null,
-   "cgap1383 RSS crystal": null,
-   "cgap460 low-density amorphous": null
+   "cgap1750 dense amorphous": 22.041820513702987,
+   "cgap1383 RSS crystal": 48.024000508377185,
+   "cgap460 low-density amorphous": 92.16113267356013
   }
  },
  "mbd_shift_meV": {

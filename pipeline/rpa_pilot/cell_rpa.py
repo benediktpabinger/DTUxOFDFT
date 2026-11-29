@@ -39,6 +39,7 @@ parser.add_argument('--nblocks', type=int, default=1,
                     help='G-vector blocks in the RPA. Wave functions are replicated over '
                          'the blocks, so >1 multiplies memory; 1 for 64-atom cells')
 parser.add_argument('--out', default='results/rpa_pilot')
+parser.add_argument('--nfreq', type=int, default=16, help='frequency points of the RPA integral (GPAW default 16)')
 args = parser.parse_args()
 
 out = Path(args.out)
@@ -129,7 +130,7 @@ else:
 
 t0 = time.time()
 from gpaw.xc.rpa import RPACorrelation
-rpa = RPACorrelation(str(gpw), ecut=args.ecut, nblocks=min(args.nblocks, world.size),
+rpa = RPACorrelation(str(gpw), ecut=args.ecut, nblocks=min(args.nblocks, world.size), nfrequencies=args.nfreq,
                      txt=str(out / f'{name}_rpa.txt'))
 e_c = np.asarray(rpa.calculate())
 timings['rpa'] = time.time() - t0
