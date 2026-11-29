@@ -275,12 +275,21 @@ panels = []
 for title, k, unc, trust, why, n, what in PAN:
     kk = next((x for x in ref if x.startswith(k)), None)
     panels.append((title, None if kk is None else {f: err[f][kk] for f in FUN}, 'meV/atom', unc, trust, why, n, what))
-for title, cell, n, unc, trust, why in (('Vacancy in diamond · 63 atoms\nformation energy', 'vacancy63s', 63, 0.5, 'rough',
+for title, cell, n, unc, trust, why in (('Vacancy · 63 atoms\nformation energy', 'vacancy63s', 63, 0.5, 'rough',
                                          'two cutoffs only, no gap'),
-                                        ('Split interstitial in diamond · 65 atoms\nformation energy', 'split65s', 65, 0.4, 'fair',
+                                        ('Split interstitial · 65 atoms\nformation energy', 'split65s', 65, 0.4, 'fair',
                                          'two cutoffs only')):
     panels.append((title, defect_err(cell, n), 'eV', unc, trust, why, ntype('Defects'), 'defect cells (all kinds)'))
 
+DESC = {'Diamond': 'The two stable crystals:\ndiamond against layered graphite',
+        'cgap1383': 'Small dense crystal from a random\nstructure search, 3.38 g/cm³',
+        'cgap1750': 'Dense, diamond-like amorphous\ncarbon, 3.49 g/cm³',
+        'cgap960': 'Amorphous carbon of medium\ndensity, 2.27 g/cm³',
+        'cgap1050': 'Amorphous carbon of medium\ndensity, 2.05 g/cm³',
+        'cgap1351': 'Low-density amorphous carbon with\nmany chain-like atoms, 1.79 g/cm³',
+        'cgap460': 'Low-density amorphous carbon with\nmany chain-like atoms, 1.50 g/cm³',
+        'Vacancy': 'Diamond with one atom removed\n(formation energy)',
+        'Split': 'Diamond with one extra atom\nsharing a lattice site (formation energy)'}
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
 # candidates on top, the others below a gap as points of comparison; k-point spacing next to each name
 SPACING = {'r²SCAN+rVV10': 'k 0.2', 'HSE06+D3': 'k 0.4', 'HSE06+MBD': 'k 0.4, MBD 0.2', 'PBE': 'k 0.2',
@@ -288,9 +297,19 @@ SPACING = {'r²SCAN+rVV10': 'k 0.2', 'HSE06+D3': 'k 0.4', 'HSE06+MBD': 'k 0.4, M
 TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
 REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
 ypos = {f: len(REST) + 0.9 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
-fig, axes = plt.subplots(2, 5, figsize=(24, 13))
+fig, axes = plt.subplots(2, 5, figsize=(24, 14))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
-    ax.set_title(title, fontsize=15, loc='left', color=INK, pad=14)
+    head = title.split('\n')[0]
+    pct = n / len(rows_all)
+    ax.text(0, 1.42, head, transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='bottom')
+    ax.text(0, 1.385, next(v for k, v in DESC.items() if head.startswith(k)), transform=ax.transAxes, fontsize=13,
+            color=MUTED, va='top', linespacing=1.4)
+    ax.add_patch(plt.Rectangle((0, 1.09), 0.42, 0.045, transform=ax.transAxes, color=GRID, clip_on=False, lw=0))
+    ax.add_patch(plt.Rectangle((0, 1.09), 0.42 * pct / 0.15, 0.045, transform=ax.transAxes, color=INK, clip_on=False,
+                               lw=0))
+    ax.text(0.46, 1.112, f'{pct:.0%}', transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='center')
+    ax.text(0.68, 1.112, f'of the dataset\n{n} structures', transform=ax.transAxes, fontsize=11.5, color=MUTED,
+            va='center', linespacing=1.2)
     ax.set_ylim(-0.5, max(ypos.values()) + 0.65)
     ax.set_yticks(list(ypos.values()), [f'{f}  ·  {SPACING[f]}' for f in ypos], fontsize=13.5)
     for lab, f in zip(ax.get_yticklabels(), ypos):
@@ -302,7 +321,6 @@ for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     if e is None:
         ax.set_xlim(-1, 1); ax.set_xticks([])
         ax.text(0, max(ypos.values()) / 2, 'RPA still running', ha='center', va='center', fontsize=15, color=MUTED)
-        ax.text(0, -0.2, share, transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
         continue
     ax.axvline(0, color=REF, lw=2)
     ax.axvspan(-unc, unc, color=REF, alpha=0.08, lw=0)
@@ -323,10 +341,9 @@ for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     ax.set_xlabel(f'error vs RPA ({unit})', fontsize=13, color=MUTED)
     ax.text(0, -0.2, f'RPA reference: {trust}, ±{unc:g} {unit}', transform=ax.transAxes, fontsize=13, va='top',
             color=TRUST[trust], fontweight='bold')
-    ax.text(0, -0.255, share, transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
 for ax in axes[:, 0]:
     tr = ax.get_yaxis_transform()
-    ax.text(-0.02, max(ypos.values()) + 0.62, 'CANDIDATES', transform=tr, ha='right', fontsize=11, color=INK,
+    ax.text(-0.02, max(ypos.values()) + 0.5, 'CANDIDATES', transform=tr, ha='right', fontsize=11, color=INK,
             fontweight='bold')
     ax.text(-0.02, len(REST) - 1 + 0.62, 'FOR COMPARISON', transform=tr, ha='right', fontsize=11, color=MUTED,
             fontweight='bold')
@@ -334,16 +351,15 @@ for ax in axes[:, 1:].flat:
     ax.set_yticklabels([])
 ax = axes.flat[-1]
 ax.axis('off')
-ax.text(0, 0.95, 'How to read', fontsize=15, color=INK, va='top', fontweight='bold')
-ax.text(0, 0.86, 'Black line: RPA reference.\nGrey band: RPA uncertainty.\nDot: error of the functional. No dot:\nnot computed.\n\n'
+ax.text(0, 1.42, 'How to read', fontsize=16, color=INK, va='bottom', fontweight='bold')
+ax.text(0, 1.3, 'Black line: RPA reference.\nGrey band: RPA uncertainty.\nDot: error of the functional. No dot:\nnot computed.\n\n'
                  'k 0.4: k-point spacing in Å⁻¹, the\nlargest allowed distance between\nk-points (2π/a ÷ N). Smaller = denser.\n'
                  'For a 27-atom cell: 0.4 → 3×3×3,\n0.2 → 5×5×5 or 6×6×6.\n'
                  'MBD 0.2: the MBD term has its own,\ndenser mesh. D3 needs no k-mesh.\n'
                  'HSE06 ran at 0.3 on the defects and,\nwithout dispersion, on diamond/graphite.\n\n'
-                 'In the dataset: of 6,088 structures.\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
+                 'Bar on top: share of the 6,088\nstructures (full bar = 15%).\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
         fontsize=13, color=INK, va='top', linespacing=1.5)
-fig.tight_layout(h_pad=5.5, w_pad=1.2)
-fig.subplots_adjust(bottom=0.16)
+fig.subplots_adjust(left=0.135, right=0.99, top=0.86, bottom=0.085, hspace=0.92, wspace=0.14)
 fig.savefig(F / 'comparison_panels.png', dpi=170)
 
 # ---- figure: accuracy against cost -----------------------------------------------------------
