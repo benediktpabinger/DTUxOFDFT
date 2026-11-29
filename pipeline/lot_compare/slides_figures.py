@@ -291,6 +291,38 @@ DESC = {'Diamond': ('Diamond − graphite', 'the two stable crystals\n2 and 4 at
         'cgap460': ('Low density', 'amorphous, many chain-like atoms\ncgap460 · 27 atoms · 1.50 g/cm³'),
         'Vacancy': ('Vacancy', 'diamond with one atom removed\n63 atoms · triplet'),
         'Split': ('Split interstitial', 'diamond with one extra atom\n65 atoms · triplet')}
+ICON = {'Diamond': 'pair', 'cgap1383': 'crystal', 'cgap1750': 'high', 'cgap960': 'medium', 'cgap1050': 'medium',
+        'cgap1351': 'low', 'cgap460': 'low', 'Vacancy': 'vacancy', 'Split': 'split'}
+
+
+def icon(a, kind):
+    """Small pictogram of the structure type: atoms as dots."""
+    a.set_xlim(0, 1); a.set_ylim(0, 1); a.set_aspect('equal'); a.axis('off'); a.set_anchor('W')
+    grid = [(x, y) for x in (0.18, 0.5, 0.82) for y in (0.18, 0.5, 0.82)]
+    rng = np.random.default_rng(3)
+    dots = lambda pts, s=5.5, **kw: a.plot(*zip(*pts), 'o', ms=s, color=INK, mew=0, clip_on=False, **kw)
+    if kind == 'pair':                                    # a diamond and a stack of layers
+        a.add_patch(plt.Polygon([(0.22, 0.95), (0.44, 0.5), (0.22, 0.05), (0, 0.5)], fill=False, ec=INK, lw=2))
+        for y in (0.22, 0.5, 0.78):
+            a.plot([0.58, 1.0], [y, y], color=INK, lw=2.4, solid_capstyle='round')
+    elif kind == 'crystal':
+        dots(grid)
+    elif kind in ('high', 'medium'):
+        n = 4 if kind == 'high' else 3
+        g = np.linspace(0.12, 0.88, n)
+        dots([(x + rng.uniform(-0.07, 0.07), y + rng.uniform(-0.07, 0.07)) for x in g for y in g], 5 if n == 4 else 5.5)
+    elif kind == 'low':                                   # few atoms, some in a chain
+        chain = [(0.12, 0.2), (0.38, 0.42), (0.62, 0.38), (0.88, 0.62)]
+        a.plot(*zip(*chain), color=INK, lw=1.6)
+        dots(chain + [(0.25, 0.85), (0.8, 0.12)])
+    elif kind == 'vacancy':
+        dots([g for g in grid if g != (0.5, 0.5)])
+        a.plot(0.5, 0.5, 'o', ms=6, mfc='none', mec=INK, mew=1.3, ls='')
+    elif kind == 'split':
+        dots([g for g in grid if g != (0.5, 0.5)])
+        dots([(0.41, 0.41), (0.59, 0.59)], 5)
+
+
 # dataset slices, one per reference and no structure counted twice: amorphous structures go to the reference
 # cell nearest in density; both defect panels stand for the same Defects group; the rest has no reference
 acell = sorted(('cgap460', 'cgap1351', 'cgap1050', 'cgap960', 'cgap1750'), key=lambda c: census[c]['rho'])
@@ -324,7 +356,8 @@ fig, axes = plt.subplots(2, 5, figsize=(24, 15.6))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     head = title.split('\n')[0]
     big, small = next(v for k, v in DESC.items() if head.startswith(k))
-    ax.text(0, 1.59, big, transform=ax.transAxes, fontsize=20, color=INK, fontweight='bold', va='bottom')
+    icon(ax.inset_axes([0, 1.585, 0.115, 0.13]), next(v for k, v in ICON.items() if head.startswith(k)))
+    ax.text(0.15, 1.59, big, transform=ax.transAxes, fontsize=19, color=INK, fontweight='bold', va='bottom')
     ax.text(0, 1.555, small, transform=ax.transAxes, fontsize=13, color=MUTED, va='top', linespacing=1.4)
     sk = next(k for k in SLICE if head.startswith(k))
     n, what = SLICE[sk]
