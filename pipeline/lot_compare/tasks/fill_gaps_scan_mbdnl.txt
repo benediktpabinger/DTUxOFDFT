@@ -1,0 +1,12 @@
+diamond2:scan_rvv10:--kdensity 5
+diamond2:pbe_mbdnl:--kdensity 5
+graphite:scan_rvv10:--kdensity 5
+graphite:pbe_mbdnl:--kdensity 5
+cgap1383:scan_rvv10:--kdensity 5 --sigma 0.1
+cgap1750:scan_rvv10:--kdensity 5 --sigma 0.1
+cgap960:scan_rvv10:--kdensity 5 --sigma 0.1
+cgap1050:scan_rvv10:--kdensity 5 --sigma 0.1
+cgap1351:scan_rvv10:--kdensity 5 --sigma 0.1
+cgap460:scan_rvv10:--kdensity 5 --sigma 0.1
+cgap960:pbe_mbdnl:--kdensity 5 --sigma 0.1
+cgap1050:pbe_mbdnl:--kdensity 5 --sigma 0.1
