@@ -257,34 +257,34 @@ def defect_err(cell, n):
 
 
 # title, error dict, unit, RPA uncertainty, reliability, reason, structures of this kind, what they are
-PAN = [('Diamond − graphite', 'Diamond − graphite', 3, 'solid', 'dense k-mesh, cutoff to 450 eV',
+PAN = [('Diamond − graphite\n2 and 4 atoms', 'Diamond − graphite', 3, 'solid', 'dense k-mesh, cutoff to 450 eV',
         ntype('Diamond', 'Graphite'), 'diamond and graphite cells'),
-       ('cgap1383\ncrystal from structure search', 'cgap1383', 5, 'solid', '4 atoms, fully converged',
+       ('cgap1383 · 4 atoms\nsearch-found crystal, 3.38 g/cm³', 'cgap1383', 5, 'solid', '4 atoms, fully converged',
         ntype('Crystalline_RSS'), 'structure-search crystals'),
-       ('cgap1750\ndense amorphous, 3.49 g/cm³', 'cgap1750', 10, 'solid', 'k-mesh and cutoff both checked',
+       ('cgap1750 · 27 atoms\ndense amorphous, 3.49 g/cm³', 'cgap1750', 10, 'solid', 'k-mesh and cutoff both checked',
         near('cgap1750'), 'amorphous at 3.5 ± 0.25 g/cm³'),
-       ('cgap960\namorphous, 2.27 g/cm³', 'cgap960', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
+       ('cgap960 · 27 atoms\namorphous, 2.27 g/cm³', 'cgap960', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
         near('cgap960'), 'amorphous at 2.3 ± 0.25 g/cm³'),
-       ('cgap1050\namorphous, 2.05 g/cm³', 'cgap1050', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
+       ('cgap1050 · 27 atoms\namorphous, 2.05 g/cm³', 'cgap1050', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
         near('cgap1050'), 'amorphous at 2.1 ± 0.25 g/cm³'),
-       ('cgap1351\nlow-density amorphous, 1.79 g/cm³', 'cgap1351', 18, 'fair', 'one k-mesh, long cutoff extrapolation',
+       ('cgap1351 · 27 atoms\nlow-density amorphous, 1.79 g/cm³', 'cgap1351', 18, 'fair', 'one k-mesh, long cutoff extrapolation',
         near('cgap1351'), 'amorphous at 1.8 ± 0.25 g/cm³'),
-       ('cgap460\nlow-density amorphous, 1.50 g/cm³', 'cgap460', 18, 'fair', 'long cutoff extrapolation',
+       ('cgap460 · 27 atoms\nlow-density amorphous, 1.50 g/cm³', 'cgap460', 18, 'fair', 'long cutoff extrapolation',
         near('cgap460'), 'amorphous at 1.5 ± 0.25 g/cm³')]
 panels = []
 for title, k, unc, trust, why, n, what in PAN:
     kk = next((x for x in ref if x.startswith(k)), None)
     panels.append((title, None if kk is None else {f: err[f][kk] for f in FUN}, 'meV/atom', unc, trust, why, n, what))
-for title, cell, n, unc, trust, why in (('Vacancy in diamond\nformation energy', 'vacancy63s', 63, 0.5, 'rough',
+for title, cell, n, unc, trust, why in (('Vacancy in diamond · 63 atoms\nformation energy', 'vacancy63s', 63, 0.5, 'rough',
                                          'two cutoffs only, no gap'),
-                                        ('Split interstitial in diamond\nformation energy', 'split65s', 65, 0.4, 'fair',
+                                        ('Split interstitial in diamond · 65 atoms\nformation energy', 'split65s', 65, 0.4, 'fair',
                                          'two cutoffs only')):
     panels.append((title, defect_err(cell, n), 'eV', unc, trust, why, ntype('Defects'), 'defect cells (all kinds)'))
 
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
 # candidates on top, the others below a gap as points of comparison; k-point spacing next to each name
-SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4', 'PBE': '0.2', 'optB88-vdW': '0.2',
-           'PBE+MBD': '0.2', 'HSE06 (no dispersion)': '0.4'}
+SPACING = {'r²SCAN+rVV10': 'k 0.2', 'HSE06+D3': 'k 0.4', 'HSE06+MBD': 'k 0.4, MBD 0.2', 'PBE': 'k 0.2',
+           'optB88-vdW': 'k 0.2', 'PBE+MBD': 'k 0.2', 'HSE06 (no dispersion)': 'k 0.4'}
 TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
 REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
 ypos = {f: len(REST) + 0.9 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
@@ -292,13 +292,13 @@ fig, axes = plt.subplots(2, 5, figsize=(24, 13))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     ax.set_title(title, fontsize=15, loc='left', color=INK, pad=14)
     ax.set_ylim(-0.5, max(ypos.values()) + 0.65)
-    ax.set_yticks(list(ypos.values()), [f'{f}  ·  {SPACING[f]} Å⁻¹' for f in ypos], fontsize=13.5)
+    ax.set_yticks(list(ypos.values()), [f'{f}  ·  {SPACING[f]}' for f in ypos], fontsize=13.5)
     for lab, f in zip(ax.get_yticklabels(), ypos):
         lab.set_color(INK if f in TOP else MUTED)
     for s in ('top', 'right', 'left'):
         ax.spines[s].set_visible(False)
     ax.tick_params(axis='y', length=0)
-    share = f'In the dataset: {n} structures ({n / len(rows_all):.0%})\n{what}'
+    share = f'In the dataset: {n} structures ({n / len(rows_all):.0%})'
     if e is None:
         ax.set_xlim(-1, 1); ax.set_xticks([])
         ax.text(0, max(ypos.values()) / 2, 'RPA still running', ha='center', va='center', fontsize=15, color=MUTED)
@@ -323,7 +323,7 @@ for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     ax.set_xlabel(f'error vs RPA ({unit})', fontsize=13, color=MUTED)
     ax.text(0, -0.2, f'RPA reference: {trust}, ±{unc:g} {unit}', transform=ax.transAxes, fontsize=13, va='top',
             color=TRUST[trust], fontweight='bold')
-    ax.text(0, -0.255, f'{why}\n{share}', transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
+    ax.text(0, -0.255, share, transform=ax.transAxes, fontsize=13, color=INK, va='top', linespacing=1.5)
 for ax in axes[:, 0]:
     tr = ax.get_yaxis_transform()
     ax.text(-0.02, max(ypos.values()) + 0.62, 'CANDIDATES', transform=tr, ha='right', fontsize=11, color=INK,
@@ -335,10 +335,13 @@ for ax in axes[:, 1:].flat:
 ax = axes.flat[-1]
 ax.axis('off')
 ax.text(0, 0.95, 'How to read', fontsize=15, color=INK, va='top', fontweight='bold')
-ax.text(0, 0.82, 'Black line: RPA reference.\nGrey band: RPA uncertainty.\nDot: error of the functional\n'
-                 '(amorphous and crystals: energy\nabove diamond; defects: formation\nenergy).\n'
-                 'No dot: not computed.\n\nÅ⁻¹: k-point spacing. HSE06 on the\ndefects, and HSE06 without dispersion\non diamond and graphite, ran at 0.3.',
-        fontsize=13.5, color=INK, va='top', linespacing=1.55)
+ax.text(0, 0.86, 'Black line: RPA reference.\nGrey band: RPA uncertainty.\nDot: error of the functional. No dot:\nnot computed.\n\n'
+                 'k 0.4: k-point spacing in Å⁻¹, the\nlargest allowed distance between\nk-points (2π/a ÷ N). Smaller = denser.\n'
+                 'For a 27-atom cell: 0.4 → 3×3×3,\n0.2 → 5×5×5 or 6×6×6.\n'
+                 'MBD 0.2: the MBD term has its own,\ndenser mesh. D3 needs no k-mesh.\n'
+                 'HSE06 ran at 0.3 on the defects and,\nwithout dispersion, on diamond/graphite.\n\n'
+                 'In the dataset: of 6,088 structures.\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
+        fontsize=13, color=INK, va='top', linespacing=1.5)
 fig.tight_layout(h_pad=5.5, w_pad=1.2)
 fig.subplots_adjust(bottom=0.16)
 fig.savefig(F / 'comparison_panels.png', dpi=170)
