@@ -377,8 +377,10 @@ p0, p1 = axes[1, 2].get_position(), axes[1, 3].get_position()
 fig.patches.append(matplotlib.patches.Rectangle(
     (p0.x0 - 0.008, p0.y0 - 0.28 * p0.height), p1.x1 - p0.x0 + 0.02, 1.81 * p0.height, transform=fig.transFigure,
     facecolor=BG, alpha=0.4, lw=0, zorder=10))
-fig.text(p0.x0, p0.y0 - 0.33 * p0.height, 'Reliable RPA reference hardly affordable', fontsize=13.5, color=MUTED,
-         va='top', fontweight='bold')
+yb, tick = p0.y0 - 0.31 * p0.height, 0.035 * p0.height                    # bracket under both defect panels
+fig.add_artist(matplotlib.lines.Line2D([p0.x0, p0.x0, p1.x1, p1.x1], [yb + tick, yb, yb, yb + tick], color=MUTED, lw=1.8))
+fig.text((p0.x0 + p1.x1) / 2, yb - 0.03 * p0.height, 'Both defects: reliable RPA reference hardly affordable', fontsize=14,
+         color=MUTED, va='top', ha='center', fontweight='bold')
 fig.savefig(F / 'comparison_panels.png', dpi=170)
 
 # ---- figure: accuracy against cost -----------------------------------------------------------
