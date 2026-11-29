@@ -372,14 +372,12 @@ ax.text(0, 1.3, 'Black line: RPA reference.\nGrey band: uncertainty of the RPA v
                  'Bar on top: share of the 6,088\nstructures (full bar = 15%).\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
         fontsize=13, color=INK, va='top', linespacing=1.5)
 fig.subplots_adjust(left=0.19, right=0.99, top=0.875, bottom=0.2, hspace=0.92, wspace=0.14)
-# the two defect references carry less weight: tinted ground behind both panels, the reasons listed below them
+# the two defect references carry less weight: faded with a translucent veil, the reasons listed below them
 p0, p1 = axes[1, 2].get_position(), axes[1, 3].get_position()
-fig.patches.append(matplotlib.patches.FancyBboxPatch(
-    (p0.x0 - 0.008, 0.012), p1.x1 - p0.x0 + 0.02, p0.y1 + 0.53 * p0.height - 0.012, boxstyle='round,pad=0,rounding_size=0.006',
-    transform=fig.transFigure, facecolor='#8a5a00', alpha=0.07, lw=0, zorder=-1))
-for a in axes[1, 2:4]:
-    a.set_facecolor('none')
-fig.text(p0.x0, p0.y0 - 0.33 * p0.height, 'Why the defects count less', fontsize=13.5, color='#8a5a00', va='top',
+fig.patches.append(matplotlib.patches.Rectangle(
+    (p0.x0 - 0.008, p0.y0 - 0.28 * p0.height), p1.x1 - p0.x0 + 0.02, 1.81 * p0.height, transform=fig.transFigure,
+    facecolor=BG, alpha=0.6, lw=0, zorder=10))
+fig.text(p0.x0, p0.y0 - 0.33 * p0.height, 'Why the defects count less', fontsize=13.5, color=MUTED, va='top',
          fontweight='bold')
 fig.text(p0.x0, p0.y0 - 0.43 * p0.height,
          '•  Triplet spin state for RPA and all functionals; production will be spin-paired\n'
@@ -387,7 +385,7 @@ fig.text(p0.x0, p0.y0 - 0.43 * p0.height,
          '•  64-atom cells; C-GAP-20U used 216 (same cell for all methods, so it cancels)\n'
          '•  Vacancy: no gap in the RPA ground state\n'
          '•  HSE06+D3 still running; HSE06 without dispersion not computed',
-         fontsize=12.5, color=INK, va='top', linespacing=1.6)
+         fontsize=12.5, color=MUTED, va='top', linespacing=1.6)
 fig.savefig(F / 'comparison_panels.png', dpi=170)
 
 # ---- figure: accuracy against cost -----------------------------------------------------------
