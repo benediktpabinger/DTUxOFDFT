@@ -91,6 +91,9 @@ if args.stage == 'gs':
             if 'E_hf' in old:
                 gs['E_hf'] = old['E_hf']
                 gs['timings_s']['exx'] = old['timings_s'].get('exx')
+            if 'nbands' in old and gpw.exists():      # SCF redone next to an existing full diagonalisation
+                gs['nbands'] = old['nbands']
+                gs['timings_s']['full_diag'] = old['timings_s'].get('full_diag')
         stage_json.write_text(json.dumps(gs) + '\n')
     raise SystemExit
 
@@ -122,7 +125,9 @@ if 'E_hf' in gs:                                     # cached from an earlier at
 else:
     t0 = time.time()
     from gpaw.hybrids.energy import non_self_consistent_energy
-    e_hf = float(non_self_consistent_energy(str(gpw), 'EXX').sum())
+    # from the SCF file when it is still there: EXX needs occupied bands only, and broadcasting the fully
+    # diagonalised wave functions of a Gamma-only cell (4 GB for C20) breaks MPI's message size limit
+    e_hf = float(non_self_consistent_energy(str(gpw_scf if gpw_scf.exists() else gpw), 'EXX').sum())
     timings['exx'] = time.time() - t0
     gs['E_hf'] = e_hf
     gs['timings_s'] = timings
