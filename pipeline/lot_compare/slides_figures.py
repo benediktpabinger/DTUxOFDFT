@@ -288,8 +288,8 @@ DESC = {'Diamond': 'The two stable crystals:\ndiamond against layered graphite',
         'cgap1050': 'Amorphous carbon of medium\ndensity, 2.05 g/cm³',
         'cgap1351': 'Low-density amorphous carbon with\nmany chain-like atoms, 1.79 g/cm³',
         'cgap460': 'Low-density amorphous carbon with\nmany chain-like atoms, 1.50 g/cm³',
-        'Vacancy': 'Diamond with one atom removed\n(formation energy)',
-        'Split': 'Diamond with one extra atom\nsharing a lattice site (formation energy)'}
+        'Vacancy': 'Diamond with one atom removed\n(formation energy, triplet)',
+        'Split': 'Diamond with one extra atom sharing\na lattice site (formation energy, triplet)'}
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
 # candidates on top, the others below a gap as points of comparison; k-point spacing next to each name
 SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4 †', 'PBE': '0.2', 'optB88-vdW': '0.2',
@@ -300,7 +300,7 @@ COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hs
 TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
 REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
 ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
-fig, axes = plt.subplots(2, 5, figsize=(24, 14))
+fig, axes = plt.subplots(2, 5, figsize=(24, 15.4))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     head = title.split('\n')[0]
     pct = n / len(rows_all)
@@ -371,7 +371,23 @@ ax.text(0, 1.3, 'Black line: RPA reference.\nGrey band: uncertainty of the RPA v
                  '◷ time: to relabel all 6,088 structures\non 20 nodes (HSE06+D3: taken as\nHSE06+MBD).\n\n'
                  'Bar on top: share of the 6,088\nstructures (full bar = 15%).\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
         fontsize=13, color=INK, va='top', linespacing=1.5)
-fig.subplots_adjust(left=0.19, right=0.99, top=0.86, bottom=0.085, hspace=0.92, wspace=0.14)
+fig.subplots_adjust(left=0.19, right=0.99, top=0.875, bottom=0.2, hspace=0.92, wspace=0.14)
+# the two defect references carry less weight: tinted ground behind both panels, the reasons listed below them
+p0, p1 = axes[1, 2].get_position(), axes[1, 3].get_position()
+fig.patches.append(matplotlib.patches.FancyBboxPatch(
+    (p0.x0 - 0.008, 0.012), p1.x1 - p0.x0 + 0.02, p0.y1 + 0.53 * p0.height - 0.012, boxstyle='round,pad=0,rounding_size=0.006',
+    transform=fig.transFigure, facecolor='#8a5a00', alpha=0.07, lw=0, zorder=-1))
+for a in axes[1, 2:4]:
+    a.set_facecolor('none')
+fig.text(p0.x0, p0.y0 - 0.33 * p0.height, 'Why the defects count less', fontsize=13.5, color='#8a5a00', va='top',
+         fontweight='bold')
+fig.text(p0.x0, p0.y0 - 0.43 * p0.height,
+         '•  Triplet spin state for RPA and all functionals; production will be spin-paired\n'
+         '•  RPA from two cutoffs only (150 and 200 eV): extrapolation cannot be checked\n'
+         '•  64-atom cells; C-GAP-20U used 216 (same cell for all methods, so it cancels)\n'
+         '•  Vacancy: no gap in the RPA ground state\n'
+         '•  HSE06+D3 still running; HSE06 without dispersion not computed',
+         fontsize=12.5, color=INK, va='top', linespacing=1.6)
 fig.savefig(F / 'comparison_panels.png', dpi=170)
 
 # ---- figure: accuracy against cost -----------------------------------------------------------
