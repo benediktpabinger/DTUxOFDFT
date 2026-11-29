@@ -348,9 +348,9 @@ SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4', 'PBE':
            'PBE+MBD': '0.2', 'HSE06 (no dispersion)': '0.4'}
 days = lambda h: f'{h / 20 / 24:.1f}' if h / 20 / 24 < 10 else f'{h / 20 / 24:.0f}'    # on 20 nodes
 COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hse_h)} days',
-           'HSE06+MBD': f'{days(hse_h)} days'}
-TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
-REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
+           'HSE06+MBD': f'{days(hse_h)} days', 'HSE06 (no dispersion)': f'≈ {days(hse_h)} days'}
+TOP = [f for f in ('r²SCAN+rVV10', 'HSE06 (no dispersion)', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
+REST = ['PBE', 'optB88-vdW', 'PBE+MBD']
 ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
 fig, axes = plt.subplots(2, 5, figsize=(19.5, 13.4))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
