@@ -300,7 +300,7 @@ COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hs
 TOP = [f for f in ('r²SCAN+rVV10', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
 REST = ['PBE', 'optB88-vdW', 'PBE+MBD', 'HSE06 (no dispersion)']
 ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
-fig, axes = plt.subplots(2, 5, figsize=(24, 15.4))
+fig, axes = plt.subplots(2, 5, figsize=(24, 16.8))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     head = title.split('\n')[0]
     pct = n / len(rows_all)
@@ -371,21 +371,27 @@ ax.text(0, 1.3, 'Black line: RPA reference.\nGrey band: uncertainty of the RPA v
                  '◷ time: to relabel all 6,088 structures\non 20 nodes (HSE06+D3: taken as\nHSE06+MBD).\n\n'
                  'Bar on top: share of the 6,088\nstructures (full bar = 15%).\nAmorphous: those within ±0.25 g/cm³.\nDefects: all defect cells.',
         fontsize=13, color=INK, va='top', linespacing=1.5)
-fig.subplots_adjust(left=0.19, right=0.99, top=0.875, bottom=0.2, hspace=0.92, wspace=0.14)
+fig.subplots_adjust(left=0.19, right=0.99, top=0.885, bottom=0.27, hspace=0.92, wspace=0.14)
 # the two defect references carry less weight: faded with a translucent veil, the reasons listed below them
 p0, p1 = axes[1, 2].get_position(), axes[1, 3].get_position()
 fig.patches.append(matplotlib.patches.Rectangle(
     (p0.x0 - 0.008, p0.y0 - 0.28 * p0.height), p1.x1 - p0.x0 + 0.02, 1.81 * p0.height, transform=fig.transFigure,
-    facecolor=BG, alpha=0.6, lw=0, zorder=10))
+    facecolor=BG, alpha=0.4, lw=0, zorder=10))
 fig.text(p0.x0, p0.y0 - 0.33 * p0.height, 'Why the defects count less', fontsize=13.5, color=MUTED, va='top',
          fontweight='bold')
 fig.text(p0.x0, p0.y0 - 0.43 * p0.height,
-         '•  Triplet spin state for RPA and all functionals; production will be spin-paired\n'
-         '•  RPA from two cutoffs only (150 and 200 eV): extrapolation cannot be checked\n'
-         '•  64-atom cells; C-GAP-20U used 216 (same cell for all methods, so it cancels)\n'
+         '•  Triplet spin state, for RPA and all functionals\n'
+         '    → production will be spin-paired, so this tests a state the dataset will not contain\n'
+         '•  RPA from two cutoffs only (150 and 200 eV)\n'
+         '    → the extrapolation cannot be checked; hence ±0.4 to 0.5 eV\n'
+         '•  64-atom cells; C-GAP-20U used 216\n'
+         '    → every method uses the same cell, so the ranking is not affected\n'
          '•  Vacancy: no gap in the RPA ground state\n'
-         '•  HSE06+D3 still running; HSE06 without dispersion not computed',
-         fontsize=12.5, color=MUTED, va='top', linespacing=1.6)
+         '    → its RPA value is the least certain of all references',
+         fontsize=12.5, color=MUTED, va='top', linespacing=1.55)
+fig.text(p0.x0, 0.022, 'Takeaway: every functional is too low. HSE06+MBD is closer on the vacancy;\n'
+                       'the split interstitial cannot rank the candidates.',
+         fontsize=13, color=INK, va='bottom', fontweight='bold', linespacing=1.5)
 fig.savefig(F / 'comparison_panels.png', dpi=170)
 
 # ---- figure: accuracy against cost -----------------------------------------------------------
