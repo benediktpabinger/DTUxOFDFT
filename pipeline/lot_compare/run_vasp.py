@@ -26,7 +26,8 @@ XC = {                                                   # VASP 6.6 INCAR settin
     'pbe':          dict(xc='PBE'),
     'optb88_vdw':   dict(gga='BO', param1=0.1833333333, param2=0.22, luse_vdw=True, aggac=0.0),
     'pbe_mbd':      dict(xc='PBE', ivdw=202),             # MBD@rsSCS
-    'pbe_mbdnl':    dict(xc='PBE', ivdw=263),             # MBD-NL
+    'pbe_mbdnl':    dict(xc='PBE', ivdw=263),             # MBD@rsSCS/FI (fractionally ionic), NOT MBD-NL: the key
+                                                          # is a misnomer kept for the result file names; VASP has no MBD-NL
     'scan_rvv10':   dict(metagga='SCAN', luse_vdw=True, bparam=15.7, cparam=0.0093, lasph=True),
     'r2scan_rvv10': dict(metagga='R2SCAN', luse_vdw=True, bparam=11.95, cparam=0.0093, lasph=True),
     'hse06':        dict(xc='PBE', lhfcalc=True, hfscreen=0.2, algo='All', precfock='Fast'),   # no dispersion
