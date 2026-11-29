@@ -299,10 +299,12 @@ SLICE = {'Diamond': (ntype('Diamond', 'Graphite'), 'diamond and graphite cells')
 for c, lo, hi in zip(acell, edges, edges[1:]):
     rng = f'below {hi:.2f}' if lo == 0 else f'above {lo:.2f}' if hi == 99 else f'{lo:.2f}–{hi:.2f}'
     SLICE[c] = (sum(lo <= r['rho'] < hi for r in am), f'amorphous, {rng} g/cm³')
-# the two low-density cells behave alike and share one slice
+# cells that behave alike share one slice: the two low-density ones, and the two of medium density
 SLICE['cgap460'] = SLICE['cgap1351'] = (SLICE['cgap460'][0] + SLICE['cgap1351'][0],
                                         f'amorphous, below {edges[2]:.2f} g/cm³\n(one slice for both panels)')
-SAME = {'Split': 'Vacancy', 'cgap1351': 'cgap460'}
+SLICE['cgap960'] = SLICE['cgap1050'] = (SLICE['cgap960'][0] + SLICE['cgap1050'][0],
+                                        f'amorphous, {edges[2]:.2f}–{edges[4]:.2f} g/cm³\n(one slice for both panels)')
+SAME = {'Split': 'Vacancy', 'cgap1351': 'cgap460', 'cgap1050': 'cgap960'}
 SLICE['Vacancy'] = SLICE['Split'] = (ntype('Defects'), 'defect group\n(one slice for both panels)')
 ORDER = ['Diamond', 'cgap1383'] + [c for c in acell[::-1] if c not in SAME] + ['Vacancy']
 sizes = [SLICE[k][0] for k in ORDER]
