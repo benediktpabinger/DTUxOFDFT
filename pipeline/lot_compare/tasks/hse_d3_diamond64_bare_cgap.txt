@@ -1,0 +1,4 @@
+diamond64:hse06_d3:--kdensity 3.4 --prepbe
+cgap960:hse06:--kdensity 2.5 --sigma 0.1 --prepbe
+cgap1050:hse06:--kdensity 2.5 --sigma 0.1 --prepbe
+cgap1351:hse06:--kdensity 2.5 --sigma 0.1 --prepbe
