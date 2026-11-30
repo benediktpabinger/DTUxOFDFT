@@ -1,0 +1,1050 @@
+[
+ {
+  "cell": "cgap1050",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 27,
+  "nk": 14,
+  "minutes": 11.344558084011078
+ },
+ {
+  "cell": "cgap1050",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 63,
+  "minutes": 1.5752580126126607
+ },
+ {
+  "cell": "cgap1139",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 38.99759575128555
+ },
+ {
+  "cell": "cgap1139",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 64,
+  "nk": 36,
+  "minutes": 7.612671593825023
+ },
+ {
+  "cell": "cgap1261",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 18,
+  "nk": 8,
+  "minutes": 1.8356714884440104
+ },
+ {
+  "cell": "cgap1261",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 18,
+  "nk": 8,
+  "minutes": 0.9679577390352885
+ },
+ {
+  "cell": "cgap1261",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 18,
+  "nk": 74,
+  "minutes": 4.308537705739339
+ },
+ {
+  "cell": "cgap1294",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 3.3966094891230267
+ },
+ {
+  "cell": "cgap1294",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 63,
+  "minutes": 1.7963784337043762
+ },
+ {
+  "cell": "cgap1351",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 27,
+  "nk": 14,
+  "minutes": 14.315498801072438
+ },
+ {
+  "cell": "cgap1351",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 63,
+  "minutes": 1.6512865543365478
+ },
+ {
+  "cell": "cgap1383",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 4,
+  "nk": 128,
+  "minutes": 8.945575265089671
+ },
+ {
+  "cell": "cgap1383",
+  "xc": "hse06_libmbd",
+  "d": "5",
+  "natoms": 4,
+  "nk": 787,
+  "minutes": 321.7038578271866
+ },
+ {
+  "cell": "cgap1383",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 4,
+  "nk": 787,
+  "minutes": 1.2885349114735922
+ },
+ {
+  "cell": "cgap1418",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 36,
+  "nk": 3,
+  "minutes": 4.259481461842855
+ },
+ {
+  "cell": "cgap1418",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 36,
+  "nk": 3,
+  "minutes": 7.760965065161387
+ },
+ {
+  "cell": "cgap1418",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 36,
+  "nk": 7,
+  "minutes": 13.13509412209193
+ },
+ {
+  "cell": "cgap1493",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 21.724548896153767
+ },
+ {
+  "cell": "cgap1493",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 64,
+  "nk": 36,
+  "minutes": 4.901682221889496
+ },
+ {
+  "cell": "cgap1744",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 36.49204837878545
+ },
+ {
+  "cell": "cgap1744",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 64,
+  "nk": 36,
+  "minutes": 6.8524210492769875
+ },
+ {
+  "cell": "cgap1750",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 2.640009113152822
+ },
+ {
+  "cell": "cgap1750",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 27,
+  "nk": 14,
+  "minutes": 9.98552501598994
+ },
+ {
+  "cell": "cgap1750",
+  "xc": "hse06_libmbd",
+  "d": "3.4",
+  "natoms": 27,
+  "nk": 36,
+  "minutes": 55.44197340011597
+ },
+ {
+  "cell": "cgap1750",
+  "xc": "hse06_libmbd",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 550.3420408765475
+ },
+ {
+  "cell": "cgap1750",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 1.0203508377075194
+ },
+ {
+  "cell": "cgap1750",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 7.120472621917725
+ },
+ {
+  "cell": "cgap1943",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 154,
+  "nk": 1,
+  "minutes": 19.83993464310964
+ },
+ {
+  "cell": "cgap1943",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 154,
+  "nk": 1,
+  "minutes": 65.86389708916346
+ },
+ {
+  "cell": "cgap1943",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 154,
+  "nk": 2,
+  "minutes": 217.15890572865803
+ },
+ {
+  "cell": "cgap2002",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 4,
+  "nk": 40,
+  "minutes": 1.8327592730522155
+ },
+ {
+  "cell": "cgap2002",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 4,
+  "nk": 681,
+  "minutes": 1.6437078793843587
+ },
+ {
+  "cell": "cgap2177",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 32,
+  "nk": 8,
+  "minutes": 4.2452861348787945
+ },
+ {
+  "cell": "cgap2177",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 32,
+  "nk": 88,
+  "minutes": 2.401096840699514
+ },
+ {
+  "cell": "cgap2200",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 96,
+  "nk": 5,
+  "minutes": 174.04036986430486
+ },
+ {
+  "cell": "cgap2200",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 96,
+  "nk": 29,
+  "minutes": 10.475638941923778
+ },
+ {
+  "cell": "cgap2227",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 170,
+  "nk": 1,
+  "minutes": 57.56992268562317
+ },
+ {
+  "cell": "cgap2227",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 170,
+  "nk": 4,
+  "minutes": 113.83377590576808
+ },
+ {
+  "cell": "cgap227",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 40,
+  "nk": 2,
+  "minutes": 2.253017318248749
+ },
+ {
+  "cell": "cgap227",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 40,
+  "nk": 23,
+  "minutes": 4.115628075599671
+ },
+ {
+  "cell": "cgap2280",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 124,
+  "nk": 1,
+  "minutes": 9.290157941977183
+ },
+ {
+  "cell": "cgap2280",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 124,
+  "nk": 2,
+  "minutes": 11.984373652935028
+ },
+ {
+  "cell": "cgap2391",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 60,
+  "nk": 1,
+  "minutes": 1.6503978331883749
+ },
+ {
+  "cell": "cgap2391",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 60,
+  "nk": 1,
+  "minutes": 6.973073307673136
+ },
+ {
+  "cell": "cgap2391",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 60,
+  "nk": 1,
+  "minutes": 7.060765933990479
+ },
+ {
+  "cell": "cgap2420",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 3.1116596460342407
+ },
+ {
+  "cell": "cgap2420",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 2.246750517686208
+ },
+ {
+  "cell": "cgap2498",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 36.23232892354329
+ },
+ {
+  "cell": "cgap2498",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 14.735685348510742
+ },
+ {
+  "cell": "cgap2498",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 64,
+  "nk": 36,
+  "minutes": 57.98405438661575
+ },
+ {
+  "cell": "cgap2845",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 48,
+  "nk": 8,
+  "minutes": 11.171593888600666
+ },
+ {
+  "cell": "cgap2845",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 48,
+  "nk": 52,
+  "minutes": 3.336971974372864
+ },
+ {
+  "cell": "cgap28",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 2.9967185775438945
+ },
+ {
+  "cell": "cgap28",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 1.5606089154879252
+ },
+ {
+  "cell": "cgap28",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 63,
+  "minutes": 7.13187624613444
+ },
+ {
+  "cell": "cgap2963",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 4,
+  "nk": 40,
+  "minutes": 1.2637110590934753
+ },
+ {
+  "cell": "cgap2963",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 4,
+  "nk": 642,
+  "minutes": 1.4037519375483194
+ },
+ {
+  "cell": "cgap3182",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 20,
+  "nk": 3,
+  "minutes": 2.716395636399587
+ },
+ {
+  "cell": "cgap3250",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 2.624679640928904
+ },
+ {
+  "cell": "cgap3250",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 27,
+  "nk": 14,
+  "minutes": 10.052027877171835
+ },
+ {
+  "cell": "cgap3250",
+  "xc": "hse06_libmbd",
+  "d": "3.4",
+  "natoms": 27,
+  "nk": 36,
+  "minutes": 54.342256653308866
+ },
+ {
+  "cell": "cgap3250",
+  "xc": "hse06_libmbd",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 534.9167841911316
+ },
+ {
+  "cell": "cgap3250",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 1.007606581846873
+ },
+ {
+  "cell": "cgap3250",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 7.865393594900767
+ },
+ {
+  "cell": "cgap348",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 72,
+  "nk": 4,
+  "minutes": 12.682484384377798
+ },
+ {
+  "cell": "cgap348",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 72,
+  "nk": 38,
+  "minutes": 5.138953550656637
+ },
+ {
+  "cell": "cgap3591",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 644,
+  "nk": 1,
+  "minutes": 188.27590414683024
+ },
+ {
+  "cell": "cgap3591",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 644,
+  "nk": 4,
+  "minutes": 80.13404685656229
+ },
+ {
+  "cell": "cgap3907",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 16,
+  "nk": 12,
+  "minutes": 2.2648066957791646
+ },
+ {
+  "cell": "cgap3907",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 16,
+  "nk": 110,
+  "minutes": 0.8933294256528218
+ },
+ {
+  "cell": "cgap3",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 20,
+  "nk": 1,
+  "minutes": 0.6023084640502929
+ },
+ {
+  "cell": "cgap3",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 20,
+  "nk": 1,
+  "minutes": 0.5991786241531372
+ },
+ {
+  "cell": "cgap4039",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 216,
+  "nk": 1,
+  "minutes": 17.18527340888977
+ },
+ {
+  "cell": "cgap4039",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 216,
+  "nk": 14,
+  "minutes": 20.201660271485647
+ },
+ {
+  "cell": "cgap4078",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 216,
+  "nk": 1,
+  "minutes": 28.117129675547282
+ },
+ {
+  "cell": "cgap4078",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 216,
+  "nk": 1,
+  "minutes": 59.33788495461146
+ },
+ {
+  "cell": "cgap4135",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 217,
+  "nk": 1,
+  "minutes": 22.124069754282633
+ },
+ {
+  "cell": "cgap4135",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 217,
+  "nk": 6,
+  "minutes": 6.34614048798879
+ },
+ {
+  "cell": "cgap4178",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 217,
+  "nk": 1,
+  "minutes": 17.444294691085815
+ },
+ {
+  "cell": "cgap4178",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 217,
+  "nk": 14,
+  "minutes": 17.482737505435942
+ },
+ {
+  "cell": "cgap4191",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 217,
+  "nk": 1,
+  "minutes": 16.639445221424104
+ },
+ {
+  "cell": "cgap4191",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 217,
+  "nk": 1,
+  "minutes": 11.376707442601521
+ },
+ {
+  "cell": "cgap4476",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 8,
+  "nk": 36,
+  "minutes": 1.4058659354845682
+ },
+ {
+  "cell": "cgap4476",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 8,
+  "nk": 36,
+  "minutes": 0.23942659298578897
+ },
+ {
+  "cell": "cgap4476",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 8,
+  "nk": 504,
+  "minutes": 1.819413185119629
+ },
+ {
+  "cell": "cgap455",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 80,
+  "nk": 1,
+  "minutes": 4.64211231470108
+ },
+ {
+  "cell": "cgap455",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 80,
+  "nk": 14,
+  "minutes": 18.284719189008076
+ },
+ {
+  "cell": "cgap460",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 3.61103173494339
+ },
+ {
+  "cell": "cgap460",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 27,
+  "nk": 14,
+  "minutes": 15.946009556452433
+ },
+ {
+  "cell": "cgap460",
+  "xc": "hse06_libmbd",
+  "d": "5",
+  "natoms": 27,
+  "nk": 63,
+  "minutes": 284.1683775107066
+ },
+ {
+  "cell": "cgap460",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 2.1748536308606465
+ },
+ {
+  "cell": "cgap460",
+  "xc": "r2scan_rvv10",
+  "d": "2.5",
+  "natoms": 27,
+  "nk": 14,
+  "minutes": 0.7385087132453918
+ },
+ {
+  "cell": "cgap460",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 63,
+  "minutes": 9.873642198244731
+ },
+ {
+  "cell": "cgap4612",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 4,
+  "nk": 26,
+  "minutes": 1.0451664368311564
+ },
+ {
+  "cell": "cgap4612",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 4,
+  "nk": 26,
+  "minutes": 0.1759153405825297
+ },
+ {
+  "cell": "cgap4612",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 4,
+  "nk": 345,
+  "minutes": 0.815159261226654
+ },
+ {
+  "cell": "cgap4733",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 289,
+  "nk": 1,
+  "minutes": 51.2131903330485
+ },
+ {
+  "cell": "cgap4733",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 289,
+  "nk": 6,
+  "minutes": 23.126201017697653
+ },
+ {
+  "cell": "cgap4945",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 16.456908373037972
+ },
+ {
+  "cell": "cgap4945",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 4.1059715708096824
+ },
+ {
+  "cell": "cgap4945",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 64,
+  "nk": 63,
+  "minutes": 25.091928466161093
+ },
+ {
+  "cell": "cgap4999",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 80,
+  "nk": 8,
+  "minutes": 32.67853380044301
+ },
+ {
+  "cell": "cgap4999",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 80,
+  "nk": 51,
+  "minutes": 6.021238136291504
+ },
+ {
+  "cell": "cgap5014",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 125,
+  "nk": 8,
+  "minutes": 228.13476374546687
+ },
+ {
+  "cell": "cgap5014",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 125,
+  "nk": 8,
+  "minutes": 36.46238851944606
+ },
+ {
+  "cell": "cgap5014",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 125,
+  "nk": 36,
+  "minutes": 157.4251048207283
+ },
+ {
+  "cell": "cgap503",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 12,
+  "nk": 4,
+  "minutes": 0.8842986345291137
+ },
+ {
+  "cell": "cgap5207",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 48,
+  "nk": 8,
+  "minutes": 8.311982560157777
+ },
+ {
+  "cell": "cgap5207",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 48,
+  "nk": 76,
+  "minutes": 4.005703310171763
+ },
+ {
+  "cell": "cgap5382",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 125,
+  "nk": 8,
+  "minutes": 166.40502531131108
+ },
+ {
+  "cell": "cgap5382",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 125,
+  "nk": 36,
+  "minutes": 14.066150430838267
+ },
+ {
+  "cell": "cgap561",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 4,
+  "nk": 99,
+  "minutes": 6.590683229764303
+ },
+ {
+  "cell": "cgap561",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 4,
+  "nk": 677,
+  "minutes": 1.3097953836123148
+ },
+ {
+  "cell": "cgap6083",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 8,
+  "nk": 20,
+  "minutes": 2.3002382000287374
+ },
+ {
+  "cell": "cgap6083",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 8,
+  "nk": 116,
+  "minutes": 0.6779752771059672
+ },
+ {
+  "cell": "cgap6084",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 8,
+  "nk": 19,
+  "minutes": 1.6316243449846903
+ },
+ {
+  "cell": "cgap63",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 41.85591739813487
+ },
+ {
+  "cell": "cgap63",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 64,
+  "nk": 36,
+  "minutes": 7.035574046770732
+ },
+ {
+  "cell": "cgap71",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 96,
+  "nk": 4,
+  "minutes": 25.66087843577067
+ },
+ {
+  "cell": "cgap71",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 96,
+  "nk": 10,
+  "minutes": 2.749265491962433
+ },
+ {
+  "cell": "cgap734",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 2.9820958693822224
+ },
+ {
+  "cell": "cgap734",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 2.2238657156626385
+ },
+ {
+  "cell": "cgap862",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 172,
+  "nk": 1,
+  "minutes": 13.146633732318879
+ },
+ {
+  "cell": "cgap862",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 172,
+  "nk": 2,
+  "minutes": 15.432832356293996
+ },
+ {
+  "cell": "cgap917",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 3.5262131611506145
+ },
+ {
+  "cell": "cgap917",
+  "xc": "r2scan_rvv10",
+  "d": "1.7",
+  "natoms": 27,
+  "nk": 8,
+  "minutes": 1.077733568350474
+ },
+ {
+  "cell": "cgap917",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 8.349222671985626
+ },
+ {
+  "cell": "cgap960",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 27,
+  "nk": 14,
+  "minutes": 12.959468658765157
+ },
+ {
+  "cell": "cgap960",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 27,
+  "nk": 112,
+  "minutes": 2.4144388794898988
+ },
+ {
+  "cell": "cgap963",
+  "xc": "hse06_libmbd",
+  "d": "1.7",
+  "natoms": 64,
+  "nk": 8,
+  "minutes": 30.912117898464203
+ },
+ {
+  "cell": "cgap963",
+  "xc": "r2scan_rvv10",
+  "d": "5",
+  "natoms": 64,
+  "nk": 36,
+  "minutes": 6.8782288312911986
+ }
+]
