@@ -456,6 +456,14 @@
   "minutes": 1.4037519375483194
  },
  {
+  "cell": "cgap3052",
+  "xc": "hse06_libmbd",
+  "d": "2.5",
+  "natoms": 32,
+  "nk": 1,
+  "minutes": 0.8981480479240418
+ },
+ {
   "cell": "cgap3182",
   "xc": "hse06_libmbd",
   "d": "2.5",

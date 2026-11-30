@@ -62,3 +62,34 @@ for xc, name in PAN:
             v = [r['minutes'] for r in rows if r['xc'] == xc and r['d'] == dk and lo <= r['natoms'] <= hi]
             if v:
                 print(f'{name:14s} d{dk:4s} {lo:4d}-{hi:4d} atoms  n={len(v):2d}  median {np.median(v):7.1f} min  max {max(v):7.1f}')
+
+# ---- production setting only: HSE06+MBD at 0.4 per Angstrom, all on one epyc96el9 node (96 cores) ----------------
+CORES = 96
+v = sorted((r for r in rows if r['xc'] == 'hse06_libmbd' and r['d'] == '2.5'), key=lambda r: r['natoms'])
+fig, ax = plt.subplots(figsize=(10.5, 6.6))
+ax.scatter([r['natoms'] for r in v], [r['minutes'] for r in v], s=[40 + 26 * np.sqrt(r['nk'] or 1) for r in v],
+           color=SPACING['2.5'][1], edgecolor=BG, linewidth=1, zorder=3)
+for n in sorted({r['natoms'] for r in v}):                      # label the slowest run of each size with its k-points
+    r = max((x for x in v if x['natoms'] == n), key=lambda x: x['minutes'])
+    ax.annotate(f"{r['nk']} k", (r['natoms'], r['minutes']), xytext=(0, 11), textcoords='offset points', ha='center',
+                fontsize=11, color=MUTED)
+ax.set_xscale('log'); ax.set_yscale('log')
+ax.grid(color=GRID, lw=1, zorder=0)
+for s in ('top', 'right'):
+    ax.spines[s].set_visible(False)
+ticks = [t for t in (4, 8, 12, 20, 27, 32, 42, 60, 100, 178) if min(r['natoms'] for r in v) <= t <= max(r['natoms'] for r in v)]
+ax.set_xticks(ticks); ax.set_xticklabels(map(str, ticks)); ax.minorticks_off()
+yt = [t for t in (0.5, 1, 2, 5, 10, 20, 60, 180, 600) if t <= 1.5 * max(r['minutes'] for r in v)]
+ax.set_yticks(yt); ax.set_yticklabels([f'{t:g} min' if t < 60 else f'{t / 60:g} h' for t in yt])
+ax.set_xlabel('atoms in the cell'); ax.set_ylabel(f'wall time on {CORES} CPU cores')
+sec = ax.secondary_yaxis('right', functions=(lambda m: m * CORES / 60, lambda c: c * 60 / CORES))
+sec.set_ylabel('core-hours'); sec.spines['right'].set_visible(False)
+sec.set_yticks([1, 3, 10, 30, 100, 300]); sec.set_yticklabels(['1', '3', '10', '30', '100', '300']); sec.minorticks_off()
+med = np.median([r['minutes'] for r in v])
+fig.suptitle(f'HSE06+MBD on the production mesh: typical run {med:.0f} min', x=0.012, ha='left', fontsize=18,
+             fontweight='bold', color=INK)
+fig.text(0.012, 0.865, f'k-point spacing 0.4 Å⁻¹, one node with {CORES} CPU cores (epyc96el9). {len(v)} runs so far, largest cell '
+                     f'{max(r["natoms"] for r in v)} atoms.\nNumber: irreducible k-points; larger dot: more of them.',
+         fontsize=12, color=MUTED)
+fig.subplots_adjust(left=0.11, right=0.9, top=0.8, bottom=0.11)
+fig.savefig(F / 'runtime_production.png', dpi=170)
