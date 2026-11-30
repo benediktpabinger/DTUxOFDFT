@@ -34,8 +34,11 @@
     "laechg": true,
     "lvtot": true
   },
-  "wall_s": 44.31052279472351,
+  "wall_s": 44.460493326187134,
   "ntasks": 4,
+  "free_energy": -217.36271655,
+  "energy_without_entropy": -217.3331921,
+  "energy_sigma0": -217.34795433,
   "vasp_module": "VASP/6.6.1-foss-2025b-libmbd",
   "forces": [
     [
