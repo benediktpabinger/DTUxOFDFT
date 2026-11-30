@@ -363,100 +363,110 @@ SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4', 'PBE':
 days = lambda h: f'{h / 20 / 24:.1f}' if h / 20 / 24 < 10 else f'{h / 20 / 24:.0f}'    # on 20 nodes
 COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hse_h)} days',
            'HSE06+MBD': f'{days(hse_h)} days', 'HSE06 (no dispersion)': f'≈ {days(hse_h)} days'}
-TOP = [f for f in ('r²SCAN+rVV10', 'HSE06 (no dispersion)', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
-REST = [f for f in ('SCAN+rVV10', 'PBE+MBD', 'optB88-vdW', 'PBE') if f in FUN or f in DEF_TAG]
-ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
-fig, axes = plt.subplots(2, 6, figsize=(23.4, 13.8))
-for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
-    head = title.split('\n')[0]
-    big, small = next(v for k, v in DESC.items() if head.startswith(k))
-    icon(ax.inset_axes([0, 1.585, 0.115, 0.13]), next(v for k, v in ICON.items() if head.startswith(k)))
-    ax.text(0.15, 1.59, big, transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='bottom')
-    ax.text(0, 1.555, small, transform=ax.transAxes, fontsize=11.5, color=MUTED, va='top', linespacing=1.4)
-    sk = next(k for k in SLICE if head.startswith(k))
-    n, what = SLICE[sk]
-    pct = n / len(rows_all)
-    pie = ax.inset_axes([-0.03, 1.04, 0.3, 0.3])
-    hit = ORDER.index(SAME.get(sk, sk))
-    pie.pie(sizes, startangle=90, counterclock=False, wedgeprops=dict(edgecolor=BG, linewidth=1.2),
-            colors=[INK if i == hit else '#f0eeea' if i == len(sizes) - 1 else '#cfccc5' for i in range(len(sizes))])
-    ax.text(0.29, 1.19, f'{pct:.0%}', transform=ax.transAxes, fontsize=20, color=INK, fontweight='bold', va='center')
-    ax.text(0.55, 1.19, what, transform=ax.transAxes, fontsize=11, color=MUTED, va='center', linespacing=1.25)
-    ax.set_ylim(-0.5, max(ypos.values()) + 0.65)
-    ax.set_yticks([])
-    for s in ('top', 'right', 'left'):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(axis='y', length=0)
-    share = f'In the dataset: {n} structures ({n / len(rows_all):.0%})'
-    if e is None:
-        ax.set_xlim(-1, 1); ax.set_xticks([])
-        ax.text(0, max(ypos.values()) / 2, 'RPA still running', ha='center', va='center', fontsize=15, color=MUTED)
-        continue
-    ax.axvline(0, color=REF, lw=2)
-    ax.axvspan(-unc, unc, color=REF, alpha=0.08, lw=0)
-    ax.text(0, 1.012, f'RPA ± {unc:g}', transform=ax.get_xaxis_transform(), ha='center', va='bottom', fontsize=11.5,
-            color=MUTED)
-    for f, y in ypos.items():
-        ax.axhline(y, color=GRID, lw=1, zorder=0)
-        v = e.get(f)
-        if v is None:
+for BASE in ('RPA', 'HSE06+D3'):
+    TOP = [f for f in ('RPA', 'r²SCAN+rVV10', 'HSE06 (no dispersion)', 'HSE06+D3', 'HSE06+MBD') if (f in FUN or f == 'RPA') and f != BASE]
+    REST = [f for f in ('SCAN+rVV10', 'PBE+MBD', 'optB88-vdW', 'PBE') if f in FUN or f in DEF_TAG]
+    ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
+    fig, axes = plt.subplots(2, 6, figsize=(23.4, 13.8))
+    for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
+        head = title.split('\n')[0]
+        big, small = next(v for k, v in DESC.items() if head.startswith(k))
+        icon(ax.inset_axes([0, 1.585, 0.115, 0.13]), next(v for k, v in ICON.items() if head.startswith(k)))
+        ax.text(0.15, 1.59, big, transform=ax.transAxes, fontsize=16, color=INK, fontweight='bold', va='bottom')
+        ax.text(0, 1.555, small, transform=ax.transAxes, fontsize=11.5, color=MUTED, va='top', linespacing=1.4)
+        sk = next(k for k in SLICE if head.startswith(k))
+        n, what = SLICE[sk]
+        pct = n / len(rows_all)
+        pie = ax.inset_axes([-0.03, 1.04, 0.3, 0.3])
+        hit = ORDER.index(SAME.get(sk, sk))
+        pie.pie(sizes, startangle=90, counterclock=False, wedgeprops=dict(edgecolor=BG, linewidth=1.2),
+                colors=[INK if i == hit else '#f0eeea' if i == len(sizes) - 1 else '#cfccc5' for i in range(len(sizes))])
+        ax.text(0.29, 1.19, f'{pct:.0%}', transform=ax.transAxes, fontsize=20, color=INK, fontweight='bold', va='center')
+        ax.text(0.55, 1.19, what, transform=ax.transAxes, fontsize=11, color=MUTED, va='center', linespacing=1.25)
+        ax.set_ylim(-0.5, max(ypos.values()) + 0.65)
+        ax.set_yticks([])
+        for s in ('top', 'right', 'left'):
+            ax.spines[s].set_visible(False)
+        ax.tick_params(axis='y', length=0)
+        share = f'In the dataset: {n} structures ({n / len(rows_all):.0%})'
+        if e is not None and BASE != 'RPA':                   # same errors, measured from another level of theory
+            e = {f: v - e[BASE] for f, v in e.items() if v is not None and f != BASE} | {'RPA': -e[BASE]}
+        if e is None:
+            ax.set_xlim(-1, 1); ax.set_xticks([])
+            ax.text(0, max(ypos.values()) / 2, 'RPA still running', ha='center', va='center', fontsize=15, color=MUTED)
             continue
-        col, mk, face, _ = STYLE.get(f, (GGA, 'o', GGA, ''))
-        top = f in TOP
-        if not top and f.startswith('HSE'):
-            col = '#8aa9de'
-        ax.plot([0, v], [y, y], color=col, lw=2 if top else 1.5, alpha=0.6)
-        ax.plot(v, y, mk, ms=11 if top else 8, color=col, mfc=face, mew=2.2 if top else 1.8)
-        ax.annotate(f'{v:+.2f}' if unit == 'eV' else f'{v:+.0f}', (v, y), xytext=(0, 9), textcoords='offset points',
-                    ha='center', fontsize=13 if top else 11.5, color=INK if top else MUTED)
-    ax.margins(x=0.2)
-    ax.set_xlabel(f'error vs RPA ({unit})', fontsize=13, color=MUTED)
-    ax.text(0, -0.25, f'RPA reference: {trust}', transform=ax.transAxes, fontsize=13, va='top',
-            color=TRUST[trust], fontweight='bold')
-# left of each row of panels: a small table, one line per functional (name, k-point spacing, relabelling time)
-XN, XK, XT = -1.27, -0.5, -0.05
-for ax in axes[:, 0]:
-    tr = ax.get_yaxis_transform()
-    top, mid = max(ypos.values()) + 0.8, len(REST) - 1 + 0.8
-    kw = dict(transform=tr, fontsize=10.5, color=MUTED, fontweight='bold', va='center')
-    ax.text(XN, top, 'CANDIDATES', ha='left', **kw)
-    ax.text(XK, top, 'k (Å⁻¹)', ha='center', **kw)
-    ax.text(XT, top, '◷ TIME', ha='right', **kw)
-    ax.text(XN, mid, 'FOR COMPARISON', ha='left', **kw)
-    for f, y in ypos.items():
-        cand = f in TOP
-        kw = dict(transform=tr, fontsize=13, color=INK if cand else MUTED, va='center')
-        ax.text(XN, y, f.replace('(no dispersion)', 'alone'), ha='left', fontweight='bold' if cand else 'normal', **kw)
-        ax.text(XK, y, SPACING[f], ha='center', **kw)
-        if f == 'HSE06+MBD':                                  # the MBD term runs on its own, denser mesh
-            ax.text(XK, y - 0.4, 'MBD term: 0.2', transform=tr, ha='center', va='center', fontsize=10.5, color=MUTED)
-        ax.text(XT, y, COSTLAB.get(f, ''), ha='right', fontweight='bold' if cand else 'normal', **kw)
-    ax.plot([XN, XT], [len(REST) + 0.15] * 2, transform=tr, color=GRID, lw=1.5, clip_on=False)
-ax = axes.flat[-1]
-ax.axis('off')
-ax.text(0, 1.0, 'Black line: RPA\nGrey band: RPA uncertainty\nNo dot: not computed\n\n'
-                'k: k-point spacing (Å⁻¹)\n◷: time for all 6,088\nstructures on 20 nodes\n\n'
-                f'Pie: share of the dataset;\n{sizes[-1] / len(rows_all):.0%} has no reference',
-        fontsize=13, color=MUTED, va='top', linespacing=1.5)
-fig.subplots_adjust(left=0.168, right=0.985, top=0.76, bottom=0.115, hspace=1.14, wspace=0.17)
-amo = [err['r²SCAN+rVV10'][k] for k in ref if k.split()[0] in acell]
-hm = sorted(abs(v) for v in err['HSE06+MBD'].values() if v is not None)
-r2w = max(abs(v) for v in err['r²SCAN+rVV10'].values() if v is not None)
-ngood = sum(v <= 50 for v in hm)
-fig.text(0.012, 0.975, 'No candidate matches RPA everywhere', fontsize=25, color=INK, fontweight='bold', va='top')
-fig.text(0.012, 0.935, f'HSE06+MBD is within {hm[ngood - 1]:.0f} meV/atom on {ngood} references and {hm[ngood]:.0f} to {hm[-1]:.0f} too high '
-                       f'on the low-density and metallic cells.   r²SCAN+rVV10 is never off by more than {r2w:.0f}.   '
-                       'Error against RPA@PBE, in meV/atom (eV for the defects).', fontsize=14.5, color=MUTED, va='top')
-# the two defect references carry less weight: faded with a translucent veil, the reasons listed below them
-p0, p1 = axes[1, 3].get_position(), axes[1, 4].get_position()
-fig.patches.append(matplotlib.patches.Rectangle(
-    (p0.x0 - 0.008, p0.y0 - 0.33 * p0.height), p1.x1 - p0.x0 + 0.02, 2.04 * p0.height, transform=fig.transFigure,
-    facecolor=BG, alpha=0.4, lw=0, zorder=10))
-yb, tick = p0.y0 - 0.38 * p0.height, 0.035 * p0.height                    # bracket under both defect panels
-fig.add_artist(matplotlib.lines.Line2D([p0.x0, p0.x0, p1.x1, p1.x1], [yb + tick, yb, yb, yb + tick], color=MUTED, lw=1.8))
-fig.text((p0.x0 + p1.x1) / 2, yb - 0.03 * p0.height, 'Both defects: reliable RPA reference hardly affordable', fontsize=14,
-         color=MUTED, va='top', ha='center', fontweight='bold')
-fig.savefig(F / 'comparison_panels.png', dpi=170)
+        ax.axvline(0, color=REF, lw=2)
+        if BASE == 'RPA':
+            ax.axvspan(-unc, unc, color=REF, alpha=0.08, lw=0)
+        else:                                                 # the RPA uncertainty travels with the RPA dot
+            ax.plot([e['RPA'] - unc, e['RPA'] + unc], [ypos['RPA']] * 2, color=REF, lw=7, alpha=0.18, solid_capstyle='butt')
+        ax.text(0, 1.012, f'RPA ± {unc:g}' if BASE == 'RPA' else '', transform=ax.get_xaxis_transform(), ha='center', va='bottom', fontsize=11.5,
+                color=MUTED)
+        for f, y in ypos.items():
+            ax.axhline(y, color=GRID, lw=1, zorder=0)
+            v = e.get(f)
+            if v is None:
+                continue
+            col, mk, face, _ = STYLE.get(f, (REF, 'D', REF, '') if f == 'RPA' else (GGA, 'o', GGA, ''))
+            top = f in TOP
+            if not top and f.startswith('HSE'):
+                col = '#8aa9de'
+            ax.plot([0, v], [y, y], color=col, lw=2 if top else 1.5, alpha=0.6)
+            ax.plot(v, y, mk, ms=11 if top else 8, color=col, mfc=face, mew=2.2 if top else 1.8)
+            ax.annotate(f'{v:+.2f}' if unit == 'eV' else f'{v:+.0f}', (v, y), xytext=(0, 9), textcoords='offset points',
+                        ha='center', fontsize=13 if top else 11.5, color=INK if top else MUTED)
+        ax.margins(x=0.2)
+        ax.set_xlabel(f'error vs RPA ({unit})' if BASE == 'RPA' else f'vs {BASE} ({unit})', fontsize=13, color=MUTED)
+        ax.text(0, -0.25, f'RPA reference: {trust}', transform=ax.transAxes, fontsize=13, va='top',
+                color=TRUST[trust], fontweight='bold')
+    # left of each row of panels: a small table, one line per functional (name, k-point spacing, relabelling time)
+    XN, XK, XT = -1.27, -0.5, -0.05
+    for ax in axes[:, 0]:
+        tr = ax.get_yaxis_transform()
+        top, mid = max(ypos.values()) + 0.8, len(REST) - 1 + 0.8
+        kw = dict(transform=tr, fontsize=10.5, color=MUTED, fontweight='bold', va='center')
+        ax.text(XN, top, 'CANDIDATES', ha='left', **kw)
+        ax.text(XK, top, 'k (Å⁻¹)', ha='center', **kw)
+        ax.text(XT, top, '◷ TIME', ha='right', **kw)
+        ax.text(XN, mid, 'FOR COMPARISON', ha='left', **kw)
+        for f, y in ypos.items():
+            cand = f in TOP
+            kw = dict(transform=tr, fontsize=13, color=INK if cand else MUTED, va='center')
+            ax.text(XN, y, f.replace('(no dispersion)', 'alone'), ha='left', fontweight='bold' if cand else 'normal', **kw)
+            ax.text(XK, y, SPACING.get(f, ''), ha='center', **kw)
+            if f == 'HSE06+MBD':                                  # the MBD term runs on its own, denser mesh
+                ax.text(XK, y - 0.4, 'MBD term: 0.2', transform=tr, ha='center', va='center', fontsize=10.5, color=MUTED)
+            ax.text(XT, y, COSTLAB.get(f, ''), ha='right', fontweight='bold' if cand else 'normal', **kw)
+        ax.plot([XN, XT], [len(REST) + 0.15] * 2, transform=tr, color=GRID, lw=1.5, clip_on=False)
+    ax = axes.flat[-1]
+    ax.axis('off')
+    ax.text(0, 1.0, ('Black line: RPA\nGrey band: RPA uncertainty' if BASE == 'RPA' else f'Black line: {BASE}\nGrey bar: RPA uncertainty') + '\nNo dot: not computed\n\n'
+                    'k: k-point spacing (Å⁻¹)\n◷: time for all 6,088\nstructures on 20 nodes\n\n'
+                    f'Pie: share of the dataset;\n{sizes[-1] / len(rows_all):.0%} has no reference',
+            fontsize=13, color=MUTED, va='top', linespacing=1.5)
+    fig.subplots_adjust(left=0.168, right=0.985, top=0.76, bottom=0.115, hspace=1.14, wspace=0.17)
+    amo = [err['r²SCAN+rVV10'][k] for k in ref if k.split()[0] in acell]
+    hm = sorted(abs(v) for v in err['HSE06+MBD'].values() if v is not None)
+    r2w = max(abs(v) for v in err['r²SCAN+rVV10'].values() if v is not None)
+    ngood = sum(v <= 50 for v in hm)
+    bd = {k: err['r²SCAN+rVV10'][k] - err[BASE][k] for k in ref} if BASE != 'RPA' else {}
+    head2 = (f'Measured from {BASE} instead of RPA: r²SCAN+rVV10 lies {min(map(abs, bd.values())):.0f} to {max(map(abs, bd.values())):.0f} meV/atom away'
+             if bd else None)
+    fig.text(0.012, 0.975, head2 or 'No candidate matches RPA everywhere', fontsize=25, color=INK, fontweight='bold', va='top')
+    fig.text(0.012, 0.935, f'Same data as the RPA figure; every value is the difference from {BASE} (meV/atom, eV for the defects). RPA appears as a row, with its uncertainty as a grey bar.' if bd else
+             f'HSE06+MBD is within {hm[ngood - 1]:.0f} meV/atom on {ngood} references and {hm[ngood]:.0f} to {hm[-1]:.0f} too high '
+                           f'on the low-density and metallic cells.   r²SCAN+rVV10 is never off by more than {r2w:.0f}.   '
+                           'Error against RPA@PBE, in meV/atom (eV for the defects).', fontsize=14.5, color=MUTED, va='top')
+    # the two defect references carry less weight: faded with a translucent veil, the reasons listed below them
+    p0, p1 = axes[1, 3].get_position(), axes[1, 4].get_position()
+    fig.patches.append(matplotlib.patches.Rectangle(
+        (p0.x0 - 0.008, p0.y0 - 0.33 * p0.height), p1.x1 - p0.x0 + 0.02, 2.04 * p0.height, transform=fig.transFigure,
+        facecolor=BG, alpha=0.4, lw=0, zorder=10))
+    yb, tick = p0.y0 - 0.38 * p0.height, 0.035 * p0.height                    # bracket under both defect panels
+    fig.add_artist(matplotlib.lines.Line2D([p0.x0, p0.x0, p1.x1, p1.x1], [yb + tick, yb, yb, yb + tick], color=MUTED, lw=1.8))
+    fig.text((p0.x0 + p1.x1) / 2, yb - 0.03 * p0.height, 'Both defects: reliable RPA reference hardly affordable', fontsize=14,
+             color=MUTED, va='top', ha='center', fontweight='bold')
+    fig.savefig(F / ('comparison_panels.png' if BASE == 'RPA' else 'comparison_panels_vs_hse06_d3.png'), dpi=170)
 
 # ---- figure: accuracy against cost -----------------------------------------------------------
 # HSE06+D3 and HSE06 without dispersion are taken at the HSE06+MBD cost (the hybrid part dominates)
