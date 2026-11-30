@@ -1,0 +1,7 @@
+cgap6083:optb88_vdw:--kdensity 5 --sigma 0.1 --spin
+cgap460:optb88_vdw:--kdensity 5 --sigma 0.1 --spin
+cgap1050:optb88_vdw:--kdensity 5 --sigma 0.1 --spin
+cgap2779:optb88_vdw:--kdensity 5 --sigma 0.1 --spin
+cgap801:optb88_vdw:--kdensity 5 --sigma 0.1 --spin
+cgap2779:optb88_vdw:--kdensity 5 --sigma 0.1
+cgap801:optb88_vdw:--kdensity 5 --sigma 0.1
