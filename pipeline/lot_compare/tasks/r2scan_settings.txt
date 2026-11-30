@@ -1,0 +1,60 @@
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.02
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.05
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.2
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar algo=All,lmixtau=True --suffix algoall
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar addgrid=True --suffix addgrid
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar encut=800 --suffix e800

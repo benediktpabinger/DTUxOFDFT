@@ -69,6 +69,8 @@ parser.add_argument('--mbd-kdensity', type=float,
                          'half the electronic mesh (6x6x6 -> 3x3x3, 2x2x2 -> 1x1x1), so always set it')
 parser.add_argument('--mbd-shift', type=float,
                     help='libMBD: k-mesh shift (LIBMBD_K_GRID_SHIFT; libMBD default 0.5, 0 is Gamma-centred like VASP)')
+parser.add_argument('--incar', help='settings tests: extra INCAR tags as key=value,key=value (encut=800,addgrid=True); '
+                                    'needs --suffix so the result gets its own name')
 parser.add_argument('--suffix', help='extra tag, e.g. the VASP build when comparing builds')
 args = parser.parse_args()
 
@@ -164,6 +166,15 @@ if args.relax:
         print(f'continuing from {contcar}')
     else:
         atoms.rattle(stdev=0.02, seed=0)
+if args.incar:
+    assert args.suffix, '--incar needs --suffix'
+    import ast
+    for kv in args.incar.split(','):
+        k, v = kv.split('=')
+        try:
+            settings[k.strip().lower()] = ast.literal_eval(v.strip())
+        except (ValueError, SyntaxError):
+            settings[k.strip().lower()] = v.strip()            # plain words such as algo=All
 calc = Vasp(**settings)
 atoms.calc = calc
 
@@ -197,6 +208,14 @@ res = {'cell': args.cell, 'xc': args.xc, 'tag': tag, 'natoms': len(atoms), 'kpts
        'energy': float(energy), 'energy_per_atom': float(energy) / len(atoms),
        'incar': {k: v for k, v in settings.items() if k not in ('directory', 'kpts')},
        'wall_s': time.time() - t0, 'ntasks': calc.int_params.get('ncore')}
+# all three energies VASP prints: the forces are the derivative of the free energy, 'energy' is ASE's default
+# (extrapolated to zero smearing); which one becomes the training label is decided later
+import re as _re
+_o = (workdir / 'OUTCAR').read_text() if (workdir / 'OUTCAR').exists() else ''
+_f = _re.findall(r'free  energy   TOTEN\s*=\s*(-?[\d.]+) eV', _o)
+_e = _re.findall(r'energy  without entropy\s*=\s*(-?[\d.]+)\s+energy\(sigma->0\)\s*=\s*(-?[\d.]+)', _o)
+if _f and _e:
+    res.update(free_energy=float(_f[-1]), energy_without_entropy=float(_e[-1][0]), energy_sigma0=float(_e[-1][1]))
 if os.environ.get('VASP_MODULE'):
     res['vasp_module'] = os.environ['VASP_MODULE']
 if not args.collect and t_pre is not None:
