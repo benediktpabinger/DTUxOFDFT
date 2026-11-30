@@ -1,0 +1,70 @@
+cgap503:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap4625:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap561:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap4546:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap6083:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap801:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap2779:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap1050:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap460:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap1750:r2scan_rvv10:--kdensity 3.4 --sigma 0.1
+cgap503:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap4625:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap561:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap4546:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap6083:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap801:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap2779:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap1050:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap460:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap1750:r2scan_rvv10:--kdensity 2.5 --sigma 0.1
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ismear=-1 --suffix fd
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar ediff=1e-7 --suffix ed7
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar luse_vdw=False --suffix novdw
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --spin
+cgap503:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap4625:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap561:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap4546:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap6083:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap801:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap2779:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap1050:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap460:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
+cgap1750:r2scan_rvv10:--kdensity 5 --sigma 0.1 --incar setups={'C':'_h'},encut=800 --suffix ch_e800
