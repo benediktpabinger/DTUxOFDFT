@@ -1,0 +1,2 @@
+cgap561:scan_rvv10:--kdensity 5 --sigma 0.1
+cgap6083:scan_rvv10:--kdensity 5 --sigma 0.1

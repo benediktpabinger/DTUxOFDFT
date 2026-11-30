@@ -45,6 +45,10 @@ ref = {'Diamond − graphite': (1000 * (tot(D, 300, 450) / 2 - tot(G, 300, 450) 
 for c in ('cgap960', 'cgap1050', 'cgap1351'):                       # added when their RPA has landed
     if (P / f'{c}_k3.json').exists():
         ref[f'{c}'] = (rel(Rp(f'{c}_k3'), 200, 300) + shift, abs(shift))
+# small metallic cells added on 29 Nov: cutoffs to 400 eV, so the 300-400 eV fit directly
+for c, run in (('cgap561', 'cgap561_k8'), ('cgap6083', 'cgap6083_k4')):
+    if (P / f'{run}.json').exists():
+        ref[c] = (rel(Rp(run), 300, 400), abs(rel(Rp(run), 300, 400) - rel(Rp(run), 200, 300)))
 
 # functional tags: (diamond/graphite tag, cgap tag, diamond reference tag for cgap cells)
 FUN = {'PBE': ('pbe_d5', 'pbe_d5_s0.1', 'pbe_d5'),
@@ -53,6 +57,8 @@ FUN = {'PBE': ('pbe_d5', 'pbe_d5_s0.1', 'pbe_d5'),
        'r²SCAN+rVV10': ('r2scan_rvv10_d5', 'r2scan_rvv10_d5_s0.1', 'r2scan_rvv10_d5'),
        'HSE06 (no dispersion)': ('hse06_d3.4', 'hse06_d2.5_s0.1', 'hse06_d3.4'),
        'HSE06+MBD': ('hse06_libmbd_d2.5_mk5_ms0', 'hse06_libmbd_d2.5_s0.1_mk5_ms0', 'hse06_libmbd_d2.5_mk5_ms0')}
+if (R / 'diamond2_scan_rvv10_d5.json').exists():
+    FUN['SCAN+rVV10'] = ('scan_rvv10_d5', 'scan_rvv10_d5_s0.1', 'scan_rvv10_d5')
 if (R / 'diamond2_hse06_d3_d2.5.json').exists():
     FUN['HSE06+D3'] = ('hse06_d3_d2.5', 'hse06_d3_d2.5_s0.1', 'hse06_d3_d2.5')
 
@@ -247,7 +253,7 @@ ntype = lambda *ty: sum(r['config_type'] in ty for r in rows_all)
 near = lambda c: sum(abs(r['rho'] - census[c]['rho']) <= 0.25 for r in am)      # amorphous, similar density
 D64 = Rp('diamond64')
 DEF_TAG = {'PBE': 'pbe_d5', 'optB88-vdW': 'optb88_vdw_d5', 'PBE+MBD': 'pbe_mbd_d5', 'r²SCAN+rVV10': 'r2scan_rvv10_d5',
-           'HSE06+MBD': 'hse06_libmbd_d3.4_mk5_ms0'}
+           'HSE06+D3': 'hse06_d3_d3.4', 'HSE06+MBD': 'hse06_libmbd_d3.4_mk5_ms0'}
 
 
 def defect_err(cell, n):
@@ -261,16 +267,20 @@ PAN = [('Diamond − graphite\n2 and 4 atoms', 'Diamond − graphite', 3, 'solid
         ntype('Diamond', 'Graphite'), 'diamond and graphite cells'),
        ('cgap1383 · 4 atoms\nsearch-found crystal, 3.38 g/cm³', 'cgap1383', 5, 'solid', '4 atoms, fully converged',
         ntype('Crystalline_RSS'), 'structure-search crystals'),
+       ('cgap561 · 4 atoms\nmetallic crystal, 3.04 g/cm³', 'cgap561', 8, 'solid', 'k-mesh and cutoff both checked',
+        ntype('SACADA'), 'known allotropes'),
        ('cgap1750 · 27 atoms\ndense amorphous, 3.49 g/cm³', 'cgap1750', 10, 'solid', 'k-mesh and cutoff both checked',
         near('cgap1750'), 'amorphous at 3.5 ± 0.25 g/cm³'),
        ('cgap960 · 27 atoms\namorphous, 2.27 g/cm³', 'cgap960', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
         near('cgap960'), 'amorphous at 2.3 ± 0.25 g/cm³'),
-       ('cgap1050 · 27 atoms\namorphous, 2.05 g/cm³', 'cgap1050', 15, 'fair', 'one k-mesh, cutoff to 300 eV',
+       ('cgap1050 · 27 atoms\namorphous, 2.05 g/cm³', 'cgap1050', 30, 'rough', 'small gap, no valid k-mesh check',
         near('cgap1050'), 'amorphous at 2.1 ± 0.25 g/cm³'),
        ('cgap1351 · 27 atoms\nlow-density amorphous, 1.79 g/cm³', 'cgap1351', 30, 'fair', 'one k-mesh, long cutoff extrapolation',
         near('cgap1351'), 'amorphous at 1.8 ± 0.25 g/cm³'),
        ('cgap460 · 27 atoms\nlow-density amorphous, 1.50 g/cm³', 'cgap460', 35, 'fair', 'long cutoff extrapolation',
-        near('cgap460'), 'amorphous at 1.5 ± 0.25 g/cm³')]
+        near('cgap460'), 'amorphous at 1.5 ± 0.25 g/cm³'),
+       ('cgap6083 · 8 atoms\nchain-rich, 1.37 g/cm³', 'cgap6083', 65, 'rough', 'k-mesh not converged (65 from 3 to 4)',
+        ntype('LD_iter1'), 'low-density search cells')]
 panels = []
 for title, k, unc, trust, why, n, what in PAN:
     kk = next((x for x in ref if x.startswith(k)), None)
@@ -284,6 +294,8 @@ for title, cell, n, unc, trust, why in (('Vacancy · 63 atoms\nformation energy'
 # panel headers: what kind of structure (large), then which cell and what is special about it (small)
 DESC = {'Diamond': ('Diamond − graphite', 'the two stable crystals\n2 and 4 atoms'),
         'cgap1383': ('Dense crystal', 'from a random structure search\ncgap1383 · 4 atoms · 3.38 g/cm³'),
+        'cgap561': ('Metallic crystal', 'known allotrope, all atoms three-fold\ncgap561 · 4 atoms · 3.04 g/cm³'),
+        'cgap6083': ('Chain-rich cell', 'low density, metallic, half chain-like\ncgap6083 · 8 atoms · 1.37 g/cm³'),
         'cgap1750': ('High density', 'amorphous carbon, diamond-like\ncgap1750 · 27 atoms · 3.49 g/cm³'),
         'cgap960': ('Medium density', 'amorphous carbon\ncgap960 · 27 atoms · 2.27 g/cm³'),
         'cgap1050': ('Medium density', 'amorphous carbon\ncgap1050 · 27 atoms · 2.05 g/cm³'),
@@ -291,7 +303,7 @@ DESC = {'Diamond': ('Diamond − graphite', 'the two stable crystals\n2 and 4 at
         'cgap460': ('Low density', 'amorphous, many chain-like atoms\ncgap460 · 27 atoms · 1.50 g/cm³'),
         'Vacancy': ('Vacancy', 'diamond with one atom removed\n63 atoms · triplet'),
         'Split': ('Split interstitial', 'diamond with one extra atom\n65 atoms · triplet')}
-ICON = {'Diamond': 'pair', 'cgap1383': 'crystal', 'cgap1750': 'high', 'cgap960': 'medium', 'cgap1050': 'medium',
+ICON = {'Diamond': 'pair', 'cgap1383': 'crystal', 'cgap561': 'crystal', 'cgap6083': 'low', 'cgap1750': 'high', 'cgap960': 'medium', 'cgap1050': 'medium',
         'cgap1351': 'low', 'cgap460': 'low', 'Vacancy': 'vacancy', 'Split': 'split'}
 
 
@@ -328,7 +340,9 @@ def icon(a, kind):
 acell = sorted(('cgap460', 'cgap1351', 'cgap1050', 'cgap960', 'cgap1750'), key=lambda c: census[c]['rho'])
 edges = [0] + [(census[a]['rho'] + census[b]['rho']) / 2 for a, b in zip(acell, acell[1:])] + [99]
 SLICE = {'Diamond': (ntype('Diamond', 'Graphite'), 'diamond and\ngraphite cells'),
-         'cgap1383': (ntype('Crystalline_RSS'), 'structure-search\ncrystals')}
+         'cgap1383': (ntype('Crystalline_RSS'), 'structure-search\ncrystals'),
+         'cgap561': (ntype('SACADA'), 'known allotropes\n(SACADA)'),
+         'cgap6083': (ntype('LD_iter1'), 'low-density\nsearch cells')}
 for c, lo, hi in zip(acell, edges, edges[1:]):
     rng = f'below {hi:.2f}' if lo == 0 else f'above {lo:.2f}' if hi == 99 else f'{lo:.2f}–{hi:.2f}'
     SLICE[c] = (sum(lo <= r['rho'] < hi for r in am), f'amorphous\n{rng} g/cm³')
@@ -339,20 +353,20 @@ SLICE['cgap960'] = SLICE['cgap1050'] = (SLICE['cgap960'][0] + SLICE['cgap1050'][
                                         f'amorphous\n{edges[2]:.2f}–{edges[4]:.2f} g/cm³')
 SAME = {'Split': 'Vacancy', 'cgap1351': 'cgap460', 'cgap1050': 'cgap960'}
 SLICE['Vacancy'] = SLICE['Split'] = (ntype('Defects'), 'all defect\nstructures')
-ORDER = ['Diamond', 'cgap1383'] + [c for c in acell[::-1] if c not in SAME] + ['Vacancy']
+ORDER = ['Diamond', 'cgap1383', 'cgap561'] + [c for c in acell[::-1] if c not in SAME] + ['cgap6083', 'Vacancy']
 sizes = [SLICE[k][0] for k in ORDER]
 sizes.append(len(rows_all) - sum(sizes))                  # no reference
 TRUST = {'solid': '#17552b', 'fair': '#8a5a00', 'rough': '#a3301f'}
 # candidates on top, the others below a gap as points of comparison; k-point spacing next to each name
 SPACING = {'r²SCAN+rVV10': '0.2', 'HSE06+D3': '0.4', 'HSE06+MBD': '0.4', 'PBE': '0.2', 'optB88-vdW': '0.2',
-           'PBE+MBD': '0.2', 'HSE06 (no dispersion)': '0.4'}
+           'PBE+MBD': '0.2', 'HSE06 (no dispersion)': '0.4', 'SCAN+rVV10': '0.2'}
 days = lambda h: f'{h / 20 / 24:.1f}' if h / 20 / 24 < 10 else f'{h / 20 / 24:.0f}'    # on 20 nodes
 COSTLAB = {'r²SCAN+rVV10': f'{days(r2["d5"])} days', 'HSE06+D3': f'≈ {days(hse_h)} days',
            'HSE06+MBD': f'{days(hse_h)} days', 'HSE06 (no dispersion)': f'≈ {days(hse_h)} days'}
 TOP = [f for f in ('r²SCAN+rVV10', 'HSE06 (no dispersion)', 'HSE06+D3', 'HSE06+MBD') if f in FUN]
-REST = ['PBE', 'optB88-vdW', 'PBE+MBD']
+REST = [f for f in ('SCAN+rVV10', 'PBE+MBD', 'optB88-vdW', 'PBE') if f in FUN or f in DEF_TAG]
 ypos = {f: len(REST) + 1.3 + len(TOP) - 1 - i for i, f in enumerate(TOP)} | {f: len(REST) - 1 - i for i, f in enumerate(REST)}
-fig, axes = plt.subplots(2, 5, figsize=(19.5, 13.4))
+fig, axes = plt.subplots(2, 6, figsize=(23.4, 13.8))
 for ax, (title, e, unit, unc, trust, why, n, what) in zip(axes.flat, panels):
     head = title.split('\n')[0]
     big, small = next(v for k, v in DESC.items() if head.startswith(k))
@@ -424,14 +438,17 @@ ax.text(0, 1.0, 'Black line: RPA\nGrey band: RPA uncertainty\nNo dot: not comput
                 'k: k-point spacing (Å⁻¹)\n◷: time for all 6,088\nstructures on 20 nodes\n\n'
                 f'Pie: share of the dataset;\n{sizes[-1] / len(rows_all):.0%} has no reference',
         fontsize=13, color=MUTED, va='top', linespacing=1.5)
-fig.subplots_adjust(left=0.2, right=0.972, top=0.76, bottom=0.115, hspace=1.14, wspace=0.16)
+fig.subplots_adjust(left=0.168, right=0.985, top=0.76, bottom=0.115, hspace=1.14, wspace=0.17)
 amo = [err['r²SCAN+rVV10'][k] for k in ref if k.split()[0] in acell]
-fig.text(0.012, 0.975, 'HSE06 with dispersion matches RPA, except on low-density carbon', fontsize=25, color=INK,
-         fontweight='bold', va='top')
-fig.text(0.012, 0.935, f'r²SCAN+rVV10 is {-max(amo):.0f} to {-min(amo):.0f} meV/atom too low on every amorphous reference.   '
+hm = sorted(abs(v) for v in err['HSE06+MBD'].values() if v is not None)
+r2w = max(abs(v) for v in err['r²SCAN+rVV10'].values() if v is not None)
+ngood = sum(v <= 50 for v in hm)
+fig.text(0.012, 0.975, 'No candidate matches RPA everywhere', fontsize=25, color=INK, fontweight='bold', va='top')
+fig.text(0.012, 0.935, f'HSE06+MBD is within {hm[ngood - 1]:.0f} meV/atom on {ngood} references and {hm[ngood]:.0f} to {hm[-1]:.0f} too high '
+                       f'on the low-density and metallic cells.   r²SCAN+rVV10 is never off by more than {r2w:.0f}.   '
                        'Error against RPA@PBE, in meV/atom (eV for the defects).', fontsize=14.5, color=MUTED, va='top')
 # the two defect references carry less weight: faded with a translucent veil, the reasons listed below them
-p0, p1 = axes[1, 2].get_position(), axes[1, 3].get_position()
+p0, p1 = axes[1, 3].get_position(), axes[1, 4].get_position()
 fig.patches.append(matplotlib.patches.Rectangle(
     (p0.x0 - 0.008, p0.y0 - 0.33 * p0.height), p1.x1 - p0.x0 + 0.02, 2.04 * p0.height, transform=fig.transFigure,
     facecolor=BG, alpha=0.4, lw=0, zorder=10))
