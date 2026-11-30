@@ -1,0 +1,1 @@
+{"E_pbe": -198.44139855948828, "natoms": 27, "spinpol": false, "magmom": 0.0, "timings_s": {"pbe_scf": 12.107529640197754, "full_diag": 390.1504113674164}, "ntasks_gs": 32, "nbands": 5153, "E_hf": -29.225097846653853, "E_hf_from": "cgap1351_k3.json"}

@@ -1,0 +1,93 @@
+{
+  "cell": "cgap561",
+  "xc": "pbe_mbd",
+  "tag": "pbe_mbd_d5_s0.1",
+  "natoms": 4,
+  "kpts": [
+    13,
+    13,
+    8
+  ],
+  "spin": false,
+  "relaxed": false,
+  "energy": -31.37369253,
+  "energy_per_atom": -7.8434231325,
+  "incar": {
+    "pp": "PBE",
+    "encut": 600,
+    "prec": "Accurate",
+    "ediff": 1e-06,
+    "ismear": 0,
+    "sigma": 0.1,
+    "ispin": 1,
+    "lreal": false,
+    "ncore": 4,
+    "lwave": false,
+    "lcharg": true,
+    "nelm": 120,
+    "gamma": true,
+    "xc": "PBE",
+    "ivdw": 202,
+    "laechg": true,
+    "lvtot": true
+  },
+  "wall_s": 113.030348777771,
+  "ntasks": 4,
+  "vasp_module": "VASP/6.6.1-foss-2025b-libmbd",
+  "forces": [
+    [
+      2.16700443,
+      -3.54445757,
+      2.69355629
+    ],
+    [
+      0.56940899,
+      4.11630755,
+      -0.21973183
+    ],
+    [
+      -1.40238912,
+      3.51599779,
+      -2.6539127
+    ],
+    [
+      -1.3340243,
+      -4.08784777,
+      0.18008824
+    ]
+  ],
+  "ref_energy": -25.96884591,
+  "ref_forces": [
+    [
+      2.124527,
+      -3.614546,
+      2.716667
+    ],
+    [
+      0.543109,
+      4.17114,
+      -0.199408
+    ],
+    [
+      -1.338672,
+      3.585422,
+      -2.685458
+    ],
+    [
+      -1.328964,
+      -4.142016,
+      0.168199
+    ]
+  ],
+  "config_type": "SACADA",
+  "vacuum": [
+    false,
+    false,
+    false
+  ],
+  "volume": 26.201290144730244,
+  "n_ibz_kpts": 677,
+  "n_fractional": 83,
+  "gap": 0.01159999999999961,
+  "n_scf": 13
+}
