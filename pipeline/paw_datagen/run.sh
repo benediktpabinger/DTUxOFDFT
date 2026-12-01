@@ -44,7 +44,16 @@ OUT=$DATA/paw/vasp_r2scan_rvv10_pw800_fd1mha
 
 # --- lock
 if [ "$PASS" != 1 ] && [ "$PASS" != 2 ]; then echo "REFUSED: pass must be 1 or 2"; exit 2; fi
-if [ $((W * NP)) -gt $CORES ] || [ $((W * NP * 4)) -lt $((CORES * 3)) ]; then
+# LABELONLY=1 (pass 2 on cells whose 11 samples exist, park_label_ready.py): only the label step is left, PySCF on
+# about 2 cores for up to 40 minutes. 16 of them on a 96-core node load it to 35 % and the watchdog stops it, the
+# step starts again, and so on. So they run packed, 2 threads each, e.g. 12 on a 24-core node; no VASP may start.
+LABELONLY=${LABELONLY:-0}; THREADS=$NP
+if [ $LABELONLY = 1 ]; then
+    THREADS=2
+    if [ $PASS != 2 ] || [ $((W * THREADS)) -gt $CORES ] || [ $((W * THREADS * 4)) -lt $((CORES * 3)) ]; then
+        echo "REFUSED: label-only needs pass 2 and workers x 2 threads within 75..100 % of $CORES cores"; exit 2
+    fi
+elif [ $((W * NP)) -gt $CORES ] || [ $((W * NP * 4)) -lt $((CORES * 3)) ]; then
     echo "REFUSED: $W workers x $NP ranks = $((W * NP)) on $CORES cores"; exit 2
 fi
 ME=${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}
@@ -70,7 +79,7 @@ start() {   # <selection> <pass> <workers>
       label.core=$V/oflabels/core_vasp_v2.json
       label.basis=$V/oflabels/bases/vf2.npz
       selection=$1
-      num_processes=$3 pyscf_threads=$NP mem_mb=$((4000 * NP))
+      num_processes=$3 pyscf_threads=$THREADS mem_mb=$((LABELONLY == 1 ? 16000 : 4000 * NP))
       "machine.mpi_omp.launcher=[mpirun,-np,\"$NP\",--bind-to,none]"   # quoted: an integer breaks Popen
       filequeue.retry_failed=true
       machine.mpi_omp.incar.NCORE=2 machine.mpi_omp.incar.KPAR=2
@@ -112,7 +121,8 @@ while alive; do
         fi
     fi
     why=""
-    if [ $ranks -gt $CORES ]; then why="$ranks VASP ranks on $CORES cores"
+    if [ $LABELONLY = 1 ] && [ $ranks -gt 0 ]; then why="VASP started in a label-only job"
+    elif [ $ranks -gt $CORES ]; then why="$ranks VASP ranks on $CORES cores"
     else
         [ $load -gt $((CORES * 110 / 100)) ] && hi=$((hi + 1)) || hi=0
         [ $t -gt $GRACE ] && [ $load -lt $((CORES * 70 / 100)) ] && lo=$((lo + 1)) || lo=0
