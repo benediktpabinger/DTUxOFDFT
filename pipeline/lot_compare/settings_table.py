@@ -15,6 +15,8 @@ VARIANTS = {
     'd5_s0.1': ('smearing 0.1 eV', 'd5_s0.02'),
     'd5_s0.2': ('smearing 0.2 eV', 'd5_s0.02'),
     'd5_s0.1_fd': ('Fermi-Dirac 0.1 eV', 'd5_s0.02'),
+    'd5_s0.1  ': ('smearing 0.1 vs 0.05 eV, all cells', 'd5'),
+    'd5_s0.2 ': ('smearing 0.2 vs 0.05 eV, all cells', 'd5'),
     'd2.5_s0.1': ('k-spacing 0.4', 'd10_s0.1'),
     'd3.4_s0.1': ('k-spacing 0.3', 'd10_s0.1'),
     'd5_s0.1 ': ('k-spacing 0.2', 'd10_s0.1'),
@@ -63,7 +65,7 @@ for tag, (label, ref) in VARIANTS.items():
         if v:
             med[k] = v[len(v) // 2]
     table[label] = dict(tag=tag, ref=ref, n=len(rows), worst=worst, median=med, rows=rows)
-    print(f"{label:20s} n={len(rows):2d}  |dE| {worst['dE'][0]:7.2f} ({worst['dE'][1]:8s})  "
+    print(f"{label:34s} n={len(rows):2d}  |dE| {worst['dE'][0]:7.2f} ({worst['dE'][1]:8s})  "
           f"F rms {worst['f_rms'][0]:.3f} ({worst['f_rms'][1]:8s})  F max {worst['f_max'][0]:.3f}  "
           f"SCF x{med.get('scf', float('nan')):.2f}  time x{med.get('time', float('nan')):.2f}")
 
