@@ -1,0 +1,474 @@
+{
+ "n_old": 6088,
+ "n_new": 6088,
+ "same_geometry_same_order": 6023,
+ "label_change": {
+  "Amorphous_Bulk": {
+   "n": 3053,
+   "dE_median": 0.6402385937498423,
+   "dE_p5": -0.16163152777721734,
+   "dE_p95": 1.3010245624995422,
+   "dE_absmax": 2.7842968750002584,
+   "dE_absmax_index": 701,
+   "dE_absmax_natoms": 64,
+   "f_rms_median": 0.004151015062512886,
+   "f_rms_max": 0.016004615168371338
+  },
+  "Amorphous_Surfaces": {
+   "n": 20,
+   "dE_median": 1.018212760416203,
+   "dE_p5": 0.5493520156249154,
+   "dE_p95": 1.1681397013883081,
+   "dE_absmax": 1.2001455092592583,
+   "dE_absmax_index": 4792,
+   "dE_absmax_natoms": 216,
+   "f_rms_median": 0.003685702813145257,
+   "f_rms_max": 0.004807337740008733
+  },
+  "Crystalline_Bulk": {
+   "n": 78,
+   "dE_median": 0.1870212499999191,
+   "dE_p5": -1.1408456250000754,
+   "dE_p95": 0.6437559375002786,
+   "dE_absmax": 1.3441037500001585,
+   "dE_absmax_index": 1433,
+   "dE_absmax_natoms": 8,
+   "f_rms_median": 0.006970903955083046,
+   "f_rms_max": 0.025370005705083423
+  },
+  "Crystalline_RSS": {
+   "n": 483,
+   "dE_median": -2.8204100000005874,
+   "dE_p5": -56.84759270833399,
+   "dE_p95": -0.11813325000007452,
+   "dE_absmax": 191.61446249999958,
+   "dE_absmax_index": 259,
+   "dE_absmax_natoms": 4,
+   "f_rms_median": 0.02766289415598854,
+   "f_rms_max": 0.499801531706055
+  },
+  "Defects": {
+   "n": 501,
+   "dE_median": -0.886045000000261,
+   "dE_p5": -4.358154193548745,
+   "dE_p95": 9.011502500000132,
+   "dE_absmax": 18.38644235294182,
+   "dE_absmax_index": 833,
+   "dE_absmax_natoms": 170,
+   "f_rms_median": 0.049297209158022555,
+   "f_rms_max": 0.37381941956266423
+  },
+  "Diamond": {
+   "n": 164,
+   "dE_median": -0.8014693749998081,
+   "dE_p5": -1.3301813749994729,
+   "dE_p95": 0.025616999999833447,
+   "dE_absmax": 1.582903750000142,
+   "dE_absmax_index": 724,
+   "dE_absmax_natoms": 8,
+   "f_rms_median": 0.0008089052549021751,
+   "f_rms_max": 0.0029859612916055623
+  },
+  "Dimer": {
+   "n": 26,
+   "dE_median": 35.87666750000001,
+   "dE_p5": 24.03406249999984,
+   "dE_p95": 89.52337500000002,
+   "dE_absmax": 91.38361500000003,
+   "dE_absmax_index": 4395,
+   "dE_absmax_natoms": 2,
+   "f_rms_median": 0.007856674839175487,
+   "f_rms_max": 0.027501710568675543
+  },
+  "Fullerenes": {
+   "n": 272,
+   "dE_median": -0.964928786549749,
+   "dE_p5": -2.699652937134744,
+   "dE_p95": 1.620902428125202,
+   "dE_absmax": 15.965726785713587,
+   "dE_absmax_index": 3277,
+   "dE_absmax_natoms": 28,
+   "f_rms_median": 0.022542179307973843,
+   "f_rms_max": 0.5514674745537227
+  },
+  "Graphene": {
+   "n": 2,
+   "dE_median": 2.287393350000002,
+   "dE_p5": 2.2248181950003527,
+   "dE_p95": 2.3499685049996515,
+   "dE_absmax": 2.3569212999996125,
+   "dE_absmax_index": 330,
+   "dE_absmax_natoms": 200,
+   "f_rms_median": 0.0027709911170526783,
+   "f_rms_max": 0.004966781508756659
+  },
+  "Graphite": {
+   "n": 167,
+   "dE_median": 0.32294069444402695,
+   "dE_p5": -0.42862604166755447,
+   "dE_p95": 1.7498572222224735,
+   "dE_absmax": 2.7537272222212374,
+   "dE_absmax_index": 1413,
+   "dE_absmax_natoms": 72,
+   "f_rms_median": 0.0096446947683028,
+   "f_rms_max": 0.024696187368892238
+  },
+  "LD_iter1": {
+   "n": 72,
+   "dE_median": 2.954903310185812,
+   "dE_p5": 0.5403800624999011,
+   "dE_p95": 13.45216545138876,
+   "dE_absmax": 36.57384699074155,
+   "dE_absmax_index": 6049,
+   "dE_absmax_natoms": 216,
+   "f_rms_median": 0.04672299160103571,
+   "f_rms_max": 0.5181113387565013
+  },
+  "Liquid": {
+   "n": 6,
+   "dE_median": -1.3591206249996217,
+   "dE_p5": -2.7427941087962733,
+   "dE_p95": -1.117517442129878,
+   "dE_absmax": 2.8788642129629554,
+   "dE_absmax_index": 3329,
+   "dE_absmax_natoms": 216,
+   "f_rms_median": 0.027917124571404377,
+   "f_rms_max": 0.04019068311180459
+  },
+  "Liquid_Interface": {
+   "n": 17,
+   "dE_median": -0.8997053703707378,
+   "dE_p5": -1.1938630833332842,
+   "dE_p95": -0.311017009258834,
+   "dE_absmax": 1.3093226388889434,
+   "dE_absmax_index": 3420,
+   "dE_absmax_natoms": 216,
+   "f_rms_median": 0.02632248697725585,
+   "f_rms_max": 0.061394301540416876
+  },
+  "Nanotubes": {
+   "n": 138,
+   "dE_median": -1.2321592741935476,
+   "dE_p5": -4.8305495750000205,
+   "dE_p95": 5.9178592788465805,
+   "dE_absmax": 88.80922999999967,
+   "dE_absmax_index": 23,
+   "dE_absmax_natoms": 20,
+   "f_rms_median": 0.07326667837552522,
+   "f_rms_max": 0.34284992217452526
+  },
+  "SACADA": {
+   "n": 755,
+   "dE_median": -1.5521641666656667,
+   "dE_p5": -37.82703454166661,
+   "dE_p95": 3.827880044871174,
+   "dE_absmax": 154.76918833333403,
+   "dE_absmax_index": 32,
+   "dE_absmax_natoms": 6,
+   "f_rms_median": 0.02305379355334886,
+   "f_rms_max": 0.6590156737966296
+  },
+  "Single_Atom": {
+   "n": 1,
+   "dE_median": 77.69012000000008,
+   "dE_p5": 77.69012000000008,
+   "dE_p95": 77.69012000000008,
+   "dE_absmax": 77.69012000000008,
+   "dE_absmax_index": 4782,
+   "dE_absmax_natoms": 1,
+   "f_rms_median": 0.0,
+   "f_rms_max": 0.0
+  },
+  "Surfaces": {
+   "n": 268,
+   "dE_median": 4.47256807870415,
+   "dE_p5": -0.5278426427078147,
+   "dE_p95": 14.062780656249645,
+   "dE_absmax": 29.38407229166747,
+   "dE_absmax_index": 2810,
+   "dE_absmax_natoms": 96,
+   "f_rms_median": 0.10500890597400775,
+   "f_rms_max": 0.29857273526418776
+  }
+ },
+ "all": {
+  "n": 6023,
+  "dE_median": 0.37829499999997296,
+  "dE_std": 11.106117807965491,
+  "n_abs_gt_10": 287,
+  "n_abs_gt_50": 99,
+  "n_abs_gt_200": 0
+ },
+ "largest": [
+  {
+   "index": 259,
+   "natoms": 4,
+   "dE": -191.61446249999958,
+   "f_rms": 0.2674274306409948,
+   "type": "Crystalline_RSS"
+  },
+  {
+   "index": 3505,
+   "natoms": 18,
+   "dE": -180.59621611111095,
+   "f_rms": 0.4848181062672588,
+   "type": "Crystalline_RSS"
+  },
+  {
+   "index": 32,
+   "natoms": 6,
+   "dE": -154.76918833333403,
+   "f_rms": 0.6590156737966296,
+   "type": "SACADA"
+  },
+  {
+   "index": 828,
+   "natoms": 4,
+   "dE": -144.57215749999986,
+   "f_rms": 0.499801531706055,
+   "type": "Crystalline_RSS"
+  },
+  {
+   "index": 900,
+   "natoms": 8,
+   "dE": -144.54409375000043,
+   "f_rms": 0.12325508228896459,
+   "type": "SACADA"
+  },
+  {
+   "index": 274,
+   "natoms": 6,
+   "dE": -115.1057533333327,
+   "f_rms": 0.08007308023225196,
+   "type": "SACADA"
+  },
+  {
+   "index": 1216,
+   "natoms": 12,
+   "dE": -108.22709583333297,
+   "f_rms": 0.11062354735684382,
+   "type": "SACADA"
+  },
+  {
+   "index": 980,
+   "natoms": 6,
+   "dE": -107.27268666666725,
+   "f_rms": 0.13003168960697098,
+   "type": "SACADA"
+  },
+  {
+   "index": 93,
+   "natoms": 12,
+   "dE": -91.80608083333296,
+   "f_rms": 0.26505701622611394,
+   "type": "SACADA"
+  },
+  {
+   "index": 4395,
+   "natoms": 2,
+   "dE": 91.38361500000003,
+   "f_rms": 0.0,
+   "type": "Dimer"
+  },
+  {
+   "index": 4394,
+   "natoms": 2,
+   "dE": 90.28802000000002,
+   "f_rms": 0.006909768436180283,
+   "type": "Dimer"
+  },
+  {
+   "index": 23,
+   "natoms": 20,
+   "dE": 88.80922999999967,
+   "f_rms": 0.23018466671678278,
+   "type": "Nanotubes"
+  },
+  {
+   "index": 4393,
+   "natoms": 2,
+   "dE": 87.22944,
+   "f_rms": 0.012559856734534568,
+   "type": "Dimer"
+  },
+  {
+   "index": 3423,
+   "natoms": 8,
+   "dE": -86.83358250000062,
+   "f_rms": 0.16285883046805538,
+   "type": "SACADA"
+  },
+  {
+   "index": 3770,
+   "natoms": 24,
+   "dE": -85.07887083333425,
+   "f_rms": 0.317916159125006,
+   "type": "Crystalline_RSS"
+  }
+ ],
+ "kpoints_total": {
+  "Amorphous_Bulk": {
+   "n": 3053,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.17145598092835876,
+   "spacing_p5": 0.15230436201921532,
+   "spacing_p95": 0.18650299889679078,
+   "spacing_max": 0.18847652308655585
+  },
+  "Amorphous_Surfaces": {
+   "n": 313,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.2789131129012392,
+   "spacing_p5": 0.20079790468084002,
+   "spacing_p95": 0.2789131129012392,
+   "spacing_max": 0.2789131129012392
+  },
+  "Crystalline_Bulk": {
+   "n": 348,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.18402874134324496,
+   "spacing_p5": 0.17354034015348957,
+   "spacing_p95": 0.18784231073821706,
+   "spacing_max": 0.18848404521434925
+  },
+  "Crystalline_RSS": {
+   "n": 1921,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.5010514599026783,
+   "spacing_p5": 0.28488763939030687,
+   "spacing_p95": 0.8455356908632555,
+   "spacing_max": 0.9631658916559811
+  },
+  "Defects": {
+   "n": 3045,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.3141592653589793,
+   "spacing_p5": 0.19626812496709697,
+   "spacing_p95": 0.4155716989307028,
+   "spacing_max": 0.4798411055050797
+  },
+  "Diamond": {
+   "n": 270,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.19822164586870689,
+   "spacing_p5": 0.17486095086680623,
+   "spacing_p95": 0.22385320181097043,
+   "spacing_max": 0.22385320181097043
+  },
+  "Dimer": {
+   "n": 30,
+   "no_field": 0,
+   "gamma_only": 30,
+   "spacing_median": 0.6283185307179586,
+   "spacing_p5": 0.6283185307179586,
+   "spacing_p95": 0.6283185307179586,
+   "spacing_max": 0.6283185307179586
+  },
+  "Fullerenes": {
+   "n": 2687,
+   "no_field": 0,
+   "gamma_only": 2687,
+   "spacing_median": 0.3044621460086052,
+   "spacing_p5": 0.3020616944944756,
+   "spacing_p95": 0.6917111734771487,
+   "spacing_max": 0.8193395073231882
+  },
+  "Graphene": {
+   "n": 404,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.38058037960241314,
+   "spacing_p5": 0.2533542462572414,
+   "spacing_p95": 0.38058037960241314,
+   "spacing_max": 0.38058037960241314
+  },
+  "Graphite": {
+   "n": 160,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.485009065653404,
+   "spacing_p5": 0.3141592653589793,
+   "spacing_p95": 0.49985628222977607,
+   "spacing_max": 0.49985628222977607
+  },
+  "Graphite_Layer_Sep": {
+   "n": 74,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.3141592653589793,
+   "spacing_p5": 0.3141592653589793,
+   "spacing_p95": 0.3141592653589793,
+   "spacing_max": 0.3141592653589793
+  },
+  "LD_Iter1": {
+   "n": 66,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.22100546279210645,
+   "spacing_p5": 0.1930673951321161,
+   "spacing_p95": 0.490231126447625,
+   "spacing_max": 0.490231126447625
+  },
+  "Liquid": {
+   "n": 513,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.29333264739400494,
+   "spacing_p5": 0.29333264739400494,
+   "spacing_p95": 0.32589092003634645,
+   "spacing_max": 0.39106910420588487
+  },
+  "Liquid_Interface": {
+   "n": 106,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.17177028642608017,
+   "spacing_p5": 0.17177028642608017,
+   "spacing_p95": 0.17177028642608017,
+   "spacing_max": 0.17177028642608017
+  },
+  "Nanotubes": {
+   "n": 1225,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.3141592653589793,
+   "spacing_p5": 0.3141592653589793,
+   "spacing_p95": 0.510828073754438,
+   "spacing_max": 0.520519037957053
+  },
+  "SACADA": {
+   "n": 2769,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.37624167257193625,
+   "spacing_p5": 0.14806869285283858,
+   "spacing_p95": 0.8307135897164825,
+   "spacing_max": 0.9645431969765973
+  },
+  "Single_Atom": {
+   "n": 1,
+   "no_field": 0,
+   "gamma_only": 1,
+   "spacing_median": 0.25132741228718347,
+   "spacing_p5": 0.25132741228718347,
+   "spacing_p95": 0.25132741228718347,
+   "spacing_max": 0.25132741228718347
+  },
+  "Surfaces": {
+   "n": 540,
+   "no_field": 0,
+   "gamma_only": 0,
+   "spacing_median": 0.43553064263295393,
+   "spacing_p5": 0.18722244657865272,
+   "spacing_p95": 0.7197616516615148,
+   "spacing_max": 0.7197616516615148
+  }
+ },
+ "n_total": 17525
+}
