@@ -18,6 +18,9 @@
 #     start while another paw job runs with a different rank count, and when workers x ranks is not 73..96.
 #   - Watchdog: once a minute; more VASP ranks than cores, or a 1-minute load above 110 % for 3 minutes or below 70 %
 #     for 6 minutes (the queue has run dry), ends the job itself (SIGTERM: the datagen hands its tasks back).
+#     Pass 2: below 70 % for 20 minutes or below 45 % for 6 minutes. Its PySCF steps do not fill their threads and
+#     the 16 workers of a fresh node reach them together (load 50-65 % for 10-15 minutes), so the pass-1 rule stopped
+#     14 of 15 nodes in the night of 2026-12-01.
 source /etc/profile
 module purge
 module use /home/modules/energy/modules/all
@@ -67,7 +70,8 @@ PID=$!
 
 # --- watchdog
 (
-    hi=0; lo=0; t=0
+    hi=0; lo=0; vlo=0; t=0
+    [ $PASS = 2 ] && LOMIN=20 || LOMIN=6
     while kill -0 $PID 2>/dev/null; do
         sleep 60; t=$((t + 1))
         load=$(cut -d' ' -f1 /proc/loadavg); load=${load%.*}
@@ -77,9 +81,11 @@ PID=$!
         else
             [ $load -gt $((CORES * 110 / 100)) ] && hi=$((hi + 1)) || hi=0
             [ $t -gt 5 ] && [ $load -lt $((CORES * 70 / 100)) ] && lo=$((lo + 1)) || lo=0
+            [ $t -gt 5 ] && [ $load -lt $((CORES * 45 / 100)) ] && vlo=$((vlo + 1)) || vlo=0
             why=""
             [ $hi -ge 3 ] && why="load $load above 110 % for 3 minutes"
-            [ $lo -ge 6 ] && why="load $load below 70 % for 6 minutes"
+            [ $lo -ge $LOMIN ] && why="load $load below 70 % for $LOMIN minutes"
+            [ $vlo -ge 6 ] && why="load $load below 45 % for 6 minutes"
         fi
         if [ -n "$why" ]; then
             echo "WATCHDOG STOP $(date +%H:%M): $why"
