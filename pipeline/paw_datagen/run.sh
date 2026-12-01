@@ -21,6 +21,8 @@
 #     Pass 2: below 70 % for 20 minutes or below 45 % for 6 minutes. Its PySCF steps do not fill their threads and
 #     the 16 workers of a fresh node reach them together (load 50-65 % for 10-15 minutes), so the pass-1 rule stopped
 #     14 of 15 nodes in the night of 2026-12-01.
+#     On large cells that first PySCF step (whitening) takes over 25 minutes, so in pass 2 the 70 % rule only
+#     counts after 45 minutes; the 45 % rule holds from minute 5.
 source /etc/profile
 module purge
 module use /home/modules/energy/modules/all
@@ -72,6 +74,7 @@ PID=$!
 (
     hi=0; lo=0; vlo=0; t=0
     [ $PASS = 2 ] && LOMIN=20 || LOMIN=6
+    [ $PASS = 2 ] && GRACE=45 || GRACE=5     # minutes before the 70 % rule counts
     while kill -0 $PID 2>/dev/null; do
         sleep 60; t=$((t + 1))
         load=$(cut -d' ' -f1 /proc/loadavg); load=${load%.*}
@@ -80,7 +83,7 @@ PID=$!
         if [ $ranks -gt $CORES ]; then why="$ranks VASP ranks on $CORES cores"
         else
             [ $load -gt $((CORES * 110 / 100)) ] && hi=$((hi + 1)) || hi=0
-            [ $t -gt 5 ] && [ $load -lt $((CORES * 70 / 100)) ] && lo=$((lo + 1)) || lo=0
+            [ $t -gt $GRACE ] && [ $load -lt $((CORES * 70 / 100)) ] && lo=$((lo + 1)) || lo=0
             [ $t -gt 5 ] && [ $load -lt $((CORES * 45 / 100)) ] && vlo=$((vlo + 1)) || vlo=0
             why=""
             [ $hi -ge 3 ] && why="load $load above 110 % for 3 minutes"
