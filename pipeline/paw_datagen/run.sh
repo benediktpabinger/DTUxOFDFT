@@ -85,7 +85,7 @@ start $SEL $PASS $W
 
 # --- watchdog and top-up
 alive() { local p; for p in "${PIDS[@]}"; do kill -0 $p 2>/dev/null && return 0; done; return 1; }
-hi=0; lo=0; vlo=0; t=0; fl=0; nfill=0
+hi=0; lo=0; vlo=0; t=0; fl=0; nfill=0; tfill=-10; declare -A IDLE
 if [ $PASS = 2 ] || [ -n "$FILLSEL" ]; then LOMIN=20; else LOMIN=6; fi
 [ $PASS = 2 ] && GRACE=45 || GRACE=5     # minutes before the 70 % rule counts
 while alive; do
@@ -93,12 +93,19 @@ while alive; do
     load=$(cut -d' ' -f1 /proc/loadavg); load=${load%.*}
     ranks=$(pgrep -c -u $USER -x vasp_std_omp)
     busy=0; for p in "${PIDS[@]}"; do busy=$((busy + $(pgrep -c -P $p))); done     # one child step per busy worker
+    # a top-up process without a running step for 3 minutes holds workers that may claim tasks later (102 ranks on
+    # 96 cores on 2026-12-01): end it
+    for p in "${PIDS[@]:1}"; do
+        kill -0 $p 2>/dev/null || continue
+        [ $(pgrep -c -P $p) = 0 ] && IDLE[$p]=$((${IDLE[$p]:-0} + 1)) || IDLE[$p]=0
+        [ ${IDLE[$p]} -ge 3 ] && { echo "top-up process $p idle, ended"; kill -TERM $p; }
+    done
     [ $((t % 5)) = 0 ] && echo "watchdog $(date +%H:%M) load $load ranks $ranks busy $busy"
     if [ -n "$FILLSEL" ] && [ $t -gt 5 ] && [ $nfill -lt 40 ]; then
         waiting=$(find $FILLQ/todo -type f 2>/dev/null | wc -l)
-        [ $((W - busy)) -ge 2 ] && [ $waiting -gt 0 ] && fl=$((fl + 1)) || fl=0
+        [ $((W - busy)) -ge 2 ] && [ $waiting -gt 0 ] && [ $((t - tfill)) -ge 6 ] && fl=$((fl + 1)) || fl=0
         if [ $fl -ge 4 ]; then
-            nfill=$((nfill + 1)); fl=0
+            nfill=$((nfill + 1)); fl=0; tfill=$t
             echo "top-up $(date +%H:%M): $busy of $W workers busy, $waiting waiting"
             n=$((W - busy)); [ $n -gt $waiting ] && n=$waiting
             start $FILLSEL $FILLPASS $n
