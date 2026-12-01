@@ -34,6 +34,8 @@ module use /home/modules/energy/modules/all
 module load foss/2025b
 SEL=$(realpath $1); PASS=$2; NPERT=${3:-10}; W=${4:-16}; NP=${5:-6}
 FILLSEL=${6:+$(realpath $6)}; FILLPASS=${7:-2}
+# file queue of the top-up selection (datagen's naming), to top up only while it has waiting tasks
+qdir() { [ $2 = 1 ] && echo $OUT/queues/gs_vf2_$(basename $1 .txt) || echo $OUT/queues/whiten_v4f4_n${NPERT}_vf2_$(basename $1 .txt)_noscf; }
 CORES=$SLURM_NTASKS
 ROOT=$HOME/opt/paw_datagen
 V=$ROOT/vasp.6.5.1
@@ -79,6 +81,7 @@ start() {   # <selection> <pass> <workers>
     PIDS+=($!)
 }
 start $SEL $PASS $W
+[ -n "$FILLSEL" ] && FILLQ=$(qdir $FILLSEL $FILLPASS)
 
 # --- watchdog and top-up
 alive() { local p; for p in "${PIDS[@]}"; do kill -0 $p 2>/dev/null && return 0; done; return 1; }
@@ -91,12 +94,14 @@ while alive; do
     ranks=$(pgrep -c -u $USER -x vasp_std_omp)
     busy=0; for p in "${PIDS[@]}"; do busy=$((busy + $(pgrep -c -P $p))); done     # one child step per busy worker
     [ $((t % 5)) = 0 ] && echo "watchdog $(date +%H:%M) load $load ranks $ranks busy $busy"
-    if [ -n "$FILLSEL" ] && [ $t -gt 5 ] && [ $nfill -lt 8 ]; then
-        [ $((W - busy)) -ge 2 ] && fl=$((fl + 1)) || fl=0
+    if [ -n "$FILLSEL" ] && [ $t -gt 5 ] && [ $nfill -lt 40 ]; then
+        waiting=$(find $FILLQ/todo -type f 2>/dev/null | wc -l)
+        [ $((W - busy)) -ge 2 ] && [ $waiting -gt 0 ] && fl=$((fl + 1)) || fl=0
         if [ $fl -ge 4 ]; then
             nfill=$((nfill + 1)); fl=0
-            echo "top-up $(date +%H:%M): $busy of $W workers busy"
-            start $FILLSEL $FILLPASS $((W - busy))
+            echo "top-up $(date +%H:%M): $busy of $W workers busy, $waiting waiting"
+            n=$((W - busy)); [ $n -gt $waiting ] && n=$waiting
+            start $FILLSEL $FILLPASS $n
         fi
     fi
     why=""
