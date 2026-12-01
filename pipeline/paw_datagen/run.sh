@@ -95,7 +95,10 @@ start $SEL $PASS $W
 # --- watchdog and top-up
 alive() { local p; for p in "${PIDS[@]}"; do kill -0 $p 2>/dev/null && return 0; done; return 1; }
 hi=0; lo=0; vlo=0; t=0; fl=0; nfill=0; tfill=-10; declare -A IDLE
-if [ $PASS = 2 ] || [ -n "$FILLSEL" ]; then LOMIN=20; else LOMIN=6; fi
+# pass 2 on the large cells runs at 55-75 % with every worker busy (whitening and label steps on about 2 cores), so
+# the 70 % rule stopped full, productive nodes about once an hour (night of 2026-12-02): 50 % for 30 minutes, or
+# 35 % for 10 minutes, in pass 2 and with a top-up; pass 1 alone keeps 70 % for 6 minutes and 45 % for 6 minutes
+if [ $PASS = 2 ] || [ -n "$FILLSEL" ]; then LOPCT=50; LOMIN=30; VLOPCT=35; VLOMIN=10; else LOPCT=70; LOMIN=6; VLOPCT=45; VLOMIN=6; fi
 [ $PASS = 2 ] && GRACE=45 || GRACE=5     # minutes before the 70 % rule counts
 while alive; do
     sleep 60; t=$((t + 1))
@@ -125,11 +128,11 @@ while alive; do
     elif [ $ranks -gt $CORES ]; then why="$ranks VASP ranks on $CORES cores"
     else
         [ $load -gt $((CORES * 110 / 100)) ] && hi=$((hi + 1)) || hi=0
-        [ $t -gt $GRACE ] && [ $load -lt $((CORES * 70 / 100)) ] && lo=$((lo + 1)) || lo=0
-        [ $t -gt 5 ] && [ $load -lt $((CORES * 45 / 100)) ] && vlo=$((vlo + 1)) || vlo=0
+        [ $t -gt $GRACE ] && [ $load -lt $((CORES * LOPCT / 100)) ] && lo=$((lo + 1)) || lo=0
+        [ $t -gt 5 ] && [ $load -lt $((CORES * VLOPCT / 100)) ] && vlo=$((vlo + 1)) || vlo=0
         [ $hi -ge 3 ] && why="load $load above 110 % for 3 minutes"
-        [ $lo -ge $LOMIN ] && why="load $load below 70 % for $LOMIN minutes"
-        [ $vlo -ge 6 ] && why="load $load below 45 % for 6 minutes"
+        [ $lo -ge $LOMIN ] && why="load $load below $LOPCT % for $LOMIN minutes"
+        [ $vlo -ge $VLOMIN ] && why="load $load below $VLOPCT % for $VLOMIN minutes"
     fi
     if [ -n "$why" ]; then
         echo "WATCHDOG STOP $(date +%H:%M): $why"
