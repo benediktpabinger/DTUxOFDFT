@@ -77,7 +77,9 @@ fi
 
 export TMPDIR=$(mktemp -d -p $([ -d /scratch/$USER ] && echo /scratch/$USER || echo /tmp) paw_XXXXXX)
 trap 'rm -rf $TMPDIR' EXIT
-export OMP_NUM_THREADS=1
+# PYTHREADS: threads of the datagen's own Python steps that do not take pyscf_threads (vasp_side replay prepares
+# the perturbations with PySCF on one thread otherwise: an hour on a 56-atom cell). VASP keeps the 1 of its settings.
+export OMP_NUM_THREADS=${PYTHREADS:-1}
 cd $CODE
 PIDS=()
 start() {   # <selection> <pass> <workers>
@@ -108,7 +110,9 @@ hi=0; lo=0; vlo=0; t=0; fl=0; nfill=0; tfill=-10; declare -A IDLE
 # pass 2 on the large cells runs at 55-75 % with every worker busy (whitening and label steps on about 2 cores), so
 # the 70 % rule stopped full, productive nodes about once an hour (night of 2026-12-02): 50 % for 30 minutes, or
 # 35 % for 10 minutes, in pass 2 and with a top-up; pass 1 alone keeps 70 % for 6 minutes and 45 % for 6 minutes
-if [ $PASS = 2 ] || [ -n "$FILLSEL" ]; then LOPCT=50; LOMIN=30; VLOPCT=35; VLOMIN=10; else LOPCT=70; LOMIN=6; VLOPCT=45; VLOMIN=6; fi
+# LONGPY=1: pass 1 on the 54-64 atom cells of batch 2, whose label step runs an hour partly on few cores (the
+# pass-1 rule stopped the first test node at load 53 with seven of eight workers busy, 2026-12-02)
+if [ $PASS = 2 ] || [ -n "$FILLSEL" ] || [ "${LONGPY:-0}" = 1 ]; then LOPCT=50; LOMIN=30; VLOPCT=35; VLOMIN=10; else LOPCT=70; LOMIN=6; VLOPCT=45; VLOMIN=6; fi
 [ $PASS = 2 ] && GRACE=45 || GRACE=5     # minutes before the 70 % rule counts
 while alive; do
     sleep 60; t=$((t + 1))
