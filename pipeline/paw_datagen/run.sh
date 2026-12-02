@@ -147,4 +147,5 @@ while alive; do
     fi
 done
 wait
+python3 $HOME/OFDFT/pipeline/paw_datagen/ledger.py > /dev/null     # one row per structure, rebuilt from disk
 echo "=== end  $(date)"
