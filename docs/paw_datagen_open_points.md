@@ -1,0 +1,54 @@
+# PAW data generation: open points
+
+Running list of loose ends, questions for Marc and decisions taken. New items go at the end of their section with the
+date; resolved items move to the last section with what was decided. Numbers are from `results/paw_datagen/ledger.csv`
+on the date given.
+
+## Questions for Marc
+
+1. **k-points not converged (2026-12-02).** 27 of our 263 batch-1 structures still differ by more than the ladder's
+   1 meV/atom between the two densest meshes (median 2.3, largest 29 meV/atom): 7 crystalline bulk, 7 defects,
+   6 SACADA, 5 nanotubes, 2 crystalline RSS. The tool keeps the densest mesh and records the error
+   (`kmesh_err_mev_atom`). 19 of them are complete and in the export. Keep as they are, recompute finer, or leave out?
+2. **C2 dimer (2026-12-01).** `gap20_08956_Dimer` (overlap structure): the ground state without symmetry stalls at a
+   residual of about 1e-5 against 1e-8 and fails after 500 iterations. Other recipe, or drop it?
+3. **Two fullerenes (2026-12-02).** `gap20_10057_Fullerenes` (32 atoms) and `gap20_10532_Fullerenes` (40 atoms), grid
+   192^3, Gamma only: 63 to 69 SCF iterations in 7 hours on 6 cores, never finished; every restart starts over.
+   Would need a node each (KPAR=1, more ranks), which conflicts with the shared `settings_vasp.json` while other jobs
+   use the folder. Worth it?
+4. **Names of batch 1 (2026-12-02).** Our batch-1 folders are named after `gap20_id` in his fit500 `index.csv` (the
+   `frame` number), not after the training-set index that his guide prescribes and that batch 2 uses. Which names
+   does his half of batch 1 use? It matters twice: 11 names occur in both batches for different structures, and the
+   perturbation seed is derived from the name, so overlap samples match one to one only with identical names.
+   Nothing is renamed until he answers.
+5. **Slow Python steps on 54-64 atom cells (2026-12-02).** Measured on batch 2 with 12 cores per structure:
+   ground-state label 43 to 77 min, choosing the perturbations (whiten) 85 min and more, preparing the perturbations
+   in `vasp_side replay` about 63 min, final label 53 min; VASP in comparison 26 to 55 min for the k-ladder and ground
+   state, 3 min for the zero replay, 6 min per perturbation. Is that what he sees? Any faster setting?
+6. **One thread in `vasp_side replay` (2026-12-02).** The preparation of the perturbations (`perturbation_terms`) runs
+   on one thread here because the job exports `OMP_NUM_THREADS=1` as his guide recommends. Does he export it in his
+   own job scripts? Is it safe to give that process more threads? We keep 1 until he says so.
+7. **Launcher under SLURM (2026-12-02).** His guide suggests the launcher without `-np` under SLURM; with our
+   whole-node jobs that would give every structure all 96 ranks. We keep `-np` explicit.
+8. **Full output for storage (2026-12-02).** Does he want a copy of everything (WAVECAR, CHGCAR, samples, logs):
+   about 75 GB for batch 1, about 265 GB expected for batch 2? If so, an upload location reachable by SSH from
+   outside Heidelberg.
+
+## Open on our side
+
+- **Disk (2026-12-02).** Batch 2 needs about 265 GB (265 MB per finished structure, measured on one); 280 GB were
+  free at 21:13. All datagen data are kept, wavefunctions included (Benedikt's decision).
+- **Admins.** Ask what load range they tolerate; a folder on `/home/scratch3` would lift the quota limit for the
+  datagen.
+- **Batch 1 remainder.** 19 structures in pass 2 on one node, mostly 48-atom defect cells at about 2 h per sample.
+- **Watchdog limits** for pass 2 (below 50 % for 30 min, below 35 % for 10 min) were set by Claude during the night
+  of 2026-12-02; not yet confirmed by Benedikt.
+- **Sent to Marc.** 57 full label sets and 239 ground-state label sets on 2026-12-01; the archive of 241 complete
+  structures (`benni_complete_20261202_1758.tar.gz`) is built, sending is Benedikt's step.
+
+## Decided
+
+- **2026-12-02: no deviations from Marc's settings.** Thread count stays 1, nothing is renamed, no change to how the
+  data are produced unless it comes from Marc. The option `PYTHREADS` in `run.sh` exists but is off.
+- **2026-12-02: all datagen data are kept**, wavefunctions and densities included.
+- **2026-12-02: batch 2 stays in its own data directory** (`data/paw_datagen/gap20_batch1000`), separate from batch 1.
