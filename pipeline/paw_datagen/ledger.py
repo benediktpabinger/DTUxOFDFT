@@ -47,15 +47,17 @@ def exports():
             continue
         made = datetime.fromtimestamp(tgz.stat().st_mtime).isoformat(timespec='minutes')
         with tarfile.open(tgz) as tar:
-            names = sorted({m for n in tar.getnames() for m in re.findall(r'gap20_\d{5}_\w+', n)})
-        rows += [dict(archive=tgz.name, made=made, name=n) for n in names]
+            # a name alone is not unique: the batches number differently (frame, training-set index) and share names
+            cells = sorted({(m.group(1) or 'fit500/', m.group(2)) for n in tar.getnames()
+                            for m in [re.search(r'(\w+/)?cells/(gap20_\d{5}_\w+)', n)] if m})
+        rows += [dict(archive=tgz.name, made=made, batch=b[:-1], name=n) for b, n in cells]
     with log.open('w', newline='') as f:
-        w = csv.DictWriter(f, ['archive', 'made', 'name'])
+        w = csv.DictWriter(f, ['archive', 'made', 'batch', 'name'])
         w.writeheader()
         w.writerows(rows)
     out = {}
     for r in rows:
-        out.setdefault(r['name'], []).append(r['archive'])
+        out.setdefault((r['batch'], r['name']), []).append(r['archive'])
     return out
 
 
@@ -109,7 +111,7 @@ for batch, ddir, sel, tag, n_pert, commit in BATCHES:
             gs_wall_h=f"{sum(load(p).get('wall_s', 0) for p in ladder) / 3600:.2f}" if ladder else '',
             vasp_build=gs.get('code_version', ''), mldft_commit=commit, ofscftol_gs=tol.group(1) if tol else '',
             last_step=datetime.fromtimestamp(done.stat().st_mtime).isoformat(timespec='minutes') if s >= 2 else '',
-            exported_in=' '.join(exported.get(m['name'], [])),
+            exported_in=' '.join(exported.get((batch, m['name']), [])),
         ))
 
 now = datetime.now().isoformat(timespec='minutes')
