@@ -1,68 +1,68 @@
 {
- "time": "2026-12-01T11:15",
+ "time": "2026-12-02T11:22",
  "n": 263,
  "stages": {
-  "Not finished": 20,
-  "Ground state + label": 144,
-  "Pass 2 started": 42,
-  "Full label set": 57
+  "Not finished": 3,
+  "Ground state + label": 1,
+  "Pass 2 started": 26,
+  "Full label set": 233
  },
- "samples": 766,
+ "samples": 2434,
  "structures": [
   {
    "frame": 2,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 8,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 15,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 19,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 9,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 27,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 37,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 39,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
@@ -77,120 +77,120 @@
    "frame": 54,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 63,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 73,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 80,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 83,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 87,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 1,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 98,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 115,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 0,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 132,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 140,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 158,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 167,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 176,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 184,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 210,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -205,32 +205,32 @@
    "frame": 239,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 244,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 251,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 254,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -245,80 +245,80 @@
    "frame": 266,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 2,
-   "samples": 4,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 274,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 279,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 301,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 312,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 315,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 319,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 2,
-   "samples": 2,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 328,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 342,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 353,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -333,288 +333,288 @@
    "frame": 820,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 829,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 832,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 7,
    "overlap": false
   },
   {
    "frame": 848,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 853,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 869,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 873,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 881,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 898,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 907,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 910,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 921,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 927,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 937,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 956,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 963,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 966,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 972,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 980,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 986,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1008,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1016,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1027,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1032,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1044,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1051,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1058,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1063,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1077,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1099,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1104,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1133,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1140,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1147,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1153,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1157,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -629,152 +629,152 @@
    "frame": 1179,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1190,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1199,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1201,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1217,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1231,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1242,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 1,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1254,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1267,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 9,
    "overlap": false
   },
   {
    "frame": 1279,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1286,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1293,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1295,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1302,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1308,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1313,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 2,
-   "samples": 9,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1325,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1337,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1358,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -789,96 +789,96 @@
    "frame": 1390,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1402,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1411,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 8,
    "overlap": false
   },
   {
    "frame": 1421,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1428,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 1435,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1448,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1451,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1456,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1465,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1478,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1488,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -893,40 +893,40 @@
    "frame": 1505,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1520,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1524,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1527,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1537,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -941,96 +941,96 @@
    "frame": 1552,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 1554,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1566,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1570,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1575,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1579,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1586,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1596,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 2,
-   "samples": 2,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1600,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1606,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1615,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1626,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1045,56 +1045,56 @@
    "frame": 1649,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1655,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1675,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1698,
    "type": "Amorphous_Bulk",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1700,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 1704,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 3396,
    "type": "Crystalline_Bulk",
    "natoms": 8,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1133,8 +1133,8 @@
    "frame": 3523,
    "type": "Crystalline_Bulk",
    "natoms": 8,
-   "stage": 2,
-   "samples": 6,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1149,8 +1149,8 @@
    "frame": 3542,
    "type": "Crystalline_Bulk",
    "natoms": 4,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
@@ -1261,8 +1261,8 @@
    "frame": 3922,
    "type": "Crystalline_RSS",
    "natoms": 32,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1301,32 +1301,32 @@
    "frame": 4270,
    "type": "Crystalline_RSS",
    "natoms": 20,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 4278,
    "type": "Crystalline_RSS",
    "natoms": 24,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 4299,
    "type": "Crystalline_RSS",
    "natoms": 20,
-   "stage": 2,
-   "samples": 4,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 4350,
    "type": "Crystalline_RSS",
    "natoms": 32,
-   "stage": 2,
-   "samples": 6,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1341,8 +1341,8 @@
    "frame": 4508,
    "type": "Crystalline_RSS",
    "natoms": 24,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1357,8 +1357,8 @@
    "frame": 4578,
    "type": "Crystalline_RSS",
    "natoms": 10,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1373,24 +1373,24 @@
    "frame": 4756,
    "type": "Crystalline_RSS",
    "natoms": 10,
-   "stage": 2,
-   "samples": 8,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 4872,
    "type": "Crystalline_RSS",
    "natoms": 32,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 4899,
    "type": "Crystalline_RSS",
    "natoms": 10,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
@@ -1405,32 +1405,32 @@
    "frame": 5496,
    "type": "Crystalline_RSS",
    "natoms": 16,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 6001,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 3,
    "overlap": false
   },
   {
    "frame": 6004,
    "type": "Defects",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 3,
    "overlap": false
   },
   {
    "frame": 6016,
    "type": "Defects",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
@@ -1445,128 +1445,128 @@
    "frame": 6022,
    "type": "Defects",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 4,
    "overlap": false
   },
   {
    "frame": 6027,
    "type": "Defects",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": true
   },
   {
    "frame": 6034,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
    "frame": 6039,
    "type": "Defects",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
    "frame": 6052,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
    "frame": 6061,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 3,
    "overlap": false
   },
   {
    "frame": 6066,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
    "frame": 6069,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
    "frame": 6080,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 3,
    "overlap": false
   },
   {
    "frame": 6083,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
    "frame": 6086,
    "type": "Defects",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 1,
    "overlap": false
   },
   {
    "frame": 6093,
    "type": "Defects",
    "natoms": 49,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 1,
    "overlap": false
   },
   {
    "frame": 6249,
    "type": "Defects",
    "natoms": 31,
-   "stage": 2,
-   "samples": 1,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 6251,
    "type": "Defects",
    "natoms": 31,
-   "stage": 2,
-   "samples": 1,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 6260,
    "type": "Defects",
    "natoms": 31,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 6267,
    "type": "Defects",
    "natoms": 31,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1581,32 +1581,32 @@
    "frame": 6279,
    "type": "Defects",
    "natoms": 31,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 6283,
    "type": "Defects",
    "natoms": 31,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 8215,
    "type": "Defects",
    "natoms": 48,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 2,
    "overlap": false
   },
   {
    "frame": 8933,
    "type": "Diamond",
    "natoms": 32,
-   "stage": 2,
-   "samples": 9,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
@@ -1621,52 +1621,60 @@
    "frame": 9022,
    "type": "Fullerenes",
    "natoms": 28,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 9037,
    "type": "Fullerenes",
    "natoms": 30,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 9076,
    "type": "Fullerenes",
    "natoms": 32,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 9110,
    "type": "Fullerenes",
    "natoms": 34,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 9180,
    "type": "Fullerenes",
    "natoms": 36,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 9299,
    "type": "Fullerenes",
    "natoms": 38,
-   "stage": 2,
-   "samples": 4,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 9346,
+   "type": "Fullerenes",
+   "natoms": 40,
+   "stage": 3,
+   "samples": 10,
+   "overlap": false
+  },
+  {
+   "frame": 9506,
    "type": "Fullerenes",
    "natoms": 40,
    "stage": 2,
@@ -1674,35 +1682,27 @@
    "overlap": false
   },
   {
-   "frame": 9506,
-   "type": "Fullerenes",
-   "natoms": 40,
-   "stage": 1,
-   "samples": 0,
-   "overlap": false
-  },
-  {
    "frame": 9533,
    "type": "Fullerenes",
    "natoms": 40,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 8,
    "overlap": false
   },
   {
    "frame": 9674,
    "type": "Fullerenes",
    "natoms": 42,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 9804,
    "type": "Fullerenes",
    "natoms": 42,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1725,8 +1725,8 @@
    "frame": 13001,
    "type": "Nanotubes",
    "natoms": 12,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
@@ -1741,56 +1741,56 @@
    "frame": 13077,
    "type": "Nanotubes",
    "natoms": 12,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 13260,
    "type": "Nanotubes",
    "natoms": 36,
-   "stage": 0,
-   "samples": 0,
+   "stage": 2,
+   "samples": 1,
    "overlap": true
   },
   {
    "frame": 13596,
    "type": "Nanotubes",
    "natoms": 28,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 13755,
    "type": "Nanotubes",
    "natoms": 12,
-   "stage": 2,
-   "samples": 1,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 14207,
    "type": "Nanotubes",
    "natoms": 28,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 8,
    "overlap": false
   },
   {
    "frame": 14226,
    "type": "SACADA",
    "natoms": 48,
-   "stage": 2,
-   "samples": 8,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 14255,
    "type": "SACADA",
    "natoms": 12,
-   "stage": 2,
-   "samples": 6,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1805,16 +1805,16 @@
    "frame": 14649,
    "type": "SACADA",
    "natoms": 40,
-   "stage": 2,
-   "samples": 1,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 14738,
    "type": "SACADA",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 3,
    "overlap": false
   },
   {
@@ -1837,8 +1837,8 @@
    "frame": 15194,
    "type": "SACADA",
    "natoms": 24,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1853,8 +1853,8 @@
    "frame": 15240,
    "type": "SACADA",
    "natoms": 28,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1885,8 +1885,8 @@
    "frame": 15564,
    "type": "SACADA",
    "natoms": 24,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1901,16 +1901,16 @@
    "frame": 15673,
    "type": "SACADA",
    "natoms": 24,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 15776,
    "type": "SACADA",
    "natoms": 16,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1925,16 +1925,16 @@
    "frame": 15848,
    "type": "SACADA",
    "natoms": 8,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 15929,
    "type": "SACADA",
    "natoms": 16,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1973,40 +1973,40 @@
    "frame": 16392,
    "type": "SACADA",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 7,
    "overlap": false
   },
   {
    "frame": 16438,
    "type": "SACADA",
    "natoms": 24,
-   "stage": 2,
-   "samples": 1,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 16491,
    "type": "SACADA",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 16545,
    "type": "SACADA",
    "natoms": 30,
-   "stage": 2,
-   "samples": 2,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 16699,
    "type": "SACADA",
    "natoms": 10,
-   "stage": 2,
-   "samples": 3,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -2037,8 +2037,8 @@
    "frame": 16900,
    "type": "SACADA",
    "natoms": 12,
-   "stage": 2,
-   "samples": 2,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -2053,32 +2053,32 @@
    "frame": 17630,
    "type": "Surfaces",
    "natoms": 40,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
    "frame": 17631,
    "type": "Surfaces",
    "natoms": 40,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 17633,
    "type": "Surfaces",
    "natoms": 20,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 17635,
    "type": "Surfaces",
    "natoms": 20,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {
@@ -2093,8 +2093,8 @@
    "frame": 17645,
    "type": "LD_Iter1",
    "natoms": 8,
-   "stage": 1,
-   "samples": 0,
+   "stage": 3,
+   "samples": 10,
    "overlap": true
   },
   {

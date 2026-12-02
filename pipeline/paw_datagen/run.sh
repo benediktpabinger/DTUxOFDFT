@@ -35,11 +35,17 @@ module load foss/2025b
 SEL=$(realpath $1); PASS=$2; NPERT=${3:-10}; W=${4:-16}; NP=${5:-6}
 FILLSEL=${6:+$(realpath $6)}; FILLPASS=${7:-2}
 # file queue of the top-up selection (datagen's naming), to top up only while it has waiting tasks
-qdir() { [ $2 = 1 ] && echo $OUT/queues/gs_vf2_$(basename $1 .txt) || echo $OUT/queues/whiten_v4f4_n${NPERT}_vf2_$(basename $1 .txt)_noscf; }
+qdir() { [ $2 = 1 ] && echo $OUT/queues/gs_vf2_$(basename $1 .txt) || echo $OUT/queues/${TAG}_n${NPERT}_vf2_$(basename $1 .txt)_noscf; }
 CORES=$SLURM_NTASKS
 ROOT=$HOME/opt/paw_datagen
 V=$ROOT/vasp.6.5.1
-DATA=$HOME/OFDFT/data/paw_datagen/gap20_fit500
+# Other batch (Marc's bundle of 2026-12-02, 54-64 atom cells): environment variables, e.g.
+#   CODE=$HOME/opt/paw_datagen/bundle_20261202_0bea0e1dc/sciai-dft DATA=$HOME/OFDFT/data/paw_datagen/gap20_batch1000 \
+#   NCORE=4 TAG=whiten_v4f4s1 P2EXTRA="samples.tag=whiten_v4f4s1 samples.n_soft=1" sbatch run.sh <sel> 2 5 8 12
+# Each DATA has its own out_dir, so its own settings_vasp.json and rank count.
+CODE=${CODE:-$ROOT/mldft}
+DATA=${DATA:-$HOME/OFDFT/data/paw_datagen/gap20_fit500}
+NCORE=${NCORE:-2}; KPAR=${KPAR:-2}; TAG=${TAG:-whiten_v4f4}; P2EXTRA=${P2EXTRA:-}
 OUT=$DATA/paw/vasp_r2scan_rvv10_pw800_fd1mha
 
 # --- lock
@@ -68,7 +74,7 @@ fi
 export TMPDIR=$(mktemp -d -p $([ -d /scratch/$USER ] && echo /scratch/$USER || echo /tmp) paw_XXXXXX)
 trap 'rm -rf $TMPDIR' EXIT
 export OMP_NUM_THREADS=1
-cd $ROOT/mldft
+cd $CODE
 PIDS=()
 start() {   # <selection> <pass> <workers>
     local args=(
@@ -82,9 +88,9 @@ start() {   # <selection> <pass> <workers>
       num_processes=$3 pyscf_threads=$THREADS mem_mb=$((LABELONLY == 1 ? 16000 : 4000 * NP))
       "machine.mpi_omp.launcher=[mpirun,-np,\"$NP\",--bind-to,none]"   # quoted: an integer breaks Popen
       filequeue.retry_failed=true
-      machine.mpi_omp.incar.NCORE=2 machine.mpi_omp.incar.KPAR=2
+      machine.mpi_omp.incar.NCORE=$NCORE machine.mpi_omp.incar.KPAR=$KPAR
     )
-    if [ $2 = 1 ]; then args+=(n_pert=0); else args+=(scf=false n_pert=$NPERT); fi
+    if [ $2 = 1 ]; then args+=(n_pert=0); else args+=(scf=false n_pert=$NPERT $P2EXTRA); fi
     echo "=== start pass $2, $3 workers x $NP ranks, $(basename $1), on $(hostname)  $(date)"
     .venv/bin/python -m mldft.datagen.paw.datagen "${args[@]}" &
     PIDS+=($!)
