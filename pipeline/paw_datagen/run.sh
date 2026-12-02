@@ -46,6 +46,9 @@ V=$ROOT/vasp.6.5.1
 CODE=${CODE:-$ROOT/mldft}
 DATA=${DATA:-$HOME/OFDFT/data/paw_datagen/gap20_fit500}
 NCORE=${NCORE:-2}; KPAR=${KPAR:-2}; TAG=${TAG:-whiten_v4f4}; P2EXTRA=${P2EXTRA:-}
+# SLOTS: worker slots of the node when the main selection gets fewer (W) and the top-up the rest from the start,
+# e.g. W=6 on pass 1 and SLOTS=8: two slots run pass 2 beside it.
+SLOTS=${SLOTS:-$W}
 OUT=$DATA/paw/vasp_r2scan_rvv10_pw800_fd1mha
 
 # --- lock
@@ -62,6 +65,7 @@ if [ $LABELONLY = 1 ]; then
 elif [ $((W * NP)) -gt $CORES ] || [ $((W * NP * 4)) -lt $((CORES * 3)) ]; then
     echo "REFUSED: $W workers x $NP ranks = $((W * NP)) on $CORES cores"; exit 2
 fi
+if [ $((SLOTS * NP)) -gt $CORES ] || [ $SLOTS -lt $W ]; then echo "REFUSED: $SLOTS slots x $NP ranks on $CORES cores"; exit 2; fi
 ME=${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}
 OTHERS=$(squeue -u $USER -h -t R -o "%F %j" | awk -v me=$ME '$2 ~ /^paw/ && $1 != me' | wc -l)
 if [ -f $OUT/settings_vasp.json ] && [ $OTHERS -gt 0 ]; then
@@ -121,11 +125,12 @@ while alive; do
     [ $((t % 5)) = 0 ] && echo "watchdog $(date +%H:%M) load $load ranks $ranks busy $busy"
     if [ -n "$FILLSEL" ] && [ $t -gt 5 ] && [ $nfill -lt 40 ]; then
         waiting=$(find $FILLQ/todo -type f 2>/dev/null | wc -l)
-        [ $((W - busy)) -ge 2 ] && [ $waiting -gt 0 ] && [ $((t - tfill)) -ge 6 ] && fl=$((fl + 1)) || fl=0
+        [ -d $FILLQ ] || waiting=$((SLOTS - busy))      # no queue yet: the first top-up process creates it
+        [ $((SLOTS - busy)) -ge 2 ] && [ $waiting -gt 0 ] && [ $((t - tfill)) -ge 6 ] && fl=$((fl + 1)) || fl=0
         if [ $fl -ge 4 ]; then
             nfill=$((nfill + 1)); fl=0; tfill=$t
-            echo "top-up $(date +%H:%M): $busy of $W workers busy, $waiting waiting"
-            n=$((W - busy)); [ $n -gt $waiting ] && n=$waiting
+            echo "top-up $(date +%H:%M): $busy of $SLOTS workers busy, $waiting waiting"
+            n=$((SLOTS - busy)); [ $n -gt $waiting ] && n=$waiting
             start $FILLSEL $FILLPASS $n
         fi
     fi

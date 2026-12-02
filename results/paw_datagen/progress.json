@@ -1,13 +1,13 @@
 {
- "time": "2026-12-02T11:22",
+ "time": "2026-12-02T15:40",
  "n": 263,
  "stages": {
   "Not finished": 3,
-  "Ground state + label": 1,
-  "Pass 2 started": 26,
-  "Full label set": 233
+  "Ground state + label": 0,
+  "Pass 2 started": 20,
+  "Full label set": 240
  },
- "samples": 2434,
+ "samples": 2489,
  "structures": [
   {
    "frame": 2,
@@ -125,7 +125,7 @@
    "frame": 98,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 2,
+   "stage": 3,
    "samples": 10,
    "overlap": false
   },
@@ -349,8 +349,8 @@
    "frame": 832,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -693,8 +693,8 @@
    "frame": 1267,
    "type": "Amorphous_Bulk",
    "natoms": 27,
-   "stage": 2,
-   "samples": 9,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -805,8 +805,8 @@
    "frame": 1411,
    "type": "Amorphous_Bulk",
    "natoms": 48,
-   "stage": 2,
-   "samples": 8,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1414,7 +1414,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 3,
+   "samples": 6,
    "overlap": false
   },
   {
@@ -1422,7 +1422,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 3,
+   "samples": 6,
    "overlap": false
   },
   {
@@ -1430,15 +1430,15 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": false
   },
   {
    "frame": 6018,
    "type": "Defects",
    "natoms": 48,
-   "stage": 1,
-   "samples": 0,
+   "stage": 2,
+   "samples": 1,
    "overlap": false
   },
   {
@@ -1446,7 +1446,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 4,
+   "samples": 6,
    "overlap": false
   },
   {
@@ -1454,7 +1454,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": true
   },
   {
@@ -1462,7 +1462,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": false
   },
   {
@@ -1470,7 +1470,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": false
   },
   {
@@ -1478,7 +1478,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": false
   },
   {
@@ -1486,7 +1486,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 3,
+   "samples": 6,
    "overlap": false
   },
   {
@@ -1494,7 +1494,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": false
   },
   {
@@ -1502,7 +1502,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": false
   },
   {
@@ -1510,7 +1510,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 3,
+   "samples": 6,
    "overlap": false
   },
   {
@@ -1518,7 +1518,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 3,
    "overlap": false
   },
   {
@@ -1526,7 +1526,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 1,
+   "samples": 4,
    "overlap": false
   },
   {
@@ -1534,7 +1534,7 @@
    "type": "Defects",
    "natoms": 49,
    "stage": 2,
-   "samples": 1,
+   "samples": 2,
    "overlap": false
   },
   {
@@ -1598,7 +1598,7 @@
    "type": "Defects",
    "natoms": 48,
    "stage": 2,
-   "samples": 2,
+   "samples": 4,
    "overlap": false
   },
   {
@@ -1677,16 +1677,16 @@
    "frame": 9506,
    "type": "Fullerenes",
    "natoms": 40,
-   "stage": 2,
-   "samples": 7,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
    "frame": 9533,
    "type": "Fullerenes",
    "natoms": 40,
-   "stage": 2,
-   "samples": 8,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1750,7 +1750,7 @@
    "type": "Nanotubes",
    "natoms": 36,
    "stage": 2,
-   "samples": 1,
+   "samples": 2,
    "overlap": true
   },
   {
@@ -1773,8 +1773,8 @@
    "frame": 14207,
    "type": "Nanotubes",
    "natoms": 28,
-   "stage": 2,
-   "samples": 8,
+   "stage": 3,
+   "samples": 10,
    "overlap": false
   },
   {
@@ -1814,7 +1814,7 @@
    "type": "SACADA",
    "natoms": 48,
    "stage": 2,
-   "samples": 3,
+   "samples": 5,
    "overlap": false
   },
   {
@@ -1974,7 +1974,7 @@
    "type": "SACADA",
    "natoms": 48,
    "stage": 2,
-   "samples": 7,
+   "samples": 10,
    "overlap": false
   },
   {
