@@ -65,6 +65,15 @@ on the date given.
 - **Batch 2 status of the scale-up (2026-12-03, 02:00).** Pass 1 on five nodes plus the pass-1 slots of five mixed
   nodes; pass 2 only in the 15 mixed slots until Marc has answered questions 5, 6 and 10.
 
+- **One structure worked on by two nodes at once (2026-12-03).** `gap20_05579_Amorphous_Bulk` (batch 2, id 676) was in
+  two pass-2 queues: `p2_test_b` (node e059, claimed 00:10) and `test8` (node e026, claimed 01:45). Cause: Claude
+  had set its `test8` entry aside in a `parked/` folder; a drained queue re-adds every cell of its selection without
+  outputs when a new process joins. The second worker replaced `p002.npz` at 05:40 while the first read it in its
+  label step, which failed with "Stale file handle"; the second worker carries on to the labels. Both ran the same
+  perturbations from the same `spec.npz` and `zero.npz`, so the samples are equivalent, but they come from two runs.
+  If strict provenance matters, recompute pass 2 of this one structure. Rule since then: a structure is only ever in
+  one selection file; no entries are moved between queues whose selections overlap.
+
 ## Decided
 
 - **2026-12-02: no deviations from Marc's settings.** Thread count stays 1, nothing is renamed, no change to how the
