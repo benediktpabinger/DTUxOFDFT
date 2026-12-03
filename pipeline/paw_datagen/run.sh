@@ -68,7 +68,8 @@ fi
 if [ $((SLOTS * NP)) -gt $CORES ] || [ $SLOTS -lt $W ]; then echo "REFUSED: $SLOTS slots x $NP ranks on $CORES cores"; exit 2; fi
 ME=${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}
 OTHERS=$(squeue -u $USER -h -t R -o "%F %j" | awk -v me=$ME '$2 ~ /^paw/ && $1 != me' | wc -l)
-if [ -f $OUT/settings_vasp.json ] && [ $OTHERS -gt 0 ]; then
+# NOLOCK=1: the other running paw jobs are known to use another data directory (the check cannot tell)
+if [ -f $OUT/settings_vasp.json ] && [ $OTHERS -gt 0 ] && [ "${NOLOCK:-0}" != 1 ]; then
     CUR=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['machine']['mpi_omp']['launcher'][2])" $OUT/settings_vasp.json)
     if [ "$CUR" != "$NP" ]; then
         echo "REFUSED: $OTHERS other paw job(s) run with $CUR ranks per worker, this one asks for $NP"; exit 2

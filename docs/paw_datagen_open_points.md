@@ -76,6 +76,13 @@ on the date given.
 
 ## Decided
 
+- **2026-12-03: datagen output moves to scratch3.** `/home/scratch3/s242862/` is Benedikt's own folder (since June
+  2026, quota 1,000 GB). Batch 1 (`gap20_fit500`, 76 GB, 13,692 files) was copied to
+  `/home/scratch3/s242862/ofdft_paw_datagen/gap20_fit500`, compared with the original by checksum (rsync -c, no
+  difference), and `data/paw_datagen/gap20_fit500` is now a link to it; the home copy is removed. Batch 2 is to follow
+  during a clean pause. Scratch is presumably not backed up: label archives stay in `data/paw_datagen/export` in home.
+- **2026-12-03: home may go over the 1,000 GB soft limit; jobs are stopped at 1,150 GB** (hard limit 1,200 GB).
+
 - **2026-12-02: no deviations from Marc's settings.** Thread count stays 1, nothing is renamed, no change to how the
   data are produced unless it comes from Marc. The option `PYTHREADS` in `run.sh` exists but is off.
 - **2026-12-02: all datagen data are kept**, wavefunctions and densities included.
