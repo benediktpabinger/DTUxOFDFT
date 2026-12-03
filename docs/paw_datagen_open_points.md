@@ -33,6 +33,14 @@ on the date given.
 8. **Full output for storage (2026-12-02).** Does he want a copy of everything (WAVECAR, CHGCAR, samples, logs):
    about 75 GB for batch 1, about 265 GB expected for batch 2? If so, an upload location reachable by SSH from
    outside Heidelberg.
+9. **24-hour step limit (2026-12-03).** `step_timeout_s: 86400` covers the whole replay step of a structure. Four
+   48-atom batch-1 cells (about 2 h per perturbation, 10 perturbations) ran into it and were marked failed with 4 to 7
+   samples saved; requeued by hand, they continue with the missing samples. Raise the limit for such cells?
+10. **10 instead of 5 perturbations for batch 2 (2026-12-03).** On the 54-64 atom cells the Python steps are a fixed
+   cost per structure (about 3.4 of 3.9 h in pass 2) and a perturbation costs 6 min of VASP. Estimated: 10
+   perturbations take about 10 % longer per structure and give 11 instead of 6 samples. Does he want that, and with
+   which `samples` settings (his batch-2 recipe is `whiten_v4f4s1`, `n_soft=1`, `n_pert=5`)? To decide before pass 2
+   runs at scale.
 
 ## Open on our side
 
@@ -45,6 +53,13 @@ on the date given.
   of 2026-12-02; not yet confirmed by Benedikt.
 - **Sent to Marc.** 57 full label sets and 239 ground-state label sets on 2026-12-01; the archive of 241 complete
   structures (`benni_complete_20261202_1758.tar.gz`) is built, sending is Benedikt's step.
+
+- **Pass 2 with one thread empties nodes (2026-12-03).** Structures that start pass 2 together reach the one-thread
+  step together: a pure pass-2 node fell to load 8 of 96 and was stopped by the watchdog (23:41), the first test
+  node to 31-45 (stopped 01:33). Workaround without touching the calculation: mixed nodes, 5 slots pass 1 and 3 slots
+  pass 2 (`SLOTS=8`, main selection with 5 workers, top-up with the pass-2 selection); they run at load 50 to 85.
+- **Batch 2 status of the scale-up (2026-12-03, 02:00).** Pass 1 on five nodes plus the pass-1 slots of five mixed
+  nodes; pass 2 only in the 15 mixed slots until Marc has answered questions 5, 6 and 10.
 
 ## Decided
 

@@ -62,8 +62,8 @@ if [ $LABELONLY = 1 ]; then
     if [ $PASS != 2 ] || [ $((W * THREADS)) -gt $CORES ] || [ $((W * THREADS * 4)) -lt $((CORES * 3)) ]; then
         echo "REFUSED: label-only needs pass 2 and workers x 2 threads within 75..100 % of $CORES cores"; exit 2
     fi
-elif [ $((W * NP)) -gt $CORES ] || [ $((W * NP * 4)) -lt $((CORES * 3)) ]; then
-    echo "REFUSED: $W workers x $NP ranks = $((W * NP)) on $CORES cores"; exit 2
+elif [ $((SLOTS * NP)) -gt $CORES ] || [ $((SLOTS * NP * 4)) -lt $((CORES * 3)) ] || { [ $SLOTS -gt $W ] && [ -z "$FILLSEL" ]; }; then
+    echo "REFUSED: $SLOTS slots ($W main) x $NP ranks = $((SLOTS * NP)) on $CORES cores"; exit 2
 fi
 if [ $((SLOTS * NP)) -gt $CORES ] || [ $SLOTS -lt $W ]; then echo "REFUSED: $SLOTS slots x $NP ranks on $CORES cores"; exit 2; fi
 ME=${SLURM_ARRAY_JOB_ID:-$SLURM_JOB_ID}
