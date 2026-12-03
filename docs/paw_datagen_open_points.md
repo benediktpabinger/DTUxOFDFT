@@ -44,8 +44,12 @@ on the date given.
 
 ## Open on our side
 
-- **Disk (2026-12-02).** Batch 2 needs about 265 GB (265 MB per finished structure, measured on one); 280 GB were
-  free at 21:13. All datagen data are kept, wavefunctions included (Benedikt's decision).
+- **Disk (2026-12-03, 04:20): batch 2 does not fit.** The 125 structures with a finished ground state take 422 MB
+  on average (up to 1.4 GB), not the 265 MB of the first two: cells that need the denser k-meshes have much larger
+  wavefunction files. Projection for 1,000: about 420 GB plus about 30 GB from pass 2 and about 55 GB for structures
+  in flight. Used 812 of 1,000 GB (soft), hard limit 1,200 GB. At about 14 GB per hour the soft limit is reached
+  around 17:00 on 2026-12-03. All datagen data are kept (Benedikt's decision), so about 250 GB must be freed
+  elsewhere, or the output must move to `/home/scratch3`, or pass 1 has to pause.
 - **Admins.** Ask what load range they tolerate; a folder on `/home/scratch3` would lift the quota limit for the
   datagen.
 - **Batch 1 remainder.** 19 structures in pass 2 on one node, mostly 48-atom defect cells at about 2 h per sample.
