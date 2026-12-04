@@ -1,4 +1,4 @@
-# built 2026-12-04T15:44 from the cell directories by pipeline/paw_datagen/ledger.py; do not edit
+# built 2026-12-04T15:50 from the cell directories by pipeline/paw_datagen/ledger.py; do not edit
 batch,name,frame,config_type,natoms,owner,stage,samples,samples_target,problem,kmesh_spacing,kmesh_err_mev_atom,kmesh_converged,fit_l2_rel_pct_gs,gs_wall_h,vasp_build,mldft_commit,ofscftol_gs,last_step,exported_in
 fit500,gap20_00002_Amorphous_Bulk,2,Amorphous_Bulk,36,Benni,Complete,10,10,,0.035,0.167,True,0.489,1.69,6.5.1-oflabels-c8a5b5e76f32,6dbf38a2f,1.0e-08,2026-12-01T21:25,benni_complete_20261202_1758.tar.gz benni_ground_state_labels_20261201_1038.tar.gz benni_complete_20261204_1443.tar.gz benni_batch1_labels_20261204_1542.tar.gz
 fit500,gap20_00008_Amorphous_Bulk,8,Amorphous_Bulk,48,overlap with Marc,Complete,10,10,,0.07,,True,0.871,5.10,6.5.1-oflabels-c8a5b5e76f32,6dbf38a2f,1.0e-08,2026-12-02T08:20,benni_complete_20261202_1758.tar.gz benni_complete_20261204_1443.tar.gz benni_batch1_labels_20261204_1542.tar.gz
@@ -373,7 +373,7 @@ batch1000,gap20_01505_Amorphous_Bulk,1102,Amorphous_Bulk,64,Benni,Ground state l
 batch1000,gap20_01507_Amorphous_Bulk,1138,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.736,1.93,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T11:23,
 batch1000,gap20_01516_Amorphous_Bulk,2965,Amorphous_Bulk,64,Benni,Perturbations part-way,5,5,,0.07,,True,0.370,1.19,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T08:11,
 batch1000,gap20_01521_Amorphous_Bulk,125,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.883,2.14,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T01:26,
-batch1000,gap20_01547_Amorphous_Bulk,1569,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.31,,0bea0e1dc,1.0e-06,,
+batch1000,gap20_01547_Amorphous_Bulk,1569,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.81,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_01555_SACADA,14761,SACADA,54,Benni,Ground state labelled,0,5,,0.07,,True,0.872,3.35,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T17:04,
 batch1000,gap20_01558_Amorphous_Bulk,2386,Amorphous_Bulk,64,Benni,Complete,5,5,,0.07,,True,0.832,2.00,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T12:20,benni_complete_20261204_1443.tar.gz
 batch1000,gap20_01570_Amorphous_Bulk,2110,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.602,1.79,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T09:10,
@@ -457,7 +457,7 @@ batch1000,gap20_02092_Amorphous_Bulk,2389,Amorphous_Bulk,64,Benni,Not started,0,
 batch1000,gap20_02118_Amorphous_Bulk,2352,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.931,1.94,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T11:06,
 batch1000,gap20_02121_Amorphous_Bulk,2350,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.957,2.04,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T04:48,
 batch1000,gap20_02122_Amorphous_Bulk,2412,Amorphous_Bulk,64,Benni,Complete,5,5,,0.07,,True,0.847,1.77,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T06:40,benni_complete_20261204_1443.tar.gz
-batch1000,gap20_02123_Amorphous_Bulk,103,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,1.34,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,,
+batch1000,gap20_02123_Amorphous_Bulk,103,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.645,1.34,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T15:46,
 batch1000,gap20_02135_Amorphous_Bulk,2057,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.739,1.98,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T02:45,
 batch1000,gap20_02138_Amorphous_Bulk,2517,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.456,1.07,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T12:24,
 batch1000,gap20_02139_Amorphous_Bulk,2104,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.78,,0bea0e1dc,1.0e-06,,
@@ -491,7 +491,7 @@ batch1000,gap20_02300_Amorphous_Bulk,364,Amorphous_Bulk,64,Benni,Ground state la
 batch1000,gap20_02302_Amorphous_Bulk,2374,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.959,1.81,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T06:31,
 batch1000,gap20_02303_Amorphous_Bulk,1062,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_02305_Amorphous_Bulk,2351,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.967,1.85,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T12:51,
-batch1000,gap20_02310_Amorphous_Bulk,2425,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.28,,0bea0e1dc,1.0e-06,,
+batch1000,gap20_02310_Amorphous_Bulk,2425,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.73,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_02314_Amorphous_Bulk,1221,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_02317_Amorphous_Bulk,766,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.736,1.88,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T13:58,
 batch1000,gap20_02318_Amorphous_Bulk,2063,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.661,1.54,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T20:25,
@@ -546,7 +546,7 @@ batch1000,gap20_02506_Amorphous_Bulk,3050,Amorphous_Bulk,64,Benni,Ground state l
 batch1000,gap20_02509_Amorphous_Bulk,959,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.757,1.85,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T07:55,
 batch1000,gap20_02516_Amorphous_Bulk,2191,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.729,1.68,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T19:59,
 batch1000,gap20_02518_Amorphous_Bulk,2149,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.662,1.74,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T03:51,
-batch1000,gap20_02528_Amorphous_Bulk,2484,Amorphous_Bulk,64,Benni,Perturbations part-way,3,5,,0.07,,True,0.500,1.32,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T04:04,
+batch1000,gap20_02528_Amorphous_Bulk,2484,Amorphous_Bulk,64,Benni,Perturbations part-way,4,5,,0.07,,True,0.500,1.32,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T04:04,
 batch1000,gap20_02536_Amorphous_Bulk,144,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.806,1.85,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T06:05,
 batch1000,gap20_02545_Amorphous_Bulk,1169,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.870,2.04,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T03:53,
 batch1000,gap20_02557_Amorphous_Bulk,1526,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.872,2.01,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T12:18,
@@ -821,7 +821,7 @@ batch1000,gap20_05018_Amorphous_Bulk,611,Amorphous_Bulk,64,Benni,Not started,0,5
 batch1000,gap20_05019_Amorphous_Bulk,615,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05020_Amorphous_Bulk,616,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05021_Amorphous_Bulk,617,Amorphous_Bulk,64,Benni,Complete,5,5,,0.07,,True,0.568,1.32,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T12:56,benni_complete_20261204_1443.tar.gz
-batch1000,gap20_05023_Amorphous_Bulk,625,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
+batch1000,gap20_05023_Amorphous_Bulk,625,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.19,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05024_Amorphous_Bulk,626,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.480,1.04,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T16:06,
 batch1000,gap20_05027_Amorphous_Bulk,638,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.504,1.15,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T10:01,
 batch1000,gap20_05037_Amorphous_Bulk,663,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
@@ -842,7 +842,7 @@ batch1000,gap20_05095_Amorphous_Bulk,795,Amorphous_Bulk,64,Benni,Ground state la
 batch1000,gap20_05096_Amorphous_Bulk,796,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.035,0.060,True,0.391,1.19,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T06:01,
 batch1000,gap20_05098_Amorphous_Bulk,804,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.502,1.15,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T07:45,
 batch1000,gap20_05099_Amorphous_Bulk,805,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.459,1.23,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T15:03,
-batch1000,gap20_05104_Amorphous_Bulk,824,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.46,,0bea0e1dc,1.0e-06,,
+batch1000,gap20_05104_Amorphous_Bulk,824,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,1.14,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05107_Amorphous_Bulk,837,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05108_Amorphous_Bulk,841,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05112_Amorphous_Bulk,861,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.035,0.053,True,0.482,1.27,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T03:50,
@@ -873,7 +873,7 @@ batch1000,gap20_05175_Amorphous_Bulk,1148,Amorphous_Bulk,64,Benni,Ground state l
 batch1000,gap20_05180_Amorphous_Bulk,1161,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.418,1.19,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T09:29,
 batch1000,gap20_05182_Amorphous_Bulk,1165,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.427,1.25,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T08:07,
 batch1000,gap20_05183_Amorphous_Bulk,1167,Amorphous_Bulk,64,Benni,Complete,5,5,,0.07,,True,0.424,1.38,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T06:25,benni_complete_20261204_1443.tar.gz
-batch1000,gap20_05190_Amorphous_Bulk,1191,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
+batch1000,gap20_05190_Amorphous_Bulk,1191,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.20,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05191_Amorphous_Bulk,1193,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.571,1.26,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T14:42,
 batch1000,gap20_05194_Amorphous_Bulk,1202,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,0.18,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05195_Amorphous_Bulk,1205,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.467,1.16,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T07:06,
@@ -1115,7 +1115,7 @@ batch1000,gap20_05856_Amorphous_Bulk,2796,Amorphous_Bulk,64,Benni,Ground state l
 batch1000,gap20_05857_Amorphous_Bulk,2797,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05858_Amorphous_Bulk,2799,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.035,0.615,True,0.573,1.14,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-03T19:15,
 batch1000,gap20_05859_Amorphous_Bulk,2800,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.035,0.227,True,0.507,1.44,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T10:45,
-batch1000,gap20_05860_Amorphous_Bulk,2802,Amorphous_Bulk,64,Benni,Ground state started,0,5,,,,,,1.27,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,,
+batch1000,gap20_05860_Amorphous_Bulk,2802,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.07,,True,0.532,1.27,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T15:45,
 batch1000,gap20_05861_Amorphous_Bulk,2804,Amorphous_Bulk,64,Benni,Ground state labelled,0,5,,0.035,0.216,True,0.509,1.23,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T10:12,
 batch1000,gap20_05862_Amorphous_Bulk,2805,Amorphous_Bulk,64,Benni,Not started,0,5,,,,,,,,0bea0e1dc,1.0e-06,,
 batch1000,gap20_05863_Amorphous_Bulk,2807,Amorphous_Bulk,64,Benni,Complete,5,5,,0.035,0.039,True,0.495,1.38,6.5.1-oflabels-c8a5b5e76f32,0bea0e1dc,1.0e-06,2026-12-04T03:21,benni_complete_20261204_1443.tar.gz

@@ -1,0 +1,3 @@
+date,batch,content,route,destination,reference,files,size_gb,status
+2026-12-01,fit500,labels: 57 full sets + 239 ground-state sets,scp to Benedikt's laptop,Benedikt (forwarding to Marc not recorded),,benni_full_labels_20261201_1038.tar.gz; benni_ground_state_labels_20261201_1038.tar.gz,0.15,superseded by 2026-12-04
+2026-12-04,fit500,labels: 260 complete cells,DeiC FileSender,Marc Ickler; Tobias Rieger,transfer 153475 (expires 2026-12-12),benni_batch1_labels_20261204_1542.tar.gz; .sha256; benni_batch1_README.txt,0.86,sent; confirmation pending
