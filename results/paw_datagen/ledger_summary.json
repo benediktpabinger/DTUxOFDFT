@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T18:38",
+ "built": "2026-12-04T11:40",
  "batches": {
   "fit500": {
    "structures": 263,
@@ -7,10 +7,10 @@
     "Not started": 2,
     "Ground state started": 1,
     "Ground state labelled": 0,
-    "Perturbations part-way": 7,
-    "Complete": 253
+    "Perturbations part-way": 0,
+    "Complete": 260
    },
-   "samples": 2591,
+   "samples": 2600,
    "samples_target": 2630,
    "problems": 1,
    "k_not_converged": 27
@@ -18,13 +18,13 @@
   "batch1000": {
    "structures": 1000,
    "stages": {
-    "Not started": 493,
-    "Ground state started": 61,
-    "Ground state labelled": 399,
-    "Perturbations part-way": 5,
-    "Complete": 42
+    "Not started": 270,
+    "Ground state started": 58,
+    "Ground state labelled": 573,
+    "Perturbations part-way": 10,
+    "Complete": 89
    },
-   "samples": 220,
+   "samples": 473,
    "samples_target": 5000,
    "problems": 0,
    "k_not_converged": 1

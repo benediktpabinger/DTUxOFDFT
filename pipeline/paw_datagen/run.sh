@@ -83,10 +83,14 @@ trap 'rm -rf $TMPDIR' EXIT
 export OMP_NUM_THREADS=${PYTHREADS:-1}
 cd $CODE
 PIDS=()
-start() {   # <selection> <pass> <workers>
+# A top-up may come from another batch (FILLCODE, FILLDATA, FILLNCORE, FILLTAG, FILLP2EXTRA): the last few structures
+# of one batch cannot fill a node through their one-thread steps, pass 1 of the other batch does (2026-12-03).
+start() {   # <selection> <pass> <workers> [fill]
+    local code=$CODE data=$DATA ncore=$NCORE p2x=$P2EXTRA
+    [ "$4" = fill ] && { code=${FILLCODE:-$CODE}; data=${FILLDATA:-$DATA}; ncore=${FILLNCORE:-$NCORE}; p2x=${FILLP2EXTRA:-$P2EXTRA}; }
     local args=(
       preset=gap20_vasp_r2scan_rvv10
-      dataset.dataset_root=$DATA
+      dataset.dataset_root=$data
       machine.mpi_omp.binary=$V/bin/vasp_std_omp
       machine.potcar_dir=/home/energy/modules/software/VASP/vasp-potpaw-64/potpaw_PBE
       label.core=$V/oflabels/core_vasp_v2.json
@@ -95,15 +99,15 @@ start() {   # <selection> <pass> <workers>
       num_processes=$3 pyscf_threads=$THREADS mem_mb=$((LABELONLY == 1 ? 16000 : 4000 * NP))
       "machine.mpi_omp.launcher=[mpirun,-np,\"$NP\",--bind-to,none]"   # quoted: an integer breaks Popen
       filequeue.retry_failed=true
-      machine.mpi_omp.incar.NCORE=$NCORE machine.mpi_omp.incar.KPAR=$KPAR
+      machine.mpi_omp.incar.NCORE=$ncore machine.mpi_omp.incar.KPAR=$KPAR
     )
-    if [ $2 = 1 ]; then args+=(n_pert=0); else args+=(scf=false n_pert=$NPERT $P2EXTRA); fi
+    if [ $2 = 1 ]; then args+=(n_pert=0); else args+=(scf=false n_pert=$NPERT $p2x); fi
     echo "=== start pass $2, $3 workers x $NP ranks, $(basename $1), on $(hostname)  $(date)"
-    .venv/bin/python -m mldft.datagen.paw.datagen "${args[@]}" &
+    (cd $code && exec .venv/bin/python -m mldft.datagen.paw.datagen "${args[@]}") &
     PIDS+=($!)
 }
 start $SEL $PASS $W
-[ -n "$FILLSEL" ] && FILLQ=$(qdir $FILLSEL $FILLPASS)
+[ -n "$FILLSEL" ] && FILLQ=$(OUT=${FILLDATA:-$DATA}/paw/vasp_r2scan_rvv10_pw800_fd1mha; TAG=${FILLTAG:-$TAG}; qdir $FILLSEL $FILLPASS)
 
 # --- watchdog and top-up
 alive() { local p; for p in "${PIDS[@]}"; do kill -0 $p 2>/dev/null && return 0; done; return 1; }
@@ -136,7 +140,7 @@ while alive; do
             nfill=$((nfill + 1)); fl=0; tfill=$t
             echo "top-up $(date +%H:%M): $busy of $SLOTS workers busy, $waiting waiting"
             n=$((SLOTS - busy)); [ $n -gt $waiting ] && n=$waiting
-            start $FILLSEL $FILLPASS $n
+            start $FILLSEL $FILLPASS $n fill
         fi
     fi
     why=""
