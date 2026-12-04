@@ -60,7 +60,7 @@ Each structure is one folder of about 42 files, about 0.45 GB on average for the
 ## Inventory
 
 <!-- inventory start -->
-_Built 2026-12-04 16:05 by `pipeline/paw_datagen/inventory.py`; do not edit by hand._
+_Built 2026-12-04 19:02 by `pipeline/paw_datagen/inventory.py`; do not edit by hand._
 
 Every structure folder holds its own labels next to its full output, so "full output" always includes the
 labels. "Label archive" is the small packed file of labels only, the one that goes to Marc.
@@ -69,29 +69,29 @@ labels. "Label archive" is the small packed file of labels only, the one that go
 
 | | Labelled (complete) | Label archive in home | At Marc | On O: |
 |---|---|---|---|---|
-| Batch 1 | 260 of 263 | `export/benni_batch1_labels_20261204_1542.tar.gz` (260 structures) | labels: 260 complete cells (2026-12-04) | no |
-| Batch 2 | 101 of 1000 | `export/benni_complete_20261204_1443.tar.gz` (98 structures) | no | no |
+| Batch 1 | 260 of 263 | `export/benni_batch1_labels_20261204_1542.tar.gz` (260 structures) | labels: 260 complete cells (2026-12-04); full output (76 GB) (2026-12-04) | no |
+| Batch 2 | 109 of 1000 | `export/benni_complete_20261204_1443.tar.gz` (98 structures) | no | no |
 
 ### Full output
 
 | | Size | Working copy | At Marc | On O: |
 |---|---|---|---|---|
-| Batch 1 | 76 GB | scratch3: `/home/scratch3/s242862/ofdft_paw_datagen/gap20_fit500` | no | no |
-| Batch 2 | 366 GB | home: `/home/energy/bepab/OFDFT/data/paw_datagen/gap20_batch1000` | no | no |
+| Batch 1 | 76 GB | scratch3: `/home/scratch3/s242862/ofdft_paw_datagen/gap20_fit500` | 2026-12-04 | 2026-12-04 |
+| Batch 2 | 383 GB | home: `/home/energy/bepab/OFDFT/data/paw_datagen/gap20_batch1000` | no | no |
 
 ### Progress
 
 | | Structures | Complete | In progress | Not started | Failed |
 |---|---|---|---|---|---|
 | Batch 1 | 263 | 260 | 0 | 2 | 1 |
-| Batch 2 | 1000 | 101 | 687 | 212 | 0 |
+| Batch 2 | 1000 | 109 | 709 | 182 | 0 |
 
 ### Storage
 
 | Store | Used | Soft limit | Hard limit |
 |---|---|---|---|
-| home | 922G | 1000G | 1200G |
-| scratch3 | 143G | 1000G | 1200G |
+| home | 939G | 1000G | 1200G |
+| scratch3 | 218G | 1000G | 1200G |
 
 ### Shipments and parked copies
 
@@ -99,6 +99,8 @@ labels. "Label archive" is the small packed file of labels only, the one that go
 |---|---|---|---|---|---|---|
 | 2026-12-01 | fit500 | labels: 57 full sets + 239 ground-state sets | scp to Benedikt's laptop | Benedikt (forwarding to Marc not recorded) |  | superseded by 2026-12-04 |
 | 2026-12-04 | fit500 | labels: 260 complete cells | DeiC FileSender | Marc Ickler; Tobias Rieger | transfer 153475 (expires 2026-12-12) | sent; confirmation pending |
+| 2026-12-04 | fit500 | full output (76 GB) | DeiC FileSender | Marc Ickler; Tobias Rieger | transfer 153483 (expires 2026-12-12) | sent; confirmation pending |
+| 2026-12-04 | fit500 | full output (76 GB) | rclone to O: | O: ASM bepab_niflheim_archive/ofdft_paw_datagen | benni_batch1_full.tar + .sha256 | checked byte by byte |
 
 ### Label archives in home (`data/paw_datagen/export`)
 

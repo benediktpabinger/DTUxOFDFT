@@ -1,1 +1,2 @@
 date,batch,content,destination,reference,status
+2026-12-04,fit500,full output (76 GB),O: ASM bepab_niflheim_archive/ofdft_paw_datagen,benni_batch1_full.tar + .sha256,checked byte by byte
