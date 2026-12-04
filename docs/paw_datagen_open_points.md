@@ -55,8 +55,10 @@ on the date given.
 - **Batch 1 remainder.** 19 structures in pass 2 on one node, mostly 48-atom defect cells at about 2 h per sample.
 - **Watchdog limits** for pass 2 (below 50 % for 30 min, below 35 % for 10 min) were set by Claude during the night
   of 2026-12-02; not yet confirmed by Benedikt.
-- **Sent to Marc.** 57 full label sets and 239 ground-state label sets on 2026-12-01; the archive of 241 complete
-  structures (`benni_complete_20261202_1758.tar.gz`) is built, sending is Benedikt's step.
+- **Sent to Marc.** 57 full label sets and 239 ground-state label sets on 2026-12-01 (superseded). 2026-12-04 15:45:
+  batch 1 labels, 260 cells (`benni_batch1_labels_20261204_1542.tar.gz` + `.sha256` + README), FileSender transfer
+  153475 to Marc and Tobias, expires 12 Dec. Waiting for their confirmation. Next: batch 1 full output (79 GB) if
+  they want it, batch 2 in parts.
 
 - **Pass 2 with one thread empties nodes (2026-12-03).** Structures that start pass 2 together reach the one-thread
   step together: a pure pass-2 node fell to load 8 of 96 and was stopped by the watchdog (23:41), the first test
