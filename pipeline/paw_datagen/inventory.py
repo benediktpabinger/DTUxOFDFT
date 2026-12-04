@@ -50,20 +50,41 @@ summary = json.loads((RES / 'ledger_summary.json').read_text())
 ships, parked = read_csv(RES / 'shipments.csv'), read_csv(RES / 'parked.csv')
 lines = [START, f'_Built {datetime.now():%Y-%m-%d %H:%M} by `pipeline/paw_datagen/inventory.py`; do not edit by hand._', '']
 
-lines += ['### Batches', '', '| | Structures | Complete | In progress | Not started | Failed | Data lives in | Size | '
-          'Sent to Marc | Parked on O: |', '|---|---|---|---|---|---|---|---|---|---|']
+exports = read_csv(RES / 'exports.csv')
+lines += ['Every structure folder holds its own labels next to its full output, so "full output" always includes the',
+          'labels. "Label archive" is the small packed file of labels only, the one that goes to Marc.', '']
+lines += ['### Labels', '', '| | Labelled (complete) | Label archive in home | At Marc | On O: |', '|---|---|---|---|---|']
 for key, label, ddir in BATCHES:
     s = summary['batches'][key]['stages']
     n = summary['batches'][key]['structures']
+    # the newest archive with the most structures of this batch
+    count = {}
+    for r in exports:
+        if r['batch'] == key:
+            count[r['archive']] = count.get(r['archive'], 0) + 1
+    # ties: an archive of this batch alone before a mixed one (the one that is sent)
+    mixed = {r['archive'] for r in exports if r['batch'] != key}
+    best = max(count, key=lambda a: (count[a], a not in mixed, a)) if count else None
+    sent = [r for r in ships if r['batch'] == key and r['status'].startswith('sent')]
+    archive = f'`export/{best}` ({count[best]} structures)' if best else 'not packed yet'
+    at_marc = '; '.join(r['content'] + ' (' + r['date'] + ')' for r in sent) or 'no'
+    lines.append(f"| {label} | {s['Complete']} of {n} | {archive} | {at_marc} | no |")
+
+lines += ['', '### Full output', '', '| | Size | Working copy | At Marc | On O: |', '|---|---|---|---|---|']
+for key, label, ddir in BATCHES:
+    path = PAW / ddir
+    full = [r for r in ships if r['batch'] == key and r['status'].startswith('sent') and 'full' in r['content']]
+    park = [r for r in parked if r['batch'] == key]
+    lines.append(f"| {label} | {du_gb(path)} GB | {store(path)}: `{os.path.realpath(path)}` | "
+                 f"{'; '.join(r['date'] for r in full) or 'no'} | {'; '.join(r['date'] for r in park) or 'no'} |")
+
+lines += ['', '### Progress', '', '| | Structures | Complete | In progress | Not started | Failed |', '|---|---|---|---|---|---|']
+for key, label, ddir in BATCHES:
+    s = summary['batches'][key]['stages']
     failed = summary['batches'][key]['problems']           # a failed task, e.g. the C2 dimer
     busy = s['Ground state started'] + s['Ground state labelled'] + s['Perturbations part-way'] - failed
-    path = PAW / ddir
-    sent = [r for r in ships if r['batch'] == key and r['status'].startswith('sent')]
-    park = [r for r in parked if r['batch'] == key]
-    lines.append(f"| {label} (`{ddir}`) | {n} | {s['Complete']} | {busy} | {s['Not started']} | {failed} | {store(path)}: "
-                 f"`{os.path.realpath(path)}` | {du_gb(path)} GB | "
-                 f"{'; '.join(r['content'] for r in sent) or 'nothing'} | "
-                 f"{'; '.join(r['content'] for r in park) or 'nothing'} |")
+    lines.append(f"| {label} | {summary['batches'][key]['structures']} | {s['Complete']} | {busy} | "
+                 f"{s['Not started']} | {failed} |")
 
 lines += ['', '### Storage', '', '| Store | Used | Soft limit | Hard limit |', '|---|---|---|---|']
 for name, (used, soft, hard) in quotas().items():

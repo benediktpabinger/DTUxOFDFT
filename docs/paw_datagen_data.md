@@ -60,20 +60,37 @@ Each structure is one folder of about 42 files, about 0.45 GB on average for the
 ## Inventory
 
 <!-- inventory start -->
-_Built 2026-12-04 16:02 by `pipeline/paw_datagen/inventory.py`; do not edit by hand._
+_Built 2026-12-04 16:05 by `pipeline/paw_datagen/inventory.py`; do not edit by hand._
 
-### Batches
+Every structure folder holds its own labels next to its full output, so "full output" always includes the
+labels. "Label archive" is the small packed file of labels only, the one that goes to Marc.
 
-| | Structures | Complete | In progress | Not started | Failed | Data lives in | Size | Sent to Marc | Parked on O: |
-|---|---|---|---|---|---|---|---|---|---|
-| Batch 1 (`gap20_fit500`) | 263 | 260 | 0 | 2 | 1 | scratch3: `/home/scratch3/s242862/ofdft_paw_datagen/gap20_fit500` | 76 GB | labels: 260 complete cells | nothing |
-| Batch 2 (`gap20_batch1000`) | 1000 | 101 | 687 | 212 | 0 | home: `/home/energy/bepab/OFDFT/data/paw_datagen/gap20_batch1000` | 367 GB | nothing | nothing |
+### Labels
+
+| | Labelled (complete) | Label archive in home | At Marc | On O: |
+|---|---|---|---|---|
+| Batch 1 | 260 of 263 | `export/benni_batch1_labels_20261204_1542.tar.gz` (260 structures) | labels: 260 complete cells (2026-12-04) | no |
+| Batch 2 | 101 of 1000 | `export/benni_complete_20261204_1443.tar.gz` (98 structures) | no | no |
+
+### Full output
+
+| | Size | Working copy | At Marc | On O: |
+|---|---|---|---|---|
+| Batch 1 | 76 GB | scratch3: `/home/scratch3/s242862/ofdft_paw_datagen/gap20_fit500` | no | no |
+| Batch 2 | 366 GB | home: `/home/energy/bepab/OFDFT/data/paw_datagen/gap20_batch1000` | no | no |
+
+### Progress
+
+| | Structures | Complete | In progress | Not started | Failed |
+|---|---|---|---|---|---|
+| Batch 1 | 263 | 260 | 0 | 2 | 1 |
+| Batch 2 | 1000 | 101 | 687 | 212 | 0 |
 
 ### Storage
 
 | Store | Used | Soft limit | Hard limit |
 |---|---|---|---|
-| home | 923G | 1000G | 1200G |
+| home | 922G | 1000G | 1200G |
 | scratch3 | 143G | 1000G | 1200G |
 
 ### Shipments and parked copies
