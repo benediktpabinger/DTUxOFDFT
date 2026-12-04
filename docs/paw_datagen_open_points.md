@@ -28,6 +28,10 @@ on the date given.
 6. **One thread in `vasp_side replay` (2026-12-02).** The preparation of the perturbations (`perturbation_terms`) runs
    on one thread here because the job exports `OMP_NUM_THREADS=1` as his guide recommends. Does he export it in his
    own job scripts? Is it safe to give that process more threads? We keep 1 until he says so.
+   **Answered by his 8088d5a7c (2026-12-04):** the replay child takes `pyscf_threads`, the terms are rewritten.
+   Checked on gap20_00714 and gap20_02484 (`pipeline/paw_datagen/check_8088d5a7c/`): terms 37-48 min -> 30 s, and a
+   full pass 2 rerun (whiten, replay with 5 VASP SCFs, label) gives samples and labels equal to the saved ones to
+   relative 3e-9 at most. Whitening is untouched by it and is now the longest step (question 5 still open for it).
 7. **Launcher under SLURM (2026-12-02).** His guide suggests the launcher without `-np` under SLURM; with our
    whole-node jobs that would give every structure all 96 ranks. We keep `-np` explicit.
 8. **Full output for storage (2026-12-02).** Does he want a copy of everything (WAVECAR, CHGCAR, samples, logs):
