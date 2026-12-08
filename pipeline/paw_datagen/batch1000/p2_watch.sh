@@ -9,7 +9,8 @@ while true; do
     n=$(squeue -u $USER -h -n paw_b1k_p2 | wc -l)
     if [ -e $Q/DRAINED ]; then echo "$(date +%H:%M) queue drained, $n p2 jobs left"; exit 0; fi
     # only for waiting tasks (handed back by a stopped node): one node per 8, at most 6 nodes in all
-    t=$(find $Q/todo -type f | wc -l); want=$(( (t + 7) / 8 )); [ $((n + want)) -gt 6 ] && want=$((6 - n))
+    t=$(find $Q/todo -type f | wc -l); pend=$(squeue -u $USER -h -t PD -n paw_b1k_p2 | wc -l)   # submitted, not yet claiming
+    want=$(( (t + 7) / 8 - pend )); [ $((n + want)) -gt 6 ] && want=$((6 - n))
     if [ $want -gt 0 ]; then
         for i in $(seq 1 $want); do
             eval "$(head -1 $L | sed 's/--begin=now+0minutes //')"
