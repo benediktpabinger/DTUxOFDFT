@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T19:28",
+ "built": "2026-12-14T23:22",
  "batches": {
   "fit500": {
    "structures": 263,
@@ -20,11 +20,11 @@
    "stages": {
     "Not started": 0,
     "Ground state started": 0,
-    "Ground state labelled": 473,
-    "Perturbations part-way": 26,
-    "Complete": 501
+    "Ground state labelled": 0,
+    "Perturbations part-way": 0,
+    "Complete": 1000
    },
-   "samples": 2553,
+   "samples": 5000,
    "samples_target": 5000,
    "problems": 0,
    "k_not_converged": 4
